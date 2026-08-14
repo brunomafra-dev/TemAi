@@ -18,6 +18,12 @@ function optionalInt(name: string, fallback: number, options?: { min?: number; m
   return Math.max(min, Math.min(max, Math.floor(parsed)));
 }
 
+function optionalBoolean(name: string, fallback = false): boolean {
+  const value = process.env[name]?.trim().toLowerCase();
+  if (!value) return fallback;
+  return value === "1" || value === "true" || value === "yes" || value === "on";
+}
+
 export const serverEnv = {
   supabaseUrl: () =>
     required(
@@ -34,7 +40,8 @@ export const serverEnv = {
   openaiRecipeModel: () => process.env.OPENAI_RECIPE_MODEL?.trim() || "gpt-5.4-mini",
   openaiSuggestionsModel: () => process.env.OPENAI_SUGGESTIONS_MODEL?.trim() || "gpt-5.4-mini",
   openaiImportModel: () => process.env.OPENAI_IMPORT_MODEL?.trim() || "gpt-5.4-mini",
-  openaiAudioModel: () => process.env.OPENAI_AUDIO_MODEL?.trim() || "gpt-4o-mini-transcribe",
+  openaiAudioModel: () => process.env.OPENAI_AUDIO_MODEL?.trim() || "gpt-transcribe",
+  openaiImageModel: () => process.env.OPENAI_IMAGE_MODEL?.trim() || "gpt-image-2",
   openaiSupportModel: () =>
     process.env.OPENAI_SUPPORT_MODEL?.trim() ||
     process.env.OPENAI_SUGGESTIONS_MODEL?.trim() ||
@@ -44,7 +51,7 @@ export const serverEnv = {
     process.env.OPENAI_RECIPE_MODEL?.trim() ||
     "gpt-5.4-mini",
   openaiTranslationModel: () => process.env.OPENAI_TRANSLATION_MODEL?.trim() || "gpt-4.1-mini",
-  openaiTimeoutMs: () => optionalInt("OPENAI_TIMEOUT_MS", 45_000, { min: 10_000, max: 90_000 }),
+  openaiTimeoutMs: () => optionalInt("OPENAI_TIMEOUT_MS", 90_000, { min: 10_000, max: 300_000 }),
   aiProtectionMode: () => {
     const value = process.env.AI_PROTECTION_MODE?.trim().toLowerCase();
     return value === "strict" || value === "readonly" ? value : "normal";
@@ -65,4 +72,8 @@ export const serverEnv = {
       .split(",")
       .map((item) => item.trim())
       .filter(Boolean),
+  legacyCatalogEnabled: () => optionalBoolean("LEGACY_CATALOG_ENABLED", true),
+  aiImageGenerationEnabled: () => optionalBoolean("AI_IMAGE_GENERATION_ENABLED", false),
+  socialImportEnabled: () => optionalBoolean("SOCIAL_IMPORT_ENABLED", false),
+  pantryEnabled: () => optionalBoolean("PANTRY_ENABLED", false),
 };

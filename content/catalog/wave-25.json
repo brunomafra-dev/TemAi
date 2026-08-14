@@ -1,0 +1,678 @@
+{
+  "wave": 25,
+  "rightsBasis": "temai_original",
+  "reviewStatus": "approved",
+  "recipes": [
+    {
+      "slug": "temai-frango-dourado-batatas-alecrim",
+      "title": "Frango dourado com batatas e alecrim",
+      "description": "Sobrecoxas suculentas assadas com batatas macias, alho, limão e alecrim.",
+      "category": "principais",
+      "ingredients": [
+        "6 sobrecoxas de frango sem excesso de pele",
+        "700 g de batatas cortadas em pedaços médios",
+        "3 dentes de alho picados",
+        "2 colheres de sopa de azeite",
+        "suco de 1 limão",
+        "2 ramos de alecrim",
+        "1 colher de chá de sal",
+        "pimenta-do-reino a gosto"
+      ],
+      "steps": [
+        "Aqueça o forno a 200 °C e seque bem as sobrecoxas com papel-toalha.",
+        "Misture alho, azeite, limão, sal e pimenta e envolva o frango e as batatas nesse tempero.",
+        "Distribua tudo em uma assadeira sem sobrepor, deixando a pele do frango voltada para cima, e acrescente o alecrim.",
+        "Asse por 35 minutos, vire apenas as batatas e mantenha o frango com a pele para cima.",
+        "Asse por mais 15 a 20 minutos, até as batatas dourarem e o centro do frango atingir 74 °C ou ficar sem partes rosadas.",
+        "Descanse o frango por 5 minutos antes de servir com as batatas."
+      ],
+      "prepMinutes": 65,
+      "servings": 6,
+      "imageFile": "temai-frango-dourado-batatas-alecrim.webp"
+    },
+    {
+      "slug": "temai-arroz-cremoso-abobora-frango",
+      "title": "Arroz cremoso de abóbora e frango",
+      "description": "Arroz de panela única com abóbora, frango desfiado e textura naturalmente cremosa.",
+      "category": "principais",
+      "ingredients": [
+        "2 xícaras de arroz cozido",
+        "300 g de abóbora cabotiá em cubos",
+        "250 g de peito de frango cozido e desfiado",
+        "1/2 cebola picada",
+        "2 dentes de alho picados",
+        "2 xícaras de caldo de legumes sem excesso de sal",
+        "2 colheres de sopa de requeijão",
+        "1 colher de sopa de azeite",
+        "sal, pimenta e cheiro-verde a gosto"
+      ],
+      "steps": [
+        "Aqueça o azeite em uma panela e refogue a cebola por 3 minutos, até ficar translúcida.",
+        "Junte o alho e a abóbora e mexa por 1 minuto.",
+        "Adicione o caldo, tampe parcialmente e cozinhe em fogo médio por cerca de 15 minutos, até a abóbora ficar macia.",
+        "Amasse parte da abóbora dentro da panela para formar um creme e acrescente o frango desfiado.",
+        "Misture o arroz e o requeijão e aqueça por 4 minutos em fogo baixo, acrescentando um pouco de água se necessário.",
+        "Ajuste sal e pimenta, finalize com cheiro-verde e sirva bem quente."
+      ],
+      "prepMinutes": 35,
+      "servings": 4,
+      "imageFile": "temai-arroz-cremoso-abobora-frango.webp"
+    },
+    {
+      "slug": "temai-peixe-assado-tomate-limao",
+      "title": "Peixe assado com tomate e limão",
+      "description": "Filés de peixe assados com tomate, cebola e limão em um preparo leve e aromático.",
+      "category": "principais",
+      "ingredients": [
+        "600 g de filé de tilápia ou pescada",
+        "2 tomates maduros em rodelas",
+        "1 cebola pequena em rodelas finas",
+        "suco de 1 limão",
+        "2 colheres de sopa de azeite",
+        "1 dente de alho ralado",
+        "1 colher de chá de páprica doce",
+        "sal, pimenta e salsinha a gosto"
+      ],
+      "steps": [
+        "Aqueça o forno a 200 °C e unte levemente um refratário.",
+        "Tempere os filés com limão, alho, páprica, sal e pimenta e deixe descansar por 10 minutos na geladeira.",
+        "Faça uma camada de cebola e tomate no refratário e disponha o peixe por cima sem sobrepor.",
+        "Regue com o azeite, cubra com papel-alumínio e asse por 15 minutos.",
+        "Retire o papel e asse por mais 8 a 12 minutos, até o peixe ficar opaco, lascar com facilidade e atingir cerca de 63 °C no centro.",
+        "Finalize com salsinha e sirva imediatamente."
+      ],
+      "prepMinutes": 40,
+      "servings": 4,
+      "imageFile": "temai-peixe-assado-tomate-limao.webp"
+    },
+    {
+      "slug": "temai-carne-panela-cenoura",
+      "title": "Carne de panela com cenoura",
+      "description": "Cubos de carne cozidos lentamente em molho encorpado com cenoura e ervas.",
+      "category": "principais",
+      "ingredients": [
+        "700 g de acém em cubos",
+        "2 cenouras em rodelas grossas",
+        "1 cebola picada",
+        "3 dentes de alho picados",
+        "2 tomates picados",
+        "2 colheres de sopa de óleo",
+        "2 xícaras de água quente",
+        "1 folha de louro",
+        "sal, pimenta e cheiro-verde a gosto"
+      ],
+      "steps": [
+        "Seque os cubos de carne, tempere com sal e pimenta e aqueça bem uma panela de pressão aberta com o óleo.",
+        "Doure a carne em pequenas porções para não juntar água e reserve.",
+        "Na mesma panela, refogue cebola e alho, acrescente tomate e cozinhe até começar a desmanchar.",
+        "Volte a carne, junte água e louro, tampe e cozinhe por 30 minutos após pegar pressão.",
+        "Desligue o fogo, espere a pressão sair naturalmente, abra e acrescente as cenouras.",
+        "Cozinhe sem pressão por 12 a 15 minutos, até a cenoura ficar macia e o molho encorpar; finalize com cheiro-verde."
+      ],
+      "prepMinutes": 70,
+      "servings": 6,
+      "imageFile": "temai-carne-panela-cenoura.webp"
+    },
+    {
+      "slug": "temai-escondidinho-carne-moida",
+      "title": "Escondidinho de carne moída",
+      "description": "Carne moída bem temperada coberta com purê macio de mandioca e queijo gratinado.",
+      "category": "principais",
+      "ingredients": [
+        "700 g de mandioca descascada em pedaços",
+        "400 g de carne moída",
+        "1 cebola pequena picada",
+        "2 dentes de alho picados",
+        "1 tomate picado",
+        "1/2 xícara de leite",
+        "1 colher de sopa de manteiga",
+        "100 g de queijo muçarela ralado",
+        "sal, pimenta e cheiro-verde a gosto"
+      ],
+      "steps": [
+        "Cozinhe a mandioca em água até ficar muito macia, retire os fios centrais e amasse ainda quente.",
+        "Misture a mandioca com leite, manteiga e uma pitada de sal em fogo baixo até obter um purê liso.",
+        "Em outra panela, refogue cebola e alho, junte a carne e cozinhe mexendo até perder toda a cor rosada.",
+        "Acrescente tomate, sal e pimenta e cozinhe por 8 minutos; finalize com cheiro-verde.",
+        "Espalhe a carne em um refratário, cubra com o purê e distribua a muçarela.",
+        "Leve ao forno preaquecido a 220 °C por 15 minutos ou até gratinar."
+      ],
+      "prepMinutes": 65,
+      "servings": 6,
+      "imageFile": "temai-escondidinho-carne-moida.webp"
+    },
+    {
+      "slug": "temai-omelete-forno-legumes",
+      "title": "Omelete de forno com legumes",
+      "description": "Omelete alta e colorida com abobrinha, cenoura, tomate e queijo.",
+      "category": "principais",
+      "ingredients": [
+        "6 ovos",
+        "1/2 abobrinha ralada e espremida",
+        "1 cenoura pequena ralada",
+        "1 tomate sem sementes em cubos",
+        "1/2 xícara de queijo minas em cubos",
+        "2 colheres de sopa de leite",
+        "1 colher de sopa de azeite",
+        "sal, pimenta e orégano a gosto"
+      ],
+      "steps": [
+        "Aqueça o forno a 190 °C e unte uma forma pequena com azeite.",
+        "Bata os ovos com leite, sal, pimenta e orégano apenas até misturar.",
+        "Adicione abobrinha, cenoura, tomate e queijo e mexa delicadamente.",
+        "Despeje na forma e nivele os legumes para ficarem bem distribuídos.",
+        "Asse por 25 a 30 minutos, até o centro firmar e não apresentar ovo líquido.",
+        "Espere 5 minutos antes de cortar e servir."
+      ],
+      "prepMinutes": 40,
+      "servings": 4,
+      "imageFile": "temai-omelete-forno-legumes.webp"
+    },
+    {
+      "slug": "temai-picadinho-porco-maca",
+      "title": "Picadinho de porco com maçã",
+      "description": "Cubos de lombo suíno dourados com maçã, cebola e um molho suave de mostarda.",
+      "category": "principais",
+      "ingredients": [
+        "600 g de lombo suíno em cubos",
+        "2 maçãs firmes em cubos grandes",
+        "1 cebola em pétalas",
+        "1 colher de sopa de mostarda",
+        "1 colher de sopa de mel",
+        "1/2 xícara de água",
+        "2 colheres de sopa de azeite",
+        "sal, pimenta e tomilho a gosto"
+      ],
+      "steps": [
+        "Tempere o lombo com sal e pimenta e aqueça uma frigideira larga com metade do azeite.",
+        "Doure a carne em duas porções por 5 minutos cada e reserve.",
+        "Adicione o restante do azeite, a cebola e a maçã e cozinhe por 4 minutos, mantendo os cubos inteiros.",
+        "Misture mostarda, mel e água e despeje na frigideira.",
+        "Volte a carne e cozinhe em fogo médio por 8 a 10 minutos, até atingir pelo menos 71 °C e o molho envolver os cubos.",
+        "Finalize com tomilho e sirva."
+      ],
+      "prepMinutes": 35,
+      "servings": 4,
+      "imageFile": "temai-picadinho-porco-maca.webp"
+    },
+    {
+      "slug": "temai-feijao-branco-linguica-couve",
+      "title": "Feijão-branco com linguiça e couve",
+      "description": "Ensopado reconfortante de feijão-branco, linguiça bem dourada e couve fresca.",
+      "category": "principais",
+      "ingredients": [
+        "3 xícaras de feijão-branco cozido",
+        "300 g de linguiça toscana sem a pele",
+        "4 folhas de couve fatiadas finamente",
+        "1 cebola picada",
+        "2 dentes de alho picados",
+        "2 tomates picados",
+        "2 xícaras do caldo do feijão",
+        "1 colher de sopa de azeite",
+        "sal, pimenta e páprica a gosto"
+      ],
+      "steps": [
+        "Aqueça uma panela larga, coloque a linguiça esfarelada e cozinhe até dourar completamente e não restar carne crua.",
+        "Retire o excesso de gordura, junte azeite, cebola e alho e refogue por 3 minutos.",
+        "Acrescente tomate e páprica e cozinhe até formar um molho rústico.",
+        "Junte o feijão e o caldo e ferva em fogo baixo por 12 minutos.",
+        "Adicione a couve e cozinhe por mais 3 minutos, apenas até amaciar.",
+        "Ajuste sal e pimenta e sirva quente."
+      ],
+      "prepMinutes": 35,
+      "servings": 5,
+      "imageFile": "temai-feijao-branco-linguica-couve.webp"
+    },
+    {
+      "slug": "temai-bolo-banana-aveia",
+      "title": "Bolo de banana e aveia",
+      "description": "Bolo macio de banana madura com aveia e perfume de canela.",
+      "category": "sobremesas",
+      "ingredients": [
+        "4 bananas maduras",
+        "2 ovos",
+        "1 e 1/2 xícara de aveia em flocos finos",
+        "1/3 de xícara de óleo",
+        "1/3 de xícara de açúcar mascavo",
+        "1 colher de chá de canela",
+        "1 colher de sopa de fermento químico",
+        "1 pitada de sal"
+      ],
+      "steps": [
+        "Aqueça o forno a 180 °C e unte uma forma de bolo inglês.",
+        "Amasse três bananas e misture com ovos, óleo e açúcar.",
+        "Acrescente aveia, canela e sal e mexa até a massa ficar uniforme.",
+        "Incorpore o fermento delicadamente e despeje na forma.",
+        "Corte a banana restante no sentido do comprimento e coloque sobre a massa.",
+        "Asse por 35 a 40 minutos, até o centro firmar e um palito sair sem massa crua; esfrie antes de cortar."
+      ],
+      "prepMinutes": 55,
+      "servings": 10,
+      "imageFile": "temai-bolo-banana-aveia.webp"
+    },
+    {
+      "slug": "temai-mousse-maracuja",
+      "title": "Mousse de maracujá",
+      "description": "Mousse gelada, cremosa e equilibrada com a acidez natural do maracujá.",
+      "category": "sobremesas",
+      "ingredients": [
+        "1 lata de leite condensado",
+        "1 caixa de creme de leite",
+        "3/4 de xícara de suco concentrado de maracujá",
+        "polpa de 1 maracujá",
+        "2 colheres de sopa de açúcar",
+        "2 colheres de sopa de água"
+      ],
+      "steps": [
+        "Bata leite condensado, creme de leite e suco de maracujá por 2 minutos, até engrossar.",
+        "Distribua o creme em seis taças e leve à geladeira por pelo menos 3 horas.",
+        "Para a calda, misture polpa, açúcar e água em uma panela pequena.",
+        "Cozinhe em fogo baixo por 4 minutos, sem deixar secar completamente.",
+        "Espere a calda esfriar e distribua sobre a mousse firme.",
+        "Mantenha refrigerada até o momento de servir."
+      ],
+      "prepMinutes": 200,
+      "servings": 6,
+      "imageFile": "temai-mousse-maracuja.webp"
+    },
+    {
+      "slug": "temai-pudim-coco",
+      "title": "Pudim de coco",
+      "description": "Pudim delicado de coco com calda dourada de caramelo.",
+      "category": "sobremesas",
+      "ingredients": [
+        "1 xícara de açúcar para a calda",
+        "1/3 de xícara de água quente",
+        "1 lata de leite condensado",
+        "200 ml de leite de coco",
+        "300 ml de leite",
+        "3 ovos",
+        "1/2 xícara de coco ralado sem açúcar"
+      ],
+      "steps": [
+        "Derreta o açúcar em fogo baixo até ficar âmbar, junte a água quente com cuidado e mexa até a calda ficar lisa.",
+        "Espalhe a calda em uma forma de pudim e reserve.",
+        "Bata leite condensado, leite de coco, leite e ovos apenas até misturar, evitando excesso de espuma.",
+        "Misture o coco ralado, despeje na forma e cubra com papel-alumínio.",
+        "Asse em banho-maria a 170 °C por 70 a 80 minutos, até as bordas firmarem e o centro ainda tremer levemente.",
+        "Esfrie, gele por 6 horas e desenforme passando uma faca fina nas bordas."
+      ],
+      "prepMinutes": 480,
+      "servings": 10,
+      "imageFile": "temai-pudim-coco.webp"
+    },
+    {
+      "slug": "temai-crumble-maca-canela",
+      "title": "Crumble de maçã e canela",
+      "description": "Maçãs macias sob uma cobertura crocante de aveia, manteiga e canela.",
+      "category": "sobremesas",
+      "ingredients": [
+        "5 maçãs descascadas em cubos",
+        "1 colher de sopa de suco de limão",
+        "2 colheres de sopa de açúcar mascavo",
+        "1 colher de chá de canela",
+        "3/4 de xícara de aveia em flocos",
+        "1/2 xícara de farinha de trigo",
+        "70 g de manteiga gelada em cubos",
+        "1 pitada de sal"
+      ],
+      "steps": [
+        "Aqueça o forno a 190 °C e unte um refratário médio.",
+        "Misture as maçãs com limão, metade do açúcar e metade da canela e espalhe no refratário.",
+        "Em uma tigela, misture aveia, farinha, restante do açúcar, canela e sal.",
+        "Junte a manteiga e aperte com as pontas dos dedos até formar uma farofa com pedaços irregulares.",
+        "Cubra as maçãs com a farofa sem compactar.",
+        "Asse por 30 a 35 minutos, até borbulhar nas bordas e dourar; espere 10 minutos antes de servir."
+      ],
+      "prepMinutes": 50,
+      "servings": 8,
+      "imageFile": "temai-crumble-maca-canela.webp"
+    },
+    {
+      "slug": "temai-brigadeiro-colher-cacau",
+      "title": "Brigadeiro de colher com cacau",
+      "description": "Brigadeiro cremoso preparado com cacau e finalizado com chocolate granulado.",
+      "category": "sobremesas",
+      "ingredients": [
+        "1 lata de leite condensado",
+        "2 colheres de sopa de cacau em pó",
+        "1 colher de sopa de manteiga",
+        "50 g de chocolate meio amargo picado",
+        "1/3 de caixa de creme de leite",
+        "chocolate granulado para finalizar"
+      ],
+      "steps": [
+        "Misture leite condensado e cacau em uma panela ainda fora do fogo até não restarem grumos.",
+        "Acrescente manteiga e chocolate picado e leve ao fogo baixo.",
+        "Cozinhe mexendo continuamente por 8 a 10 minutos, até engrossar e abrir caminho no fundo da panela.",
+        "Desligue o fogo e misture o creme de leite para recuperar a textura cremosa.",
+        "Distribua em potinhos e cubra a superfície para não formar película.",
+        "Sirva morno ou gelado, finalizado com granulado."
+      ],
+      "prepMinutes": 25,
+      "servings": 6,
+      "imageFile": "temai-brigadeiro-colher-cacau.webp"
+    },
+    {
+      "slug": "temai-avocado-toast-ovo",
+      "title": "Avocado Toast com ovo",
+      "description": "Pão italiano crocante com abacate temperado e ovos de gema cremosa.",
+      "category": "lanches",
+      "ingredients": [
+        "2 fatias grandes de pão italiano",
+        "1 abacate pequeno maduro",
+        "2 ovos",
+        "1 colher de sopa de azeite",
+        "1 colher de chá de suco de limão",
+        "sal e pimenta-do-reino a gosto"
+      ],
+      "steps": [
+        "Amasse o abacate com limão, metade do azeite, sal e pimenta.",
+        "Toste as fatias de pão em frigideira seca por cerca de 2 minutos de cada lado.",
+        "Aqueça o restante do azeite em uma frigideira antiaderente.",
+        "Quebre os ovos separadamente, coloque na frigideira e cozinhe até as claras ficarem totalmente firmes.",
+        "Espalhe o abacate sobre o pão ainda quente e coloque um ovo sobre cada fatia.",
+        "Finalize com pimenta e sirva imediatamente."
+      ],
+      "prepMinutes": 15,
+      "servings": 2,
+      "imageFile": "temai-avocado-toast-ovo.webp"
+    },
+    {
+      "slug": "temai-pao-queijo-frigideira",
+      "title": "Pão de queijo de frigideira",
+      "description": "Lanche rápido de tapioca e queijo, dourado por fora e macio no centro.",
+      "category": "lanches",
+      "ingredients": [
+        "1 ovo",
+        "3 colheres de sopa de goma de tapioca",
+        "2 colheres de sopa de queijo parmesão ralado",
+        "2 colheres de sopa de queijo muçarela ralado",
+        "1 colher de sopa de requeijão",
+        "1 pitada de sal",
+        "azeite para untar"
+      ],
+      "steps": [
+        "Bata o ovo em uma tigela até clara e gema se misturarem.",
+        "Junte tapioca, parmesão, muçarela, requeijão e sal e mexa até ficar uniforme.",
+        "Unte uma frigideira pequena e aqueça em fogo baixo.",
+        "Despeje a massa, tampe e cozinhe por 3 a 4 minutos, até a base dourar e o topo começar a firmar.",
+        "Vire com uma espátula e cozinhe por mais 2 a 3 minutos.",
+        "Sirva imediatamente enquanto o centro está macio."
+      ],
+      "prepMinutes": 12,
+      "servings": 1,
+      "imageFile": "temai-pao-queijo-frigideira.webp"
+    },
+    {
+      "slug": "temai-sanduiche-quente-frango-tomate",
+      "title": "Sanduíche quente de frango e tomate",
+      "description": "Sanduíche tostado com frango cremoso, tomate e queijo derretido.",
+      "category": "lanches",
+      "ingredients": [
+        "4 fatias de pão integral",
+        "1 xícara de frango cozido e desfiado",
+        "1 tomate pequeno em rodelas finas",
+        "4 fatias de queijo muçarela",
+        "2 colheres de sopa de iogurte natural",
+        "1 colher de chá de mostarda",
+        "1 colher de chá de azeite",
+        "sal e orégano a gosto"
+      ],
+      "steps": [
+        "Misture o frango com iogurte, mostarda, sal e orégano.",
+        "Divida o recheio entre duas fatias de pão e cubra com tomate e queijo.",
+        "Feche os sanduíches e pincele a parte externa com azeite.",
+        "Aqueça uma frigideira em fogo baixo e coloque os sanduíches.",
+        "Doure por 3 minutos de cada lado, pressionando levemente, até o queijo derreter e o recheio ficar bem quente.",
+        "Corte ao meio e sirva."
+      ],
+      "prepMinutes": 18,
+      "servings": 2,
+      "imageFile": "temai-sanduiche-quente-frango-tomate.webp"
+    },
+    {
+      "slug": "temai-curry-grao-bico-espinafre",
+      "title": "Curry de grão-de-bico e espinafre",
+      "description": "Ensopado vegetariano cremoso de grão-de-bico, tomate, leite de coco e espinafre.",
+      "category": "veggie",
+      "ingredients": [
+        "3 xícaras de grão-de-bico cozido",
+        "2 xícaras de folhas de espinafre",
+        "1 lata de tomate pelado",
+        "200 ml de leite de coco",
+        "1 cebola picada",
+        "2 dentes de alho picados",
+        "1 colher de sopa de curry em pó",
+        "1 colher de sopa de azeite",
+        "sal e suco de limão a gosto"
+      ],
+      "steps": [
+        "Aqueça o azeite e refogue a cebola por 4 minutos.",
+        "Junte alho e curry e mexa por 30 segundos para liberar o aroma sem queimar.",
+        "Acrescente tomate e cozinhe por 6 minutos, amassando os pedaços.",
+        "Adicione grão-de-bico e leite de coco e cozinhe em fogo baixo por 12 minutos.",
+        "Misture o espinafre e cozinhe por mais 2 minutos, apenas até murchar.",
+        "Ajuste o sal, pingue limão e sirva com arroz."
+      ],
+      "prepMinutes": 35,
+      "servings": 4,
+      "imageFile": "temai-curry-grao-bico-espinafre.webp"
+    },
+    {
+      "slug": "temai-abobrinha-recheada-quinoa",
+      "title": "Abobrinha recheada com quinoa",
+      "description": "Abobrinhas assadas com recheio úmido de quinoa, tomate, milho e queijo.",
+      "category": "veggie",
+      "ingredients": [
+        "3 abobrinhas médias",
+        "1 e 1/2 xícara de quinoa cozida",
+        "1 tomate sem sementes em cubos",
+        "1/2 xícara de milho cozido",
+        "1/2 cebola picada",
+        "1 dente de alho picado",
+        "100 g de queijo minas ralado",
+        "1 colher de sopa de azeite",
+        "sal, pimenta e ervas a gosto"
+      ],
+      "steps": [
+        "Aqueça o forno a 200 °C, corte as abobrinhas ao meio e retire parte do miolo com uma colher.",
+        "Pique o miolo e refogue com azeite, cebola e alho por 4 minutos.",
+        "Misture quinoa, tomate, milho, sal, pimenta e ervas e cozinhe por mais 2 minutos.",
+        "Coloque as metades de abobrinha em uma assadeira e distribua o recheio.",
+        "Cubra com queijo e asse por 25 a 30 minutos, até a abobrinha ficar macia sem desmanchar.",
+        "Espere 5 minutos e sirva."
+      ],
+      "prepMinutes": 45,
+      "servings": 3,
+      "imageFile": "temai-abobrinha-recheada-quinoa.webp"
+    },
+    {
+      "slug": "temai-hamburguer-feijao-preto",
+      "title": "Hambúrguer de feijão-preto",
+      "description": "Hambúrguer vegetariano firme e saboroso com feijão-preto, aveia e páprica.",
+      "category": "veggie",
+      "ingredients": [
+        "2 xícaras de feijão-preto cozido e escorrido",
+        "3/4 de xícara de aveia em flocos finos",
+        "1/2 cebola ralada e espremida",
+        "1 dente de alho ralado",
+        "1 colher de chá de páprica defumada",
+        "1 colher de sopa de molho de soja",
+        "2 colheres de sopa de cheiro-verde",
+        "1 colher de sopa de azeite",
+        "sal e pimenta a gosto"
+      ],
+      "steps": [
+        "Amasse o feijão deixando alguns pedaços pequenos para dar textura.",
+        "Misture aveia, cebola, alho, páprica, molho de soja, cheiro-verde e pimenta.",
+        "Descanse a massa por 15 minutos para a aveia absorver a umidade.",
+        "Modele quatro hambúrgueres com as mãos levemente untadas.",
+        "Aqueça o azeite em frigideira antiaderente e doure em fogo médio por 4 a 5 minutos de cada lado.",
+        "Sirva no prato ou em pão com os acompanhamentos desejados."
+      ],
+      "prepMinutes": 40,
+      "servings": 4,
+      "imageFile": "temai-hamburguer-feijao-preto.webp"
+    },
+    {
+      "slug": "temai-macarrao-tomate-assado",
+      "title": "Macarrão cremoso de tomate assado",
+      "description": "Massa envolvida em molho de tomates assados, alho, ricota e manjericão.",
+      "category": "massas",
+      "ingredients": [
+        "350 g de macarrão penne",
+        "600 g de tomates maduros cortados ao meio",
+        "4 dentes de alho com casca",
+        "150 g de ricota",
+        "3 colheres de sopa de azeite",
+        "1/2 xícara da água do cozimento da massa",
+        "folhas de manjericão",
+        "sal e pimenta-do-reino a gosto"
+      ],
+      "steps": [
+        "Aqueça o forno a 220 °C e coloque tomates e alho em uma assadeira.",
+        "Tempere com azeite, sal e pimenta e asse por 25 minutos, até os tomates murcharem e dourarem nas bordas.",
+        "Cozinhe o macarrão em água salgada até ficar al dente e reserve meia xícara da água.",
+        "Retire a casca do alho e bata com tomates, ricota e metade da água reservada até formar um molho.",
+        "Misture o molho à massa em fogo baixo, adicionando mais água se precisar ajustar a cremosidade.",
+        "Finalize com manjericão e sirva."
+      ],
+      "prepMinutes": 45,
+      "servings": 4,
+      "imageFile": "temai-macarrao-tomate-assado.webp"
+    },
+    {
+      "slug": "temai-nhoque-batata-molho-ervas",
+      "title": "Nhoque de batata com molho de ervas",
+      "description": "Nhoques leves de batata servidos com manteiga, ervas frescas e parmesão.",
+      "category": "massas",
+      "ingredients": [
+        "800 g de batatas asterix",
+        "1 gema",
+        "1 a 1 e 1/2 xícara de farinha de trigo",
+        "1 colher de chá de sal",
+        "60 g de manteiga",
+        "1 colher de sopa de sálvia ou manjericão picado",
+        "1 colher de sopa de salsinha picada",
+        "50 g de queijo parmesão ralado",
+        "pimenta-do-reino a gosto"
+      ],
+      "steps": [
+        "Cozinhe as batatas com casca até ficarem macias, descasque ainda mornas e passe pelo espremedor.",
+        "Espalhe o purê para liberar vapor, espere amornar e misture gema e sal.",
+        "Adicione farinha aos poucos, apenas até obter uma massa macia que não grude excessivamente.",
+        "Faça rolos sobre bancada enfarinhada, corte os nhoques e cozinhe em água fervente salgada em pequenas porções.",
+        "Retire cada porção quando subir à superfície e escorra.",
+        "Derreta a manteiga, junte ervas e nhoques por 2 minutos e finalize com parmesão e pimenta."
+      ],
+      "prepMinutes": 70,
+      "servings": 5,
+      "imageFile": "temai-nhoque-batata-molho-ervas.webp"
+    },
+    {
+      "slug": "temai-suco-manga-laranja",
+      "title": "Suco tropical de manga e laranja",
+      "description": "Bebida naturalmente doce e refrescante de manga, laranja e água de coco.",
+      "category": "bebidas",
+      "ingredients": [
+        "1 manga palmer madura em cubos",
+        "suco de 3 laranjas",
+        "1 xícara de água de coco gelada",
+        "1 colher de chá de suco de limão",
+        "gelo a gosto",
+        "folhas de hortelã para finalizar"
+      ],
+      "steps": [
+        "Descasque a manga e retire toda a polpa do caroço.",
+        "Coloque manga, suco de laranja, água de coco e limão no liquidificador.",
+        "Bata por 1 minuto, até ficar completamente liso.",
+        "Prove e ajuste a consistência com um pouco mais de água de coco se necessário.",
+        "Distribua o gelo nos copos e complete com o suco.",
+        "Finalize com hortelã e sirva imediatamente."
+      ],
+      "prepMinutes": 10,
+      "servings": 4,
+      "imageFile": "temai-suco-manga-laranja.webp"
+    },
+    {
+      "slug": "temai-chocolate-quente-cremoso",
+      "title": "Chocolate quente cremoso",
+      "description": "Chocolate quente encorpado com cacau, canela e textura aveludada.",
+      "category": "bebidas",
+      "ingredients": [
+        "500 ml de leite",
+        "2 colheres de sopa de cacau em pó",
+        "80 g de chocolate meio amargo picado",
+        "1 colher de sopa de açúcar",
+        "1 colher de chá de amido de milho",
+        "1 pitada de canela",
+        "1 pitada de sal"
+      ],
+      "steps": [
+        "Separe meia xícara do leite frio e dissolva nela o cacau e o amido.",
+        "Aqueça o restante do leite com açúcar, canela e sal em fogo médio sem deixar ferver.",
+        "Junte a mistura de cacau e mexa continuamente por 3 minutos.",
+        "Acrescente o chocolate picado e continue mexendo em fogo baixo até derreter.",
+        "Cozinhe por mais 1 a 2 minutos, até a bebida cobrir levemente as costas da colher.",
+        "Sirva quente com cuidado."
+      ],
+      "prepMinutes": 15,
+      "servings": 3,
+      "imageFile": "temai-chocolate-quente-cremoso.webp"
+    },
+    {
+      "slug": "temai-bolinhos-frango-cenoura",
+      "title": "Bolinhos assados de frango e cenoura",
+      "description": "Bolinhos macios de frango e cenoura, preparados no forno e fáceis de segurar.",
+      "category": "kids",
+      "ingredients": [
+        "2 xícaras de frango cozido e bem desfiado",
+        "1 cenoura pequena ralada fino",
+        "1 batata média cozida e amassada",
+        "1 ovo",
+        "3 colheres de sopa de aveia em flocos finos",
+        "2 colheres de sopa de queijo ralado",
+        "1 colher de sopa de azeite",
+        "salsinha e uma pitada de sal"
+      ],
+      "steps": [
+        "Aqueça o forno a 200 °C e unte uma assadeira com metade do azeite.",
+        "Misture frango, cenoura, batata, ovo, aveia, queijo, salsinha e pouco sal.",
+        "Descanse a massa por 5 minutos e modele bolinhos pequenos com as mãos úmidas.",
+        "Distribua na assadeira, pincele com o restante do azeite e achate levemente.",
+        "Asse por 15 minutos, vire e asse por mais 8 a 10 minutos, até dourar e o centro estar bem quente.",
+        "Espere amornar, corte os bolinhos para crianças pequenas e sirva."
+      ],
+      "prepMinutes": 40,
+      "servings": 5,
+      "imageFile": "temai-bolinhos-frango-cenoura.webp"
+    },
+    {
+      "slug": "temai-panquequinhas-banana",
+      "title": "Panquequinhas de banana",
+      "description": "Mini panquecas macias de banana e aveia, sem necessidade de açúcar na massa.",
+      "category": "kids",
+      "ingredients": [
+        "2 bananas maduras",
+        "2 ovos",
+        "3/4 de xícara de aveia em flocos finos",
+        "1/2 colher de chá de fermento químico",
+        "1 pitada de canela",
+        "1 colher de chá de manteiga para untar",
+        "frutas macias para acompanhar"
+      ],
+      "steps": [
+        "Amasse as bananas até formar um purê quase liso.",
+        "Misture os ovos, a aveia e a canela e deixe descansar por 5 minutos.",
+        "Incorpore o fermento delicadamente.",
+        "Aqueça uma frigideira antiaderente em fogo baixo e unte com pouca manteiga.",
+        "Coloque pequenas porções e cozinhe por cerca de 2 minutos, até surgirem bolhas; vire e doure por mais 1 minuto.",
+        "Sirva morna com frutas cortadas de forma adequada à idade da criança."
+      ],
+      "prepMinutes": 20,
+      "servings": 4,
+      "imageFile": "temai-panquequinhas-banana.webp"
+    }
+  ]
+}

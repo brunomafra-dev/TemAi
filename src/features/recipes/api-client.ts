@@ -87,7 +87,7 @@ export type UserNotificationView = {
   metadata?: Record<string, unknown>;
 };
 
-export type RecipeCommentView = {
+type RecipeCommentView = {
   id: string;
   body: string;
   authorName: string;

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { RatingStars } from "@/components/recipes/rating-stars";
 import { Badge } from "@/components/ui/badge";
@@ -21,7 +21,6 @@ import {
   updateLibraryRecipeComment,
   type LibraryRecipeFeedback,
 } from "@/features/recipes/api-client";
-import { LIBRARY_RECIPES } from "@/features/recipes/library-recipes";
 import { addShoppingItemsFromRecipe } from "@/features/recipes/shopping-storage";
 import {
   getAuthoredRecipes,
@@ -330,6 +329,7 @@ function scaleIngredientLine(line: string, multiplier: number): string {
 
 export default function RecipeDetailsPage() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
   const searchParams = useSearchParams();
 
   const recipeId = params.id;
@@ -427,7 +427,10 @@ export default function RecipeDetailsPage() {
       if (origin === "library") {
         try {
           setIsLoading(true);
-          const response = await fetch(`/api/library/meal/${encodeURIComponent(recipeId)}`);
+          const response = await fetch(
+            `/api/library/meal/${encodeURIComponent(recipeId)}?catalog=wave-100-20260814`,
+            { cache: "no-store" },
+          );
           if (!response.ok) {
             throw new Error("Receita da biblioteca não encontrada.");
           }
@@ -440,16 +443,11 @@ export default function RecipeDetailsPage() {
           }
         } catch (error) {
           if (isMounted) {
-            const fallbackRecipe = LIBRARY_RECIPES.find((item) => item.id === recipeId) ?? null;
-            setRecipe(fallbackRecipe);
+            setRecipe(null);
             setErrorMessage(
-              fallbackRecipe
-                ? ""
-                : error instanceof Error
-                  ? error.message
-                  : "Não foi possível carregar receita da biblioteca.",
+              error instanceof Error ? error.message : "Não foi possível carregar receita da biblioteca.",
             );
-            setIsSaved(Boolean(fallbackRecipe && isRecipeSaved(recipeId)));
+            setIsSaved(false);
           }
         } finally {
           if (isMounted) {
@@ -999,7 +997,7 @@ export default function RecipeDetailsPage() {
     setIsTouchOpen(false);
     setIsTouchClosing(false);
     setTouchError("");
-    window.location.href = `/receita/${authored.id}?origin=manual`;
+    router.push(`/receita/${authored.id}?origin=manual`);
   }
 
   return (
@@ -1048,6 +1046,7 @@ export default function RecipeDetailsPage() {
                 <Badge>Serve ~{scaledServingsLabel} pessoa(s)</Badge>
                 <Badge>{recipeDifficulty}</Badge>
                 <Badge>{recipe.sourceLabel}</Badge>
+                {recipe.imageLabel ? <Badge>{recipe.imageLabel}</Badge> : null}
               </div>
               {recipe.nutrition ? (
                 <details className="rounded-2xl border border-[#E5D7BF] bg-[#FFFCF7] p-3">

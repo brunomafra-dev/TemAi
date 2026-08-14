@@ -10,7 +10,11 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { parseIngredientsText } from "@/features/recipes/helpers";
 import { buildAuthHeaders } from "@/features/recipes/api-client";
-import { getMyRecipes, removeMyRecipe, upsertMyRecipe } from "@/features/recipes/local-storage";
+import {
+  getAuthoredRecipes,
+  removeAuthoredRecipe,
+  upsertAuthoredRecipe,
+} from "@/features/recipes/local-storage";
 import {
   getSubscriptionState,
   syncSubscriptionFromCloud,
@@ -18,6 +22,7 @@ import {
 } from "@/features/profile/subscription-storage";
 import type { Recipe } from "@/features/recipes/types";
 import { slugify } from "@/lib/utils";
+import { publicEnv } from "@/lib/env-public";
 
 const heroImage =
   "https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&fit=crop&w=1500&q=80";
@@ -86,7 +91,7 @@ const SavedRecipeRow = memo(function SavedRecipeRow({
 SavedRecipeRow.displayName = "SavedRecipeRow";
 
 export default function CreatePage() {
-  const [recipes, setRecipes] = useState<Recipe[]>(() => getMyRecipes());
+  const [recipes, setRecipes] = useState<Recipe[]>(() => getAuthoredRecipes());
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [ingredientsText, setIngredientsText] = useState("");
@@ -202,7 +207,7 @@ export default function CreatePage() {
   }
 
   const handleDeleteRecipe = useCallback((recipeId: string) => {
-    setRecipes(removeMyRecipe(recipeId));
+    setRecipes(removeAuthoredRecipe(recipeId));
   }, []);
 
   function handleImageChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -309,7 +314,7 @@ export default function CreatePage() {
 
   async function handleSave(localOnly: boolean) {
     const recipe = buildManualRecipe();
-    const nextRecipes = upsertMyRecipe(recipe);
+    const nextRecipes = upsertAuthoredRecipe(recipe);
     setRecipes(nextRecipes);
 
     if (localOnly) {
@@ -388,6 +393,14 @@ export default function CreatePage() {
             >
               Abrir IA
             </Link>
+            {publicEnv.socialImportEnabled ? (
+              <Link
+                href="/importar-video"
+                className="rounded-full bg-white/20 px-4 py-2 text-xs font-semibold text-[#FFF7E9] backdrop-blur"
+              >
+                Importar vídeo
+              </Link>
+            ) : null}
           </div>
           <p className="mt-3 text-xs text-[#E6D7BF]">
             Por voz: gravar áudio -&gt; transcrever -&gt; IA estrutura ingredientes e preparo -&gt; você

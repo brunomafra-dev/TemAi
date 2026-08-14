@@ -6,7 +6,8 @@ import { rateLimitResponse } from "@/features/security/auth-user";
 import { elapsedMs, logApiEvent } from "@/lib/observability";
 
 const SEARCH_CACHE_HEADERS = {
-  "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+  "Cache-Control": "no-store, max-age=0, must-revalidate",
+  "X-TemAi-Catalog-Version": "wave-100-20260814",
 };
 
 function readIntParam(

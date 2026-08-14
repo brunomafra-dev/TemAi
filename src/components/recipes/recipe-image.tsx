@@ -3,8 +3,7 @@
 import Image, { type ImageProps } from "next/image";
 import { memo, useEffect, useMemo, useState } from "react";
 
-const RECIPE_PLACEHOLDER_SRC =
-  "https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&fit=crop&w=1200&q=80";
+const RECIPE_PLACEHOLDER_SRC = "/icon.png";
 const FALLBACK_TIMEOUT_MS = 8000;
 
 const nextImageHosts = new Set([
@@ -26,6 +25,7 @@ type RecipeImageProps = Omit<ImageProps, "src" | "alt" | "onLoad" | "onError"> &
   imageClassName?: string;
   overlayClassName?: string;
   showIllustrativeOverlay?: boolean;
+  imageLabel?: string;
 };
 
 function normalizeRecipeImageSource(value?: string | null): string | null {
@@ -62,6 +62,7 @@ export const RecipeImage = memo(function RecipeImage({
   imageClassName = "",
   overlayClassName = "",
   showIllustrativeOverlay = true,
+  imageLabel,
   priority = false,
   loading,
   decoding = "async",
@@ -85,6 +86,7 @@ export const RecipeImage = memo(function RecipeImage({
       imageClassName={imageClassName}
       overlayClassName={overlayClassName}
       showIllustrativeOverlay={showIllustrativeOverlay}
+      imageLabel={imageLabel}
       priority={priority}
       loading={loading}
       decoding={decoding}
@@ -109,6 +111,7 @@ function RecipeImageState({
   imageClassName = "",
   overlayClassName = "",
   showIllustrativeOverlay = true,
+  imageLabel,
   priority = false,
   loading,
   decoding = "async",
@@ -136,6 +139,9 @@ function RecipeImageState({
 
   const useCssFallback = isFallback && placeholderFailed;
   const unoptimized = shouldBypassNextOptimizer(activeSource);
+  const resolvedImageClassName = isFallback
+    ? `object-contain bg-white p-[18%] ${imageClassName}`
+    : imageClassName;
 
   return (
     <div className={`relative overflow-hidden bg-[#F4E6D3] ${className}`}>
@@ -163,7 +169,7 @@ function RecipeImageState({
           loading={priority ? undefined : loading || "lazy"}
           decoding={decoding}
           unoptimized={unoptimized}
-          className={`transition duration-700 ${isLoaded ? "opacity-100" : "opacity-0"} ${imageClassName}`}
+          className={`transition duration-700 ${isLoaded ? "opacity-100" : "opacity-0"} ${resolvedImageClassName}`}
           onLoad={() => setIsLoaded(true)}
           onError={() => {
             if (activeSource === fallbackSrc || activeSource === RECIPE_PLACEHOLDER_SRC) {
@@ -178,10 +184,10 @@ function RecipeImageState({
         />
       )}
 
-      {isFallback && showIllustrativeOverlay ? (
+      {(isFallback || imageLabel) && showIllustrativeOverlay ? (
         <div className={`absolute inset-x-0 bottom-0 px-3 py-2 ${overlayClassName}`}>
           <span className="inline-flex rounded-full bg-[#2A1E17]/28 px-2.5 py-1 text-[10px] font-semibold text-white/78 backdrop-blur-sm">
-            Imagem ilustrativa
+            {isFallback ? "Imagem ilustrativa" : imageLabel || "Imagem ilustrativa"}
           </span>
         </div>
       ) : null}

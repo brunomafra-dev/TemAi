@@ -20,6 +20,15 @@ export interface ImportedRecipeDraft {
   moderationReason?: string;
   moderationResult?: Record<string, unknown>;
   moderatedAt?: string;
+  sourceId?: string;
+  rightsBasis?: "temai_original" | "written_license" | "open_license" | "user_grant" | "unknown";
+  rightsStatus?: "cleared" | "review" | "legacy_transition" | "blocked";
+  attribution?: string;
+  imageKind?: "owned" | "licensed" | "ai_generated" | "placeholder";
+  imageLabel?: string;
+  imageStoragePath?: string;
+  imageMime?: string;
+  imageBytes?: number;
 }
 
 interface RecipeJsonLd {
@@ -296,52 +305,4 @@ export async function importRecipeFromUrl(url: string): Promise<ImportedRecipeDr
     sourceUrl: parsedUrl.toString(),
     sourceRating: Number.isFinite(sourceRating) ? sourceRating : undefined,
   };
-}
-
-async function fetchXml(url: string): Promise<string> {
-  const response = await fetch(url, { next: { revalidate: 60 * 60 } });
-  if (!response.ok) {
-    throw new Error(`Falha ao carregar sitemap: ${url}`);
-  }
-  return readResponseText(response);
-}
-
-function extractLocEntries(xml: string): string[] {
-  const regex = /<loc>([^<]+)<\/loc>/gi;
-  const urls: string[] = [];
-  let match: RegExpExecArray | null;
-  while ((match = regex.exec(xml)) !== null) {
-    const value = match[1]?.trim();
-    if (value) urls.push(value);
-  }
-  return urls;
-}
-
-export async function collectTudoGostosoRecipeUrls(targetCount: number): Promise<string[]> {
-  const root = "https://www.tudogostoso.com.br/sitemap.xml";
-  const indexXml = await fetchXml(root);
-  const sitemapUrls = extractLocEntries(indexXml).filter((url) => /sitemap/i.test(url));
-
-  const recipeUrls: string[] = [];
-  for (const sitemapUrl of sitemapUrls) {
-    if (recipeUrls.length >= targetCount) break;
-
-    try {
-      const sitemapXml = await fetchXml(sitemapUrl);
-      const urls = extractLocEntries(sitemapXml).filter((url) =>
-        /tudogostoso\.com\.br\/(receita|receitas)\//i.test(url),
-      );
-
-      for (const url of urls) {
-        if (recipeUrls.length >= targetCount) break;
-        if (!recipeUrls.includes(url)) {
-          recipeUrls.push(url);
-        }
-      }
-    } catch {
-      // ignore broken sitemap and continue
-    }
-  }
-
-  return recipeUrls.slice(0, targetCount);
 }

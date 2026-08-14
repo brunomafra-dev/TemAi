@@ -34,7 +34,7 @@ import {
   syncUserProfileFromCloud,
   type UserProfile,
 } from "@/features/profile/storage";
-import { getMyRecipes, getSavedRecipeRefs } from "@/features/recipes/local-storage";
+import { getAuthoredRecipes, getSavedRecipeRefs } from "@/features/recipes/local-storage";
 import { syncSavedRecipeRefsFromCloud } from "@/features/recipes/saved-recipes-cloud";
 import type { SavedRecipeRef } from "@/features/recipes/types";
 import { buildAuthHeaders } from "@/features/recipes/api-client";
@@ -174,7 +174,7 @@ export default function ProfilePage() {
     },
   ]);
 
-  const myRecipes = useMemo(() => getMyRecipes(), []);
+  const myRecipes = useMemo(() => getAuthoredRecipes(), []);
   const unlockedBadges = useMemo(() => {
     return Array.from(new Set(["estagiario", ...cloudBadgeSlugs, ...personalBadgeSlugs]));
   }, [cloudBadgeSlugs, personalBadgeSlugs]);

@@ -1,7 +1,7 @@
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
 
-export type SubscriptionPlan = "free" | "premium";
-export type SubscriptionStatus = "active" | "canceled" | "past_due" | "expired";
+type SubscriptionPlan = "free" | "premium";
+type SubscriptionStatus = "active" | "canceled" | "past_due" | "expired";
 
 export type SubscriptionState = {
   plan: SubscriptionPlan;
@@ -74,7 +74,7 @@ export function getSubscriptionState(): SubscriptionState {
   }
 }
 
-export function saveSubscriptionState(next: SubscriptionState): void {
+function saveSubscriptionState(next: SubscriptionState): void {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
 }

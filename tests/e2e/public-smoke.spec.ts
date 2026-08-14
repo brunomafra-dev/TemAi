@@ -1,0 +1,69 @@
+import { expect, test } from "@playwright/test";
+
+test("legal pages stay publicly available", async ({ page }) => {
+  await page.goto("/privacidade");
+  await expect(page.getByRole("heading", { name: "Política de Privacidade" })).toBeVisible();
+  await page.goto("/termos");
+  await expect(page.getByRole("heading", { name: "Termos de Uso" })).toBeVisible();
+});
+
+test("local recipe placeholder is available offline-safe", async ({ request }) => {
+  const response = await request.get("/icon.png");
+  expect(response.ok()).toBeTruthy();
+  expect(response.headers()["content-type"]).toContain("image/png");
+});
+
+test("catalog filters expose only the reviewed wave", async ({ request }) => {
+  const expectedCategories = {
+    principais: 28,
+    sobremesas: 18,
+    lanches: 14,
+    veggie: 14,
+    massas: 10,
+    bebidas: 8,
+    kids: 8,
+  } as const;
+
+  for (const [category, expectedTotal] of Object.entries(expectedCategories)) {
+    const response = await request.get(
+      `/api/library/search?category=${category}&page=1&pageSize=24&seed=e2e-wave-100&catalog=wave-100-20260814`,
+    );
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()["cache-control"]).toContain("no-store");
+    expect(response.headers()["x-temai-catalog-version"]).toBe("wave-100-20260814");
+
+    const body = (await response.json()) as {
+      recipes: Array<{
+        category?: string;
+        sourceLabel?: string;
+        imageUrl?: string;
+      }>;
+      pagination: { total: number };
+    };
+
+    expect(body.pagination.total).toBe(expectedTotal);
+    expect(body.recipes.length).toBeGreaterThan(0);
+    for (const recipe of body.recipes) {
+      expect(recipe.category).toBe(category);
+      expect(recipe.sourceLabel).toBe("TemAi Cozinha");
+      expect(recipe.imageUrl).toContain("/storage/v1/object/public/recipe-images/originals/wave-");
+    }
+  }
+});
+
+test("service worker serves the offline fallback", async ({ context, page }) => {
+  await page.goto("/");
+  await page.waitForFunction(async () => {
+    if (!("serviceWorker" in navigator)) return false;
+    await navigator.serviceWorker.ready;
+    return Boolean(navigator.serviceWorker.controller);
+  });
+
+  await context.setOffline(true);
+  try {
+    await page.goto(`/offline-check-${Date.now()}`);
+    await expect(page.getByRole("heading", { name: /offline/i })).toBeVisible();
+  } finally {
+    await context.setOffline(false);
+  }
+});

@@ -1,10 +1,10 @@
 "use client";
 
-export const MAX_PROFILE_PHOTO_SOURCE_BYTES = 12 * 1024 * 1024;
-export const PROFILE_PHOTO_TARGET_SIZE = 512;
+const MAX_PROFILE_PHOTO_SOURCE_BYTES = 12 * 1024 * 1024;
+const PROFILE_PHOTO_TARGET_SIZE = 512;
 const PROFILE_PHOTO_QUALITY = 0.82;
 
-export class ProfilePhotoError extends Error {
+class ProfilePhotoError extends Error {
   constructor(message: string) {
     super(message);
     this.name = "ProfilePhotoError";

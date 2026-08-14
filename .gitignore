@@ -46,6 +46,9 @@ yarn-error.log*
 playwright-report/
 test-results/
 
+# recipe image generation intermediates (catalog uses WebP)
+/content/catalog/images/wave-*/*.png
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

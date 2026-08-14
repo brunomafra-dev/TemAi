@@ -21,6 +21,8 @@ import {
   validationErrorResponse,
 } from "@/lib/input-validation";
 import { slugify } from "@/lib/utils";
+import { serverEnv } from "@/lib/env-server";
+import { generateAndStoreRecipeImage, storeOwnedRecipeImage } from "@/features/recipes/ai-image";
 
 interface PublishManualPayload {
   title?: string;
@@ -56,14 +58,23 @@ function normalizeAuthorHandle(value: string): string {
   );
 }
 
-function isSupportedImageReference(value: string): boolean {
-  if (/^data:image\/[a-z0-9.+-]+;base64,/i.test(value)) return true;
+function isTemAiRecipeImage(value: string): boolean {
   try {
-    const parsedImageUrl = new URL(value);
-    return ["http:", "https:"].includes(parsedImageUrl.protocol);
+    const image = new URL(value);
+    const storage = new URL(serverEnv.supabaseUrl());
+    return (
+      image.protocol === "https:" &&
+      image.hostname === storage.hostname &&
+      image.pathname.includes("/storage/v1/object/public/recipe-images/")
+    );
   } catch {
     return false;
   }
+}
+
+function isSupportedImageReference(value: string): boolean {
+  if (/^data:image\/[a-z0-9.+-]+;base64,/i.test(value)) return true;
+  return value === "/icon.png" || isTemAiRecipeImage(value);
 }
 
 async function getAuthorProfile(userId: string): Promise<{
@@ -196,6 +207,14 @@ export async function POST(request: Request) {
     const unique = Date.now().toString(36).slice(-6);
     const slug = `manual-${slugify(title)}-${unique}`.slice(0, 120);
 
+    const image = !moderation.allowed
+      ? { imageUrl: "/icon.png", imageKind: "placeholder" as const, imageLabel: "Imagem ilustrativa" }
+      : imageUrl?.startsWith("data:image/")
+        ? await storeOwnedRecipeImage({ recipeKey: slug, dataUrl: imageUrl })
+        : imageUrl && isTemAiRecipeImage(imageUrl)
+          ? { imageUrl, imageKind: "owned" as const, imageLabel: "Imagem da receita" }
+          : await generateAndStoreRecipeImage({ recipeKey: slug, title, ingredients });
+
     await upsertImportedRecipeToSupabase({
       slug,
       title,
@@ -205,7 +224,10 @@ export async function POST(request: Request) {
       steps,
       prepMinutes,
       servings,
-      imageUrl: imageUrl || undefined,
+      imageUrl: image.imageUrl,
+      imageKind: image.imageKind,
+      imageLabel: image.imageLabel,
+      imageStoragePath: image.storagePath,
       sourceName: `@${authorHandle}`,
       sourceUrl: `temai://community/${slug}`,
       isPublished: moderation.allowed,
@@ -214,6 +236,9 @@ export async function POST(request: Request) {
       moderationReason: moderation.reason || undefined,
       moderationResult: moderation.result,
       moderatedAt: new Date().toISOString(),
+      rightsBasis: "user_grant",
+      rightsStatus: "cleared",
+      attribution: `@${authorHandle}`,
     });
 
     if (!moderation.allowed) {

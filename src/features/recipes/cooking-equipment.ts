@@ -20,7 +20,7 @@ export const COOKING_EQUIPMENT_LABELS: Record<CookingEquipment, string> = {
 
 const COOKING_EQUIPMENT_SET = new Set<string>(COOKING_EQUIPMENT_VALUES);
 
-export function isCookingEquipment(value: unknown): value is CookingEquipment {
+function isCookingEquipment(value: unknown): value is CookingEquipment {
   return typeof value === "string" && COOKING_EQUIPMENT_SET.has(value);
 }
 

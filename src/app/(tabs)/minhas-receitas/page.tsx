@@ -2,21 +2,41 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RecipeCard } from "@/components/recipes/recipe-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getUserProfile } from "@/features/profile/storage";
-import { getMyRecipes, removeMyRecipe } from "@/features/recipes/local-storage";
+import {
+  getAuthoredRecipes,
+  removeAuthoredRecipe,
+  upsertAuthoredRecipe,
+} from "@/features/recipes/local-storage";
 import { buildAuthHeaders } from "@/features/recipes/api-client";
 import type { Recipe } from "@/features/recipes/types";
 
 export default function MyRecipesPage() {
   const router = useRouter();
-  const [recipes, setRecipes] = useState<Recipe[]>(() => getMyRecipes());
+  const [recipes, setRecipes] = useState<Recipe[]>(() => getAuthoredRecipes());
   const [publishingById, setPublishingById] = useState<Record<string, boolean>>({});
   const [publishedById, setPublishedById] = useState<Record<string, boolean>>({});
   const [publishErrorById, setPublishErrorById] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    let mounted = true;
+    buildAuthHeaders()
+      .then(async (headers) => {
+        const response = await fetch("/api/my-recipes", { headers, cache: "no-store" });
+        if (!response.ok) return;
+        const payload = (await response.json()) as { recipes?: Recipe[] };
+        for (const recipe of payload.recipes || []) upsertAuthoredRecipe(recipe);
+        if (mounted) setRecipes(getAuthoredRecipes());
+      })
+      .catch(() => undefined);
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   function goBack() {
     if (typeof window !== "undefined" && window.history.length > 1) {
@@ -26,8 +46,14 @@ export default function MyRecipesPage() {
     router.push("/perfil");
   }
 
-  function handleDeleteRecipe(recipeId: string) {
-    setRecipes(removeMyRecipe(recipeId));
+  async function handleDeleteRecipe(recipeId: string) {
+    setRecipes(removeAuthoredRecipe(recipeId));
+    const headers = await buildAuthHeaders();
+    await fetch("/api/my-recipes", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json", ...headers },
+      body: JSON.stringify({ id: recipeId }),
+    }).catch(() => undefined);
   }
 
   async function handlePublishRecipe(recipe: Recipe) {
@@ -125,7 +151,7 @@ export default function MyRecipesPage() {
                 variant="outline"
                 size="sm"
                 className="w-full"
-                onClick={() => handleDeleteRecipe(recipe.id)}
+                onClick={() => void handleDeleteRecipe(recipe.id)}
               >
                 Remover da lista
               </Button>

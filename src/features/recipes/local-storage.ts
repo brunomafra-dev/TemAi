@@ -37,7 +37,7 @@ export function getAuthoredRecipes(): Recipe[] {
   return legacy;
 }
 
-export function saveAuthoredRecipes(recipes: Recipe[]): void {
+function saveAuthoredRecipes(recipes: Recipe[]): void {
   writeJsonArray(AUTHORED_RECIPES_KEY, recipes);
 }
 
@@ -108,9 +108,3 @@ export function removeSavedRecipeRef(recipeId: string): SavedRecipeRef[] {
 export function isRecipeSaved(recipeId: string): boolean {
   return getSavedRecipeRefs().some((item) => item.recipeId === recipeId);
 }
-
-// Backward-compatible aliases
-export const getMyRecipes = getAuthoredRecipes;
-export const saveMyRecipes = saveAuthoredRecipes;
-export const upsertMyRecipe = upsertAuthoredRecipe;
-export const removeMyRecipe = removeAuthoredRecipe;

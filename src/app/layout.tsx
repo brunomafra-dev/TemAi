@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Lora, Nunito } from "next/font/google";
 import "./globals.css";
+import { ServiceWorkerRegistration } from "@/components/pwa/service-worker-registration";
 
 const nunito = Nunito({
   variable: "--font-nunito",
@@ -50,7 +51,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={`${nunito.variable} ${lora.variable} h-full`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        <ServiceWorkerRegistration />
+      </body>
     </html>
   );
 }

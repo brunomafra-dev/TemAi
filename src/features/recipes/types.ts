@@ -6,6 +6,12 @@ export type LibraryCategory =
   "principais" | "veggie" | "massas" | "kids" | "sobremesas" | "bebidas" | "lanches";
 
 export type RecipeOrigin = "ai" | "library" | "manual";
+export type RecipeRightsBasis =
+  "temai_original" | "written_license" | "open_license" | "user_grant" | "unknown";
+export type RecipeRightsStatus = "cleared" | "review" | "legacy_transition" | "blocked";
+export type RecipeImageKind = "owned" | "licensed" | "ai_generated" | "placeholder";
+export type RecipeImportState =
+  "uploading" | "uploaded" | "processing" | "review" | "saved" | "failed" | "deleted";
 
 export interface NutritionEstimate {
   caloriesKcal: number;
@@ -35,9 +41,29 @@ export interface Recipe {
   servings: number;
   difficulty?: RecipeDifficulty;
   imageUrl?: string;
+  sourceUrl?: string;
+  attribution?: string;
+  imageKind?: RecipeImageKind;
+  imageLabel?: string;
   nutrition?: NutritionEstimate;
   sourceLabel: string;
   origin: RecipeOrigin;
+}
+
+export interface RecipeImportDraft {
+  title: string;
+  description: string;
+  category: LibraryCategory;
+  ingredients: string[];
+  steps: string[];
+  prepMinutes: number;
+  servings: number;
+  estimatedFields: Array<
+    "title" | "description" | "category" | "ingredients" | "steps" | "prepMinutes" | "servings"
+  >;
+  confidence: number;
+  sourceType: "uploaded_video";
+  state: RecipeImportState;
 }
 
 export interface SavedRecipeRef {

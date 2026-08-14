@@ -101,6 +101,13 @@ export default function PrivacyPage() {
           organizar conteúdo e aplicar proteções contra abuso. Evite enviar documentos, dados de terceiros ou
           informações pessoais que não sejam necessárias para a receita.
         </p>
+        <p>
+          Na importação de receita, o arquivo é enviado diretamente para armazenamento privado e processado
+          pela API da OpenAI para transcrição e estruturação. A OpenAI informa que dados enviados à API não
+          são usados para treinamento por padrão; logs de monitoramento de abuso podem ser retidos por até 30
+          dias, salvo configuração ou obrigação diferente. O TemAI não extrai quadros nem marcas-d’água do
+          vídeo para criar a imagem da receita.
+        </p>
 
         <h2 className="font-semibold text-[#2A1E17]">6. Compartilhamento e fornecedores</h2>
         <p>
@@ -137,6 +144,11 @@ export default function PrivacyPage() {
           <li>
             Logs de IA e segurança: mantidos pelo prazo necessário para custo, auditoria, prevenção a abuso e
             defesa.
+          </li>
+          <li>
+            Importação por vídeo: arquivo e transcrição são apagados após a criação do rascunho; em falhas, o
+            arquivo pode permanecer por até 24 horas para nova tentativa. Rascunhos não salvos expiram em 7
+            dias.
           </li>
           <li>
             Assinaturas e suporte: mantidos pelo prazo necessário para cobrança, atendimento, obrigações

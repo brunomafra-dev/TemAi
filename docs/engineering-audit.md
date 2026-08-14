@@ -1,6 +1,6 @@
 # Engineering Audit
 
-Last updated: 2026-06-29
+Last updated: 2026-08-14
 
 ## Scope
 
@@ -30,9 +30,10 @@ This audit covers repository engineering quality only. It does not change produc
 - Several client pages are too large and mix UI, state, persistence, and API orchestration.
 - `src/app/receita/[id]/page.tsx`, `src/app/(tabs)/perfil/page.tsx`, `src/app/(tabs)/gerar-receita-ia/page.tsx`, and `src/app/(tabs)/page.tsx` are high-risk files for regressions.
 - Some Supabase grants and public policies are historically broad and should be re-reviewed in a database-specific sprint.
-- External recipe images are unreliable because some providers block hotlinking.
+- External recipe images remain only during a time-bounded legacy transition; the final catalog is restricted
+  to TemAi Storage or the local placeholder.
 - `.env.local` exists locally and must remain ignored; never copy values into docs, issues, or logs.
-- `npm audit` currently reports transitive vulnerabilities that need a dependency-maintenance sprint.
+- Production dependency audit must remain free of high/critical vulnerabilities.
 
 ## Future Refactor Candidates
 
@@ -52,7 +53,8 @@ This audit covers repository engineering quality only. It does not change produc
 - Public recipe read access is expected for the library.
 - Historical rating policies were later hardened for authenticated writes.
 - Badge refresh functions are granted to broad roles in migrations; verify whether public execution is still required.
-- No storage bucket migration was found in the repository audit; if Storage is used later, add bucket/policy migrations.
+- `recipe-images` is public-read/backend-write; `recipe-imports` is private and user-folder scoped.
+- Recipe sources, rights states, replacements and import jobs have dedicated RLS policies.
 
 ## Performance Notes
 
@@ -69,5 +71,9 @@ Required checks:
 npm run lint
 npm run typecheck
 npm run build
+npm test
+npm run test:e2e
 npm run security:scan-secrets
+npm run audit:recipes
+npm run audit:recipe-media
 ```

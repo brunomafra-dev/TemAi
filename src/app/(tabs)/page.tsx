@@ -21,7 +21,6 @@ import {
   type PopularRecipeView,
   type UserNotificationView,
 } from "@/features/recipes/api-client";
-import { LIBRARY_RECIPES } from "@/features/recipes/library-recipes";
 import { getRecipeDifficulty } from "@/features/recipes/quality";
 import {
   clearCheckedShoppingItems,
@@ -33,6 +32,7 @@ import {
 } from "@/features/recipes/shopping-storage";
 import type { Recipe } from "@/features/recipes/types";
 import { cn, normalizeText } from "@/lib/utils";
+import { publicEnv } from "@/lib/env-public";
 
 const heroImage =
   "https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=1500&q=80";
@@ -43,111 +43,41 @@ const categories = [
   {
     id: "principais",
     label: "Principais",
-    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80",
+    image: "/categories/principais.webp",
   },
   {
     id: "veggie",
     label: "Veggie",
-    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80",
+    image: "/categories/veggie.webp",
   },
   {
     id: "massas",
     label: "Massas",
-    image: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=500&q=80",
+    image: "/categories/massas.webp",
   },
   {
     id: "kids",
     label: "Kids",
-    image: "https://gastronomiacarioca.zonasul.com.br/wp-content/uploads/2020/10/comida_crianca_zonasul.jpg",
+    image: "/categories/kids.webp",
   },
   {
     id: "sobremesas",
     label: "Sobremesas",
-    image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=500&q=80",
+    image: "/categories/sobremesas.webp",
   },
   {
     id: "lanches",
     label: "Lanches",
-    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80",
+    image: "/categories/lanches.webp",
   },
   {
     id: "bebidas",
     label: "Bebidas",
-    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80",
+    image: "/categories/bebidas.webp",
   },
 ];
 
-const popularCategories = [
-  "principais",
-  "veggie",
-  "massas",
-  "kids",
-  "sobremesas",
-  "lanches",
-  "bebidas",
-] as const;
 type Category = (typeof categories)[number];
-
-const libraryMetaById: Record<
-  string,
-  {
-    category: string;
-    ratingAverage: number;
-    ratingCount: number;
-    image: string;
-    author: string;
-    viewCount: number;
-  }
-> = {
-  "library-macarrao-alho-e-oleo": {
-    category: "massas",
-    ratingAverage: 0,
-    ratingCount: 0,
-    image: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80",
-    author: "Chef Amanda",
-    viewCount: 0,
-  },
-  "library-omelete-cremosa": {
-    category: "fit",
-    ratingAverage: 0,
-    ratingCount: 0,
-    image: "https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=900&q=80",
-    author: "TemAi Test Kitchen",
-    viewCount: 0,
-  },
-  "library-arroz-forno-legumes": {
-    category: "principais",
-    ratingAverage: 0,
-    ratingCount: 0,
-    image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80",
-    author: "Chef Lucas",
-    viewCount: 0,
-  },
-  "library-frango-grelhado-limao": {
-    category: "fit",
-    ratingAverage: 0,
-    ratingCount: 0,
-    image: "https://images.unsplash.com/photo-1604909052743-94e838986d24?auto=format&fit=crop&w=900&q=80",
-    author: "Marta Fit",
-    viewCount: 0,
-  },
-  "library-bolo-banana-rapido": {
-    category: "sobremesas",
-    ratingAverage: 0,
-    ratingCount: 0,
-    image: "https://images.unsplash.com/photo-1603532648955-039310d9ed75?auto=format&fit=crop&w=900&q=80",
-    author: "Cozinha da Nina",
-    viewCount: 0,
-  },
-  "library-sopa-abobora-gengibre": {
-    category: "veggie",
-    ratingAverage: 0,
-    ratingCount: 0,
-    image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80",
-    author: "Verde & Sabor",
-    viewCount: 0,
-  },
-};
 
 type PopularRecipeEntry = {
   recipe: Recipe;
@@ -206,7 +136,8 @@ const PopularRecipeCard = memo(function PopularRecipeCard({ entry }: { entry: Po
           sizes="40vw"
           className="h-[122px] w-full"
           imageClassName="object-cover"
-          showIllustrativeOverlay={false}
+          showIllustrativeOverlay={Boolean(entry.recipe.imageLabel)}
+          imageLabel={entry.recipe.imageLabel}
         />
         <div className="absolute inset-0 bg-[#2A1E17]/30" />
         <div className="absolute left-2 top-2 flex gap-1.5">
@@ -296,7 +227,9 @@ export default function HomePage() {
         setIsPopularLoading(true);
       }
       try {
-        const response = await fetch("/api/library/popular?limit=7");
+        const response = await fetch("/api/library/popular?limit=7&catalog=wave-100-20260814", {
+          cache: "no-store",
+        });
         if (!response.ok) {
           throw new Error("Falha ao carregar populares.");
         }
@@ -496,37 +429,6 @@ export default function HomePage() {
     }
   }, []);
 
-  const fallbackPopularRecipes = useMemo(() => {
-    return LIBRARY_RECIPES.map((recipe) => {
-      const metadata = libraryMetaById[recipe.id] ?? {
-        category: "principais",
-        ratingAverage: 0,
-        ratingCount: 0,
-        image: "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=900&q=80",
-        author: recipe.sourceLabel,
-        viewCount: 0,
-      };
-
-      return {
-        recipe,
-        ...metadata,
-      };
-    })
-      .filter((entry) => popularCategories.includes(entry.category as (typeof popularCategories)[number]))
-      .filter((entry) => {
-        if (!searchTerm.trim()) {
-          return true;
-        }
-
-        const normalizedQuery = normalizeText(searchTerm);
-        return (
-          normalizeText(entry.recipe.title).includes(normalizedQuery) ||
-          entry.recipe.ingredients.some((ingredient) => normalizeText(ingredient).includes(normalizedQuery))
-        );
-      })
-      .sort((a, b) => b.viewCount - a.viewCount || b.ratingAverage - a.ratingAverage);
-  }, [searchTerm]);
-
   const popularRecipes = useMemo(() => {
     if (isPopularLoading) return [];
 
@@ -551,9 +453,8 @@ export default function HomePage() {
       viewCount: entry.viewCount,
     }));
 
-    if (orderedFeatured.length > 0) return orderedFeatured;
-    return fallbackPopularRecipes.slice(0, 5);
-  }, [fallbackPopularRecipes, isPopularLoading, popularApiRecipes, searchTerm]);
+    return orderedFeatured;
+  }, [isPopularLoading, popularApiRecipes, searchTerm]);
 
   return (
     <section className="space-y-6 pb-2">
@@ -695,6 +596,31 @@ export default function HomePage() {
         </div>
       </button>
 
+      {publicEnv.socialImportEnabled || publicEnv.pantryEnabled ? (
+        <div className="grid grid-cols-2 gap-3">
+          {publicEnv.socialImportEnabled ? (
+            <Link
+              href="/importar-video"
+              className="rounded-[1.4rem] border border-[#E7DCCB] bg-[#FFFCF7] p-4 shadow-sm"
+            >
+              <span className="text-2xl">🎬</span>
+              <p className="mt-2 font-semibold text-[#2A1E17]">Importar vídeo</p>
+              <p className="mt-1 text-xs text-[#6E6258]">Transforme a fala em receita.</p>
+            </Link>
+          ) : null}
+          {publicEnv.pantryEnabled ? (
+            <Link
+              href="/despensa"
+              className="rounded-[1.4rem] border border-[#E7DCCB] bg-[#FFFCF7] p-4 shadow-sm"
+            >
+              <span className="text-2xl">🥕</span>
+              <p className="mt-2 font-semibold text-[#2A1E17]">Minha despensa</p>
+              <p className="mt-1 text-xs text-[#6E6258]">Priorize o que vence primeiro.</p>
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
+
       <section className="space-y-3">
         <h3 className="text-lg font-semibold">Categorias</h3>
 
@@ -719,11 +645,17 @@ export default function HomePage() {
         </div>
 
         <div className="space-y-3">
-          {isPopularLoading
-            ? Array.from({ length: 3 }, (_, index) => (
-                <PopularRecipeSkeleton key={`popular-loading-${index}`} />
-              ))
-            : popularRecipes.map((entry) => <PopularRecipeCard key={entry.recipe.id} entry={entry} />)}
+          {isPopularLoading ? (
+            Array.from({ length: 3 }, (_, index) => (
+              <PopularRecipeSkeleton key={`popular-loading-${index}`} />
+            ))
+          ) : popularRecipes.length > 0 ? (
+            popularRecipes.map((entry) => <PopularRecipeCard key={entry.recipe.id} entry={entry} />)
+          ) : (
+            <div className="rounded-2xl border border-[#E7DCCB] bg-[#FFFCF7] px-4 py-5 text-sm text-[#6E6258]">
+              Não foi possível carregar as receitas populares agora. A Biblioteca continua disponível.
+            </div>
+          )}
         </div>
       </section>
 

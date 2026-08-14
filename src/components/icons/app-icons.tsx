@@ -26,14 +26,6 @@ export function HomeIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function BookmarkIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <IconBase {...props}>
-      <path d="M6 3h12v18l-6-4-6 4V3Z" />
-    </IconBase>
-  );
-}
-
 export function LibraryIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <IconBase {...props}>

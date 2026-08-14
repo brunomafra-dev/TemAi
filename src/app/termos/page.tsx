@@ -54,6 +54,12 @@ export default function TermsPage() {
           app para diagnóstico, tratamento de saúde, dieta clínica ou situações que exijam orientação
           profissional.
         </p>
+        <p>
+          Na importação por vídeo, você envia um arquivo próprio ou autorizado, e não um link para download
+          automático de Reels ou Shorts. Você deve revisar e confirmar o rascunho e todos os campos marcados
+          como estimados antes de salvar. Contas gratuitas podem realizar até três conversões por mês; limites
+          técnicos e de proteção também se aplicam ao Premium.
+        </p>
 
         <h2 className="font-semibold text-[#2A1E17]">4. Conteúdo do usuário e Biblioteca</h2>
         <p>
@@ -68,6 +74,11 @@ export default function TermsPage() {
           violento, perigoso, que incentive dano, viole direitos de terceiros ou contenha dados pessoais de
           outras pessoas sem autorização. O TemAI pode ocultar, remover, limitar alcance, suspender recursos
           ou encerrar contas em caso de abuso, denúncia, risco ou violação destes Termos.
+        </p>
+        <p>
+          Ao enviar áudio ou vídeo, você declara possuir os direitos e autorizações necessários para que o
+          arquivo seja processado. O rascunho é privado por padrão. Uma publicação posterior na Biblioteca
+          exige nova confirmação de direitos e passa por moderação.
         </p>
 
         <h2 className="font-semibold text-[#2A1E17]">5. Regras de uso</h2>

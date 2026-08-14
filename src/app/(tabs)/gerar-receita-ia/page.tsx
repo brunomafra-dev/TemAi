@@ -378,6 +378,10 @@ function CreateRecipePageContent() {
     }
 
     const requestedMode = searchParams.get("mode");
+    const requestedIngredients = searchParams.get("ingredients");
+    if (requestedIngredients?.trim()) {
+      setIngredientsText(requestedIngredients.trim().slice(0, 4000));
+    }
     if (!isValidMode(requestedMode)) {
       return;
     }

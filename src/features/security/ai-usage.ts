@@ -3,12 +3,13 @@ import type { InputMode } from "@/features/recipes/types";
 import { serverEnv } from "@/lib/env-server";
 import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin";
 
-export const FREE_RECIPE_AI_MONTHLY_LIMIT = 3;
-export const FREE_SUPPORT_AI_MONTHLY_LIMIT = 10;
-export const PREMIUM_SUPPORT_AI_MONTHLY_LIMIT = 100;
+const FREE_RECIPE_AI_MONTHLY_LIMIT = 3;
+const FREE_SOCIAL_IMPORT_MONTHLY_LIMIT = 3;
+const FREE_SUPPORT_AI_MONTHLY_LIMIT = 10;
+const PREMIUM_SUPPORT_AI_MONTHLY_LIMIT = 100;
 
-export type AiUsageFeature = "suggestions" | "recipe" | "author_recipe" | "support_agent";
-export type AiUsageBucket = "recipe_ai" | "support_ai";
+export type AiUsageFeature = "suggestions" | "recipe" | "author_recipe" | "support_agent" | "social_import";
+export type AiUsageBucket = "recipe_ai" | "support_ai" | "social_import";
 export type AiUsageInputMode = InputMode | "none";
 
 export type AiEntitlement = {
@@ -17,7 +18,7 @@ export type AiEntitlement = {
   isPremium: boolean;
 };
 
-export class AiUsageError extends Error {
+class AiUsageError extends Error {
   status: number;
 
   constructor(message: string, status = 403) {
@@ -63,6 +64,9 @@ function monthlyLimitFor(params: { bucket: AiUsageBucket; entitlement: AiEntitle
   if (params.bucket === "recipe_ai") {
     return params.entitlement.isPremium ? -1 : FREE_RECIPE_AI_MONTHLY_LIMIT;
   }
+  if (params.bucket === "social_import") {
+    return params.entitlement.isPremium ? -1 : FREE_SOCIAL_IMPORT_MONTHLY_LIMIT;
+  }
 
   return params.entitlement.isPremium ? PREMIUM_SUPPORT_AI_MONTHLY_LIMIT : FREE_SUPPORT_AI_MONTHLY_LIMIT;
 }
@@ -74,7 +78,7 @@ async function enforceAiProtection(params: {
   entitlement: AiEntitlement;
 }): Promise<void> {
   const mode = serverEnv.aiProtectionMode();
-  if (params.bucket !== "recipe_ai") return;
+  if (params.bucket === "support_ai") return;
 
   if (mode === "readonly") {
     throw new AiUsageError(
@@ -105,11 +109,13 @@ async function enforceAiProtection(params: {
       .eq("user_id", params.userId)
       .eq("bucket", params.bucket)
       .gte("created_at", dayStart),
-    supabase
-      .from("ai_generated_recipes")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", params.userId)
-      .gte("created_at", dayStart),
+    params.bucket === "recipe_ai"
+      ? supabase
+          .from("ai_generated_recipes")
+          .select("id", { count: "exact", head: true })
+          .eq("user_id", params.userId)
+          .gte("created_at", dayStart)
+      : Promise.resolve({ count: 0, error: null }),
   ]);
 
   if (usageRes.error || generatedRecipeRes.error) {
@@ -183,7 +189,9 @@ export async function consumeAiUsage(params: {
     const message =
       params.bucket === "support_ai"
         ? "Limite mensal do suporte IA atingido."
-        : "Plano free atingiu o limite de 3 gerações de IA neste mês.";
+        : params.bucket === "social_import"
+          ? "Plano gratuito atingiu o limite de 3 importações de vídeo neste mês."
+          : "Plano gratuito atingiu o limite de 3 gerações de IA neste mês.";
     throw new AiUsageError(message, 429);
   }
 

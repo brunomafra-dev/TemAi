@@ -1,6 +1,6 @@
-export const LEGAL_LAST_UPDATED_LABEL = "19/05/2026";
-export const LEGAL_TERMS_VERSION = "terms-2026-05-19";
-export const LEGAL_PRIVACY_VERSION = "privacy-2026-05-19";
+export const LEGAL_LAST_UPDATED_LABEL = "14/08/2026";
+export const LEGAL_TERMS_VERSION = "terms-2026-08-14";
+export const LEGAL_PRIVACY_VERSION = "privacy-2026-08-14";
 
 export const LEGAL_CONTACT_EMAIL = "Mafralabs@outlook.com";
 export const LEGAL_CONTACT_MAILTO = `mailto:${LEGAL_CONTACT_EMAIL}`;

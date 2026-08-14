@@ -2,9 +2,6 @@ import { createHash } from "crypto";
 import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin";
 import { serverEnv } from "@/lib/env-server";
 
-export const AUTH_RATE_LIMIT_MAX_ATTEMPTS = 5;
-export const AUTH_RATE_LIMIT_WINDOW_SECONDS = 15 * 60;
-
 const RATE_LIMIT_CONFIG = {
   login: { maxAttempts: 5, windowSeconds: 15 * 60 },
   register: { maxAttempts: 5, windowSeconds: 15 * 60 },
@@ -31,6 +28,8 @@ const RATE_LIMIT_CONFIG = {
   "library-report": { maxAttempts: 10, windowSeconds: 15 * 60 },
   "library-view": { maxAttempts: 120, windowSeconds: 60 },
   "profile-badges": { maxAttempts: 60, windowSeconds: 60 },
+  "recipe-import-upload-url": { maxAttempts: 20, windowSeconds: 15 * 60 },
+  pantry: { maxAttempts: 120, windowSeconds: 60 },
 } as const;
 
 export type RateLimitedRoute = keyof typeof RATE_LIMIT_CONFIG;

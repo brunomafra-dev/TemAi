@@ -17,7 +17,7 @@ import {
 } from "@/features/security/ai-telemetry";
 import { getRecipeDifficulty, normalizePrepMinutesForRecipe } from "@/features/recipes/quality";
 
-export const SUGGESTIONS_PROMPT_VERSION = "suggestions-v4-fit-equipment";
+const SUGGESTIONS_PROMPT_VERSION = "suggestions-v4-fit-equipment";
 export const FULL_RECIPE_PROMPT_VERSION = "full-recipe-v4-fit-equipment";
 
 class OpenAiGenerationError extends Error {
@@ -103,7 +103,7 @@ async function fetchOpenAiWithTimeout(url: string, init: RequestInit): Promise<R
   throw new OpenAiGenerationError("Falha temporaria ao chamar IA.", 502);
 }
 
-async function callOpenAiJson(params: {
+export async function callOpenAiJson(params: {
   model: string;
   prompt: string | Array<unknown>;
   maxOutputTokens?: number;
@@ -347,7 +347,12 @@ Regras:
 
 export async function transcribeAudioWithOpenAi(
   file: File,
-  options?: { userId?: string; inputMode?: string },
+  options?: {
+    userId?: string;
+    inputMode?: string;
+    route?: string;
+    feature?: "suggestions" | "social_import";
+  },
 ): Promise<string> {
   const apiKey = serverEnv.openaiApiKey();
   if (!apiKey) {
@@ -392,9 +397,9 @@ export async function transcribeAudioWithOpenAi(
     usage: null,
     context: {
       userId: options?.userId,
-      route: "ai-suggestions",
+      route: options?.route || "ai-suggestions",
       operation: "audio_transcription",
-      feature: "suggestions",
+      feature: options?.feature || "suggestions",
       inputMode: options?.inputMode || "audio",
       metadata: { fileSize: file.size, fileType: file.type || "" },
     },

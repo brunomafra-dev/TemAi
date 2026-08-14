@@ -19,6 +19,8 @@ const libraryFilters = [
   { id: "lanches", label: "Lanches" },
 ];
 
+const CATALOG_REVISION = "wave-100-20260814";
+
 function sanitizePage(value: string | null): number {
   const parsed = Number(value || "1");
   if (!Number.isFinite(parsed)) return 1;
@@ -26,7 +28,7 @@ function sanitizePage(value: string | null): number {
 }
 
 function createSeed(): string {
-  return "temai-library-v1";
+  return `temai-library-${CATALOG_REVISION}`;
 }
 
 export default function LibraryPage() {
@@ -89,7 +91,8 @@ function LibraryPageContent() {
 
       try {
         const response = await fetch(
-          `/api/library/search?q=${encodeURIComponent(search)}&category=${encodeURIComponent(selectedFilter)}&page=${page}&pageSize=12&seed=${encodeURIComponent(seed)}`,
+          `/api/library/search?q=${encodeURIComponent(search)}&category=${encodeURIComponent(selectedFilter)}&page=${page}&pageSize=12&seed=${encodeURIComponent(seed)}&catalog=${CATALOG_REVISION}`,
+          { cache: "no-store" },
         );
         if (!response.ok) throw new Error("Falha ao carregar receitas.");
 

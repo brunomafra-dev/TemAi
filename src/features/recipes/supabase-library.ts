@@ -15,6 +15,10 @@ interface SupabaseRecipeRow {
   servings: number;
   image_url: string | null;
   source_name: string;
+  source_url?: string | null;
+  attribution?: string | null;
+  image_kind?: "owned" | "licensed" | "ai_generated" | "placeholder" | null;
+  image_label?: string | null;
   created_at?: string;
   author_user_id?: string | null;
   moderation_status?: string;
@@ -129,6 +133,12 @@ function canUseSupabase(): boolean {
   return Boolean(url && key);
 }
 
+function catalogRightsQuery(): string {
+  if (!serverEnv.legacyCatalogEnabled()) return "&rights_status=eq.cleared";
+  const now = encodeURIComponent(new Date().toISOString());
+  return `&rights_status=in.(cleared,legacy_transition)&or=(rights_status.eq.cleared,legacy_expires_at.gt.${now})`;
+}
+
 function mapRowToRecipe(row: SupabaseRecipeRow): Recipe {
   const category = allowedCategories.has(row.category as LibraryCategory)
     ? (row.category as LibraryCategory)
@@ -145,6 +155,10 @@ function mapRowToRecipe(row: SupabaseRecipeRow): Recipe {
     servings: row.servings || 2,
     imageUrl: row.image_url || undefined,
     sourceLabel: row.source_name || "TemAi Curadoria",
+    sourceUrl: row.source_url || undefined,
+    attribution: row.attribution || undefined,
+    imageKind: row.image_kind || undefined,
+    imageLabel: row.image_label || undefined,
     origin: "library",
   };
 
@@ -155,8 +169,8 @@ function mapRowToRecipe(row: SupabaseRecipeRow): Recipe {
 }
 
 function hasAnimalProtein(text: string): boolean {
-  return /(carne bovina|carne suina|frango|peixe|camarao|atum|salmao|bacalhau|linguica|presunto|bacon|chicken|beef|pork|fish|shrimp|tuna|salmon|ham|sausage|meat|seafood)/i.test(
-    text,
+  return /(?:^|[^a-z0-9])(carne bovina|carne suina|frango|peixe|camarao|atum|salmao|bacalhau|linguica|presunto|bacon|chicken|beef|pork|fish|shrimp|tuna|salmon|ham|sausage|meat|seafood)(?=$|[^a-z0-9])/i.test(
+    normalizeSearchText(text),
   );
 }
 
@@ -287,9 +301,9 @@ async function searchRecipesWithRpcFromSupabase(params: {
   }
 
   const runRpc = async (targetPage: number) => {
-    const response = await supabaseFetch("rpc/search_recipes_br_v1", {
+    const response = await supabaseFetch("rpc/search_recipes_br_v2", {
       method: "POST",
-      next: { revalidate: 60 },
+      cache: "no-store",
       headers: {
         "Content-Type": "application/json",
       },
@@ -299,6 +313,7 @@ async function searchRecipesWithRpcFromSupabase(params: {
         p_page: targetPage,
         p_page_size: pageSize,
         p_seed: params.seed?.trim() || "default-seed",
+        p_include_legacy: serverEnv.legacyCatalogEnabled(),
       }),
     });
     return (await response.json()) as SupabaseSearchRecipeRow[];
@@ -344,7 +359,9 @@ async function searchRecipesLegacyFromSupabase(params: {
   const category = params.category?.trim();
   const seed = params.seed?.trim() || "default-seed";
   let query =
-    "recipes_br?select=id,slug,title,description,category,ingredients,steps,prep_minutes,servings,image_url,source_name&is_published=eq.true&moderation_status=eq.approved";
+    "recipes_br?select=id,slug,title,description,category,ingredients,steps,prep_minutes,servings,image_url,source_name,source_url,attribution,image_kind,image_label&is_published=eq.true&moderation_status=eq.approved";
+
+  query += catalogRightsQuery();
 
   if (category && category !== "todas") {
     query += `&category=eq.${encodeURIComponent(category)}`;
@@ -408,37 +425,41 @@ function hashString(value: string): number {
   return hash >>> 0;
 }
 
+async function getReplacementRecipeFromSupabase(legacySlug: string): Promise<Recipe | null> {
+  const legacyResponse = await supabaseFetch(
+    `recipes_br?select=id&slug=eq.${encodeURIComponent(legacySlug)}&limit=1`,
+    { cache: "no-store" },
+  );
+  const legacyRows = (await legacyResponse.json()) as Array<{ id: string }>;
+  if (!legacyRows[0]?.id) return null;
+
+  const replacementResponse = await supabaseFetch(
+    `recipe_replacements?select=replacement_recipe_id&legacy_recipe_id=eq.${encodeURIComponent(legacyRows[0].id)}&limit=1`,
+    { cache: "no-store" },
+  );
+  const replacements = (await replacementResponse.json()) as Array<{ replacement_recipe_id: string }>;
+  if (!replacements[0]?.replacement_recipe_id) return null;
+
+  const recipeResponse = await supabaseFetch(
+    `recipes_br?select=id,slug,title,description,category,ingredients,steps,prep_minutes,servings,image_url,source_name,source_url,attribution,image_kind,image_label&id=eq.${encodeURIComponent(replacements[0].replacement_recipe_id)}&is_published=eq.true&moderation_status=eq.approved${catalogRightsQuery()}&limit=1`,
+    { cache: "no-store" },
+  );
+  const recipeRows = (await recipeResponse.json()) as SupabaseRecipeRow[];
+  return recipeRows[0] ? mapRowToRecipe(recipeRows[0]) : null;
+}
+
 export async function getRecipeBySlugFromSupabase(slug: string): Promise<Recipe | null> {
   if (!canUseSupabase()) {
     return null;
   }
 
   const response = await supabaseFetch(
-    `recipes_br?select=id,slug,title,description,category,ingredients,steps,prep_minutes,servings,image_url,source_name&slug=eq.${encodeURIComponent(slug)}&is_published=eq.true&moderation_status=eq.approved&limit=1`,
-    { next: { revalidate: 60 * 5 } },
+    `recipes_br?select=id,slug,title,description,category,ingredients,steps,prep_minutes,servings,image_url,source_name,source_url,attribution,image_kind,image_label&slug=eq.${encodeURIComponent(slug)}&is_published=eq.true&moderation_status=eq.approved${catalogRightsQuery()}&limit=1`,
+    { cache: "no-store" },
   );
   const rows = (await response.json()) as SupabaseRecipeRow[];
-  if (!rows.length) return null;
+  if (!rows.length) return getReplacementRecipeFromSupabase(slug);
   return mapRowToRecipe(rows[0]);
-}
-
-export async function getRecipesBySlugsFromSupabase(slugs: readonly string[]): Promise<Recipe[]> {
-  if (!canUseSupabase()) {
-    return [];
-  }
-
-  const safeSlugs = Array.from(
-    new Set(slugs.map((slug) => slug.trim()).filter((slug) => /^[a-z0-9._-]+$/i.test(slug))),
-  );
-  if (!safeSlugs.length) return [];
-
-  const response = await supabaseFetch(
-    `recipes_br?select=id,slug,title,description,category,ingredients,steps,prep_minutes,servings,image_url,source_name&slug=in.(${safeSlugs.map(encodeURIComponent).join(",")})&is_published=eq.true&moderation_status=eq.approved&limit=${safeSlugs.length}`,
-    { next: { revalidate: 60 * 5 } },
-  );
-  const rows = (await response.json()) as SupabaseRecipeRow[];
-  const recipesById = new Map(rows.map((row) => [row.slug, mapRowToRecipe(row)]));
-  return safeSlugs.map((slug) => recipesById.get(slug)).filter((recipe): recipe is Recipe => Boolean(recipe));
 }
 
 export async function getPopularRecipesFromSupabase(limit = 8): Promise<
@@ -455,13 +476,16 @@ export async function getPopularRecipesFromSupabase(limit = 8): Promise<
   }
 
   const safeLimit = Math.max(4, Math.min(20, Math.floor(limit)));
-  const response = await supabaseFetch("rpc/get_popular_recipes_br", {
+  const response = await supabaseFetch("rpc/get_popular_recipes_br_v2", {
     method: "POST",
-    next: { revalidate: 60 },
+    cache: "no-store",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ p_limit: safeLimit }),
+    body: JSON.stringify({
+      p_limit: safeLimit,
+      p_include_legacy: serverEnv.legacyCatalogEnabled(),
+    }),
   });
   const rows = (await response.json()) as SupabasePopularRecipeRow[];
 
@@ -474,19 +498,6 @@ export async function getPopularRecipesFromSupabase(limit = 8): Promise<
       viewCount: Number(row.view_count || 0),
       rating: ratingAverage > 0 ? Number((ratingAverage / 2).toFixed(1)) : 0,
     };
-  });
-}
-
-export async function refreshRecipePopularityMetric(recipeId: string): Promise<void> {
-  if (!canUseSupabase()) return;
-
-  await supabaseFetch("rpc/refresh_recipe_popularity_metric", {
-    method: "POST",
-    cache: "no-store",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ p_recipe_id: recipeId }),
   });
 }
 
@@ -505,9 +516,20 @@ export async function upsertImportedRecipeToSupabase(recipe: ImportedRecipeDraft
     steps: recipe.steps,
     prep_minutes: recipe.prepMinutes,
     servings: recipe.servings,
-    image_url: recipe.imageUrl || null,
+    image_url: recipe.imageUrl || "/icon.png",
     source_name: recipe.sourceName,
     source_url: recipe.sourceUrl,
+    source_id: recipe.sourceId || null,
+    rights_basis: recipe.rightsBasis || (recipe.authorUserId ? "user_grant" : "unknown"),
+    rights_status: recipe.rightsStatus || (recipe.authorUserId ? "cleared" : "review"),
+    attribution: recipe.attribution || recipe.sourceName,
+    rights_verified_at: recipe.rightsStatus === "cleared" ? new Date().toISOString() : null,
+    image_kind: recipe.imageKind || (recipe.imageUrl ? "owned" : "placeholder"),
+    image_label: recipe.imageLabel || (recipe.imageUrl ? "Imagem da receita" : "Imagem ilustrativa"),
+    image_storage_path: recipe.imageStoragePath || null,
+    image_mime: recipe.imageMime || null,
+    image_bytes: recipe.imageBytes || null,
+    image_checked_at: new Date().toISOString(),
     is_published: recipe.isPublished ?? true,
     author_user_id: recipe.authorUserId || null,
     moderation_status: recipe.moderationStatus || "approved",

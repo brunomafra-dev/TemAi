@@ -16,15 +16,26 @@
     "cap:open": "cap open android",
     "cap:run": "cap run android",
     "repair:recipe-texts": "node scripts/maintenance/repair-recipe-texts.mjs",
-    "security:scan-secrets": "node scripts/security/scan-secrets.mjs"
+    "security:scan-secrets": "node scripts/security/scan-secrets.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "audit:recipes": "node scripts/maintenance/audit-recipes.mjs",
+    "audit:recipe-media": "node scripts/maintenance/audit-recipe-media.mjs",
+    "catalog:generate": "node scripts/maintenance/generate-original-catalog.mjs",
+    "catalog:publish-reviewed": "node scripts/maintenance/publish-reviewed-catalog.mjs",
+    "cleanup:recipe-imports": "node scripts/maintenance/cleanup-recipe-imports.mjs",
+    "benchmark:library": "node scripts/maintenance/benchmark-library.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.3.1",
     "@capacitor/core": "^8.3.1",
     "@supabase/supabase-js": "^2.100.1",
-    "next": "^16.2.4",
+    "next": "16.3.1",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "server-only": "^0.0.1",
+    "tus-js-client": "^4.3.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.3.1",
@@ -32,13 +43,17 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@playwright/test": "^1.55.0",
     "eslint": "^9",
-    "eslint-config-next": "^16.2.4",
+    "eslint-config-next": "16.3.1",
     "prettier": "^3.9.3",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.4"
   },
   "overrides": {
-    "postcss": "8.5.13"
+    "postcss": "8.5.26",
+    "nanoid": "3.3.18",
+    "sharp": "0.35.3"
   }
 }

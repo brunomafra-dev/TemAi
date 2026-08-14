@@ -1,5 +1,3 @@
-﻿import type { LibraryCategory } from "@/features/recipes/types";
-
 export interface BadgeDefinition {
   slug: string;
   label: string;
@@ -99,29 +97,3 @@ export const BADGE_CATALOG: BadgeDefinition[] = [
     colorClass: "bg-[#DFF2FF] text-[#1D5E8A]",
   },
 ];
-
-export function inferUnlockedBadgesByRecipes(params: {
-  totalPublished: number;
-  byCategory: Partial<Record<LibraryCategory, number>>;
-}): string[] {
-  const unlocked = new Set<string>(["estagiario"]);
-  const total = params.totalPublished;
-  const sobremesas = params.byCategory.sobremesas || 0;
-  const veggie = params.byCategory.veggie || 0;
-  const lanches = params.byCategory.lanches || 0;
-  const bebidas = params.byCategory.bebidas || 0;
-
-  if (total >= 4) unlocked.add("cozinheiro_junior");
-  if (total >= 11) unlocked.add("cozinheiro_pleno");
-  if (total >= 31) unlocked.add("cozinheiro_senior");
-  if (total >= 51) unlocked.add("chef");
-  if (total >= 101) unlocked.add("chef_executivo");
-
-  if (veggie >= 30) unlocked.add("plant_based_chef");
-  if (sobremesas >= 10) unlocked.add("confeiteiro");
-  if (sobremesas >= 31) unlocked.add("chef_confeiteiro");
-  if (lanches >= 20) unlocked.add("mestre_dos_lanches");
-  if (bebidas >= 20) unlocked.add("mixologista");
-
-  return [...unlocked];
-}

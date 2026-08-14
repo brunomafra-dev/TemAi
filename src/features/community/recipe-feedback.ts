@@ -2,20 +2,14 @@ import "server-only";
 import { createUserNotification } from "@/features/community/notifications";
 import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin";
 
-export type LibraryRecipeFeedback = {
+type LibraryRecipeFeedback = {
   averageRating: number;
   ratingCount: number;
   userRating: number;
   comments: RecipeCommentView[];
 };
 
-export type LibraryRecipePopularity = {
-  ratingAverage: number;
-  ratingCount: number;
-  viewCount: number;
-};
-
-export type RecipeCommentView = {
+type RecipeCommentView = {
   id: string;
   body: string;
   authorName: string;
@@ -25,7 +19,7 @@ export type RecipeCommentView = {
   isMine: boolean;
 };
 
-export type LibraryRecipeRow = {
+type LibraryRecipeRow = {
   id: string;
   slug: string;
   title: string;
@@ -54,7 +48,7 @@ type CommentWithRecipeRow = CommentRow & {
   recipes_br?: LibraryRecipeRow | LibraryRecipeRow[] | null;
 };
 
-export async function resolveApprovedRecipe(slug: string): Promise<LibraryRecipeRow | null> {
+async function resolveApprovedRecipe(slug: string): Promise<LibraryRecipeRow | null> {
   const supabase = getSupabaseServiceRoleClient();
   const { data, error } = await supabase
     .from("recipes_br")
@@ -116,50 +110,6 @@ export async function getLibraryRecipeFeedback(params: {
     userRating: userRatingRow ? toUiRating(userRatingRow.rating) : 0,
     comments: ((commentsRes.data || []) as CommentRow[]).map((row) => mapComment(row, params.userId)),
   };
-}
-
-export async function getLibraryRecipePopularity(
-  recipeIds: string[],
-): Promise<Map<string, LibraryRecipePopularity>> {
-  const supabase = getSupabaseServiceRoleClient();
-  const uniqueIds = Array.from(new Set(recipeIds.filter(Boolean)));
-  const result = new Map<string, LibraryRecipePopularity>();
-  uniqueIds.forEach((id) => result.set(id, { ratingAverage: 0, ratingCount: 0, viewCount: 0 }));
-  if (!uniqueIds.length) return result;
-
-  const [ratingsRes, viewsRes] = await Promise.all([
-    supabase.from("recipe_ratings").select("recipe_id,rating").in("recipe_id", uniqueIds),
-    supabase.from("recipe_view_events").select("recipe_id").in("recipe_id", uniqueIds),
-  ]);
-
-  const ratingMap = new Map<string, { sum: number; count: number }>();
-  (ratingsRes.data || []).forEach((row) => {
-    const entry = row as { recipe_id?: string; rating?: number | string };
-    if (!entry.recipe_id) return;
-    const current = ratingMap.get(entry.recipe_id) || { sum: 0, count: 0 };
-    current.sum += Number(entry.rating || 0);
-    current.count += 1;
-    ratingMap.set(entry.recipe_id, current);
-  });
-
-  const viewMap = new Map<string, number>();
-  (viewsRes.data || []).forEach((row) => {
-    const entry = row as { recipe_id?: string };
-    if (!entry.recipe_id) return;
-    viewMap.set(entry.recipe_id, (viewMap.get(entry.recipe_id) || 0) + 1);
-  });
-
-  uniqueIds.forEach((id) => {
-    const ratings = ratingMap.get(id);
-    result.set(id, {
-      ratingAverage:
-        ratings && ratings.count > 0 ? Number(((ratings.sum * 2) / ratings.count).toFixed(1)) : 0,
-      ratingCount: ratings?.count || 0,
-      viewCount: viewMap.get(id) || 0,
-    });
-  });
-
-  return result;
 }
 
 export async function saveLibraryRecipeRating(params: {
@@ -264,7 +214,7 @@ export async function deleteLibraryRecipeRating(params: {
   return getLibraryRecipeFeedback({ recipeSlug: params.recipeSlug, userId: params.userId });
 }
 
-export async function getUserCommentSnapshot(userId: string): Promise<{
+async function getUserCommentSnapshot(userId: string): Promise<{
   authorName: string;
   authorUsername?: string;
   authorAvatarUrl?: string;
