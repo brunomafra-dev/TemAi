@@ -1,4 +1,4 @@
-const CACHE_NAME = "temai-shell-v2";
+const CACHE_NAME = "temai-shell-v3";
 const SHELL = ["/", "/offline.html", "/icon.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

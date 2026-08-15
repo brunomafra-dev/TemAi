@@ -51,6 +51,16 @@ test("catalog filters expose only the reviewed wave", async ({ request }) => {
   }
 });
 
+test("video import and pantry APIs are enabled and protected by authentication", async ({ request }) => {
+  const pantryResponse = await request.get("/api/pantry");
+  expect(pantryResponse.status()).toBe(401);
+
+  const importResponse = await request.post("/api/recipe-imports/upload-url", {
+    data: {},
+  });
+  expect(importResponse.status()).toBe(401);
+});
+
 test("service worker serves the offline fallback", async ({ context, page }) => {
   await page.goto("/");
   await page.waitForFunction(async () => {

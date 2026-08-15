@@ -74,6 +74,6 @@ export const serverEnv = {
       .filter(Boolean),
   legacyCatalogEnabled: () => optionalBoolean("LEGACY_CATALOG_ENABLED", true),
   aiImageGenerationEnabled: () => optionalBoolean("AI_IMAGE_GENERATION_ENABLED", false),
-  socialImportEnabled: () => optionalBoolean("SOCIAL_IMPORT_ENABLED", false),
-  pantryEnabled: () => optionalBoolean("PANTRY_ENABLED", false),
+  socialImportEnabled: () => optionalBoolean("SOCIAL_IMPORT_ENABLED", true),
+  pantryEnabled: () => optionalBoolean("PANTRY_ENABLED", true),
 };

@@ -12,6 +12,22 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#F5F1E8",
     theme_color: "#C66A3D",
     categories: ["food", "lifestyle", "productivity"],
+    shortcuts: [
+      {
+        name: "Importar vídeo",
+        short_name: "Importar vídeo",
+        description: "Transforme um vídeo enviado em um rascunho de receita.",
+        url: "/importar-video",
+        icons: [{ src: "/icon.png", sizes: "512x512", type: "image/png" }],
+      },
+      {
+        name: "Despensa Inteligente",
+        short_name: "Despensa",
+        description: "Organize ingredientes e cozinhe com o que está disponível.",
+        url: "/despensa",
+        icons: [{ src: "/icon.png", sizes: "512x512", type: "image/png" }],
+      },
+    ],
     icons: [
       {
         src: "/icon.png",
