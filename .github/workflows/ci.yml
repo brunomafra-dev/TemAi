@@ -50,3 +50,6 @@ jobs:
 
       - name: Critical browser smoke tests
         run: npm run test:e2e -- --project=chromium
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
