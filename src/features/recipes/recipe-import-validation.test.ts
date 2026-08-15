@@ -64,10 +64,7 @@ describe("normalizeRecipeImportDraft", () => {
   });
 
   it("preserves shared links as the draft source", () => {
-    const draft = normalizeRecipeImportDraft(
-      { ingredients: ["2 ovos"], steps: ["Cozinhe"] },
-      "shared_link",
-    );
+    const draft = normalizeRecipeImportDraft({ ingredients: ["2 ovos"], steps: ["Cozinhe"] }, "shared_link");
     expect(draft.sourceType).toBe("shared_link");
     expect(draft.description).toContain("vídeo compartilhado");
   });

@@ -53,6 +53,8 @@ export default function ImportarVideoPage() {
   const router = useRouter();
   const uploadRef = useRef<tus.Upload | null>(null);
   const [link, setLink] = useState("");
+  const [sharedTitle, setSharedTitle] = useState("");
+  const [sharedText, setSharedText] = useState("");
   const [sharedLinkReceived, setSharedLinkReceived] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [rightsConfirmed, setRightsConfirmed] = useState(false);
@@ -74,12 +76,16 @@ export default function ImportarVideoPage() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const sharedText = [params.get("url"), params.get("text"), params.get("title")]
+    const receivedTitle = params.get("title") || "";
+    const receivedText = params.get("text") || "";
+    const combinedShare = [params.get("url"), receivedText, receivedTitle]
       .filter((value): value is string => Boolean(value))
       .join(" ");
-    const sharedUrl = extractFirstHttpUrl(sharedText);
+    const sharedUrl = extractFirstHttpUrl(combinedShare);
     if (!sharedUrl) return;
     setLink(sharedUrl);
+    setSharedTitle(receivedTitle);
+    setSharedText(receivedText);
     setSharedLinkReceived(true);
   }, []);
 
@@ -112,7 +118,12 @@ export default function ImportarVideoPage() {
         await fetch("/api/recipe-imports/from-url", {
           method: "POST",
           headers: { "Content-Type": "application/json", ...authHeaders },
-          body: JSON.stringify({ url: source.url, rightsConfirmed: true }),
+          body: JSON.stringify({
+            url: source.url,
+            rightsConfirmed: true,
+            sharedTitle: sharedTitle || undefined,
+            sharedText: sharedText || undefined,
+          }),
         }),
       );
       setJobId(preparation.id);
@@ -182,6 +193,8 @@ export default function ImportarVideoPage() {
       const clipboardText = await navigator.clipboard.readText();
       const pastedUrl = extractFirstHttpUrl(clipboardText) || clipboardText;
       setLink(pastedUrl);
+      setSharedTitle("");
+      setSharedText(clipboardText);
       setSharedLinkReceived(false);
       setMessage("");
     } catch {
@@ -258,6 +271,8 @@ export default function ImportarVideoPage() {
                 disabled={phase !== "idle"}
                 onChange={(event) => {
                   setLink(event.target.value);
+                  setSharedTitle("");
+                  setSharedText("");
                   setSharedLinkReceived(false);
                 }}
                 className="min-w-0 flex-1 rounded-xl border border-[#DCCFBC] bg-[#FFFCF7] p-3 text-sm font-normal"
@@ -345,7 +360,7 @@ export default function ImportarVideoPage() {
               <li>Em Detalhes, ative “Mostrar na Folha de Compartilhamento” e aceite URLs e texto.</li>
               <li>Adicione “Codificar URL” para a Entrada do Atalho.</li>
               <li>
-                Adicione “Abrir URLs” com: {" "}
+                Adicione “Abrir URLs” com:{" "}
                 <code className="break-all">
                   https://temaiapp.vercel.app/importar-video?source=ios-shortcut&amp;url=[texto codificado]
                 </code>

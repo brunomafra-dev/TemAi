@@ -42,4 +42,30 @@ describe("structureRecipeImportWithOpenAi", () => {
       sourceType: "uploaded_video",
     });
   });
+
+  it("identifies shared descriptions in the structuring prompt", async () => {
+    mocks.callOpenAiJson.mockResolvedValue({
+      title: "Bolo de cenoura",
+      description: "Bolo simples com cobertura",
+      category: "sobremesas",
+      ingredients: ["2 cenouras", "2 ovos", "1 xícara de farinha"],
+      steps: ["Bata os ingredientes", "Asse por 35 minutos"],
+      prepMinutes: 45,
+      servings: 8,
+      estimatedFields: [],
+      confidence: 0.92,
+    });
+
+    await structureRecipeImportWithOpenAi(
+      "Misture 2 cenouras, 2 ovos e 1 xícara de farinha. Bata tudo e asse por 35 minutos.",
+      "user-1",
+      { sourceType: "shared_link", contentKind: "shared_description" },
+    );
+
+    expect(mocks.callOpenAiJson).toHaveBeenCalledWith(
+      expect.objectContaining({
+        prompt: expect.stringContaining("Texto ou descrição compartilhada:"),
+      }),
+    );
+  });
 });

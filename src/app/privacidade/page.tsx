@@ -103,11 +103,13 @@ export default function PrivacyPage() {
         </p>
         <p>
           Na importação por arquivo, a mídia é enviada diretamente para armazenamento privado e processada
-          pela API da OpenAI para transcrição e estruturação. Na importação por link, a URL pública é enviada
-          à Supadata para obtenção ou geração da transcrição; o texto resultante é então estruturado pela
-          OpenAI. A OpenAI informa que dados enviados à API não são usados para treinamento por padrão; logs
-          de monitoramento de abuso podem ser retidos por até 30 dias, salvo configuração ou obrigação
-          diferente. O TemAI não extrai quadros nem marcas-d’água do vídeo para criar a imagem da receita.
+          pela API da OpenAI para transcrição e estruturação. Na importação por link, o TemAI tenta primeiro
+          aproveitar a descrição culinária recebida no compartilhamento. Quando ela não for suficiente, a URL
+          pública é enviada à Supadata para obtenção de uma transcrição nativa ou, somente quando necessário,
+          geração de uma nova transcrição. O texto resultante é então estruturado pela OpenAI. A OpenAI
+          informa que dados enviados à API não são usados para treinamento por padrão; logs de monitoramento
+          de abuso podem ser retidos por até 30 dias, salvo configuração ou obrigação diferente. O TemAI não
+          extrai quadros nem marcas-d’água do vídeo para criar a imagem da receita.
         </p>
 
         <h2 className="font-semibold text-[#2A1E17]">6. Compartilhamento e fornecedores</h2>

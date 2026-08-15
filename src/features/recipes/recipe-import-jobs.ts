@@ -10,6 +10,8 @@ export type RecipeImportJobRow = {
   source_type: RecipeImportSourceType;
   source_url: string | null;
   source_platform: SocialVideoPlatform | null;
+  shared_title: string | null;
+  shared_text: string | null;
   storage_path: string | null;
   original_filename: string | null;
   mime_type: string | null;
@@ -34,7 +36,7 @@ export async function getOwnedRecipeImportJob(
   const { data, error } = await supabase
     .from("recipe_import_jobs")
     .select(
-      "id,user_id,status,source_type,source_url,source_platform,storage_path,original_filename,mime_type,file_size,rights_confirmed_at,draft,estimated_fields,confidence,usage_event_id,saved_recipe_id,error_message,retry_until,expires_at,created_at",
+      "id,user_id,status,source_type,source_url,source_platform,shared_title,shared_text,storage_path,original_filename,mime_type,file_size,rights_confirmed_at,draft,estimated_fields,confidence,usage_event_id,saved_recipe_id,error_message,retry_until,expires_at,created_at",
     )
     .eq("id", jobId)
     .eq("user_id", userId)

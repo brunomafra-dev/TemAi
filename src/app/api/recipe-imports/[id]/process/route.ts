@@ -6,6 +6,7 @@ import {
   RECIPE_IMPORT_MAX_BYTES,
 } from "@/features/recipes/recipe-import-validation";
 import { structureRecipeImportWithOpenAi } from "@/features/recipes/social-import";
+import { extractRecipeContextFromShare } from "@/features/recipes/shared-recipe-context";
 import {
   isSocialVideoTranscriptError,
   transcribeSocialVideoUrl,
@@ -55,10 +56,20 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       .eq("id", job.id)
       .eq("user_id", userId);
 
-    let transcript: string;
+    let sourceContent: string;
+    let contentKind: "transcript" | "shared_description" = "transcript";
     if (job.source_type === "shared_link") {
       if (!job.source_url) throw new Error("O link desta importação está ausente.");
-      transcript = await transcribeSocialVideoUrl(job.source_url);
+      const sharedRecipeContext = extractRecipeContextFromShare({
+        title: job.shared_title,
+        text: job.shared_text,
+      });
+      if (sharedRecipeContext) {
+        sourceContent = sharedRecipeContext;
+        contentKind = "shared_description";
+      } else {
+        sourceContent = await transcribeSocialVideoUrl(job.source_url);
+      }
     } else {
       if (!job.storage_path || !job.original_filename || !job.mime_type) {
         throw new Error("Os dados do arquivo enviado estão incompletos.");
@@ -73,15 +84,16 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         throw new Error("O conteúdo do arquivo não corresponde ao formato informado.");
       }
       const file = new File([download.data], job.original_filename, { type: job.mime_type });
-      transcript = await transcribeAudioWithOpenAi(file, {
+      sourceContent = await transcribeAudioWithOpenAi(file, {
         userId,
         inputMode: "audio",
         route: "recipe-imports-process",
         feature: "social_import",
       });
     }
-    const draft = await structureRecipeImportWithOpenAi(transcript, userId, {
+    const draft = await structureRecipeImportWithOpenAi(sourceContent, userId, {
       sourceType: job.source_type,
+      contentKind,
     });
 
     const { error: updateError } = await supabase

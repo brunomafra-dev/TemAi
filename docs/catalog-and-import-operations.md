@@ -8,7 +8,8 @@
 4. Ativar `SOCIAL_IMPORT_ENABLED=true` e `NEXT_PUBLIC_SOCIAL_IMPORT_ENABLED=true` juntos.
 5. Ativar `PANTRY_ENABLED=true` e `NEXT_PUBLIC_PANTRY_ENABLED=true` juntos.
 
-Para links compartilhados, aplique também `20260815100000_social_recipe_import_links.sql` e configure
+Para links compartilhados, aplique também `20260815100000_social_recipe_import_links.sql` e
+`20260815103000_preserve_shared_recipe_context.sql`, depois configure
 `SUPADATA_API_KEY` somente no servidor. `SUPADATA_TIMEOUT_MS` controla por quanto tempo a função aguarda uma
 transcrição assíncrona (padrão: 120 segundos). Nunca exponha a chave com prefixo `NEXT_PUBLIC_`.
 
@@ -21,8 +22,10 @@ As flags de servidor bloqueiam as APIs; as flags públicas controlam apenas a ap
 - No iPhone sem app nativo, use um Atalho da Folha de Compartilhamento que abra
   `https://temaiapp.vercel.app/importar-video?source=ios-shortcut&url=<URL_CODIFICADA>`.
 - O upload TUS continua disponível em “Outras opções”.
-- A Supadata produz a transcrição; a OpenAI estrutura a receita. A cota de três importações gratuitas é
-  consumida apenas quando o processamento começa.
+- O TemAi tenta aproveitar primeiro uma descrição culinária completa recebida no compartilhamento, sem chamar
+  a Supadata. Quando isso não basta, a Supadata procura uma transcrição nativa e só gera uma nova transcrição
+  se a plataforma não fornecer uma utilizável. A OpenAI estrutura a receita no final do fluxo.
+- A cota de três importações gratuitas é consumida apenas quando o processamento começa.
 - Links privados, com login, restrição de idade/região ou sem fala culinária suficiente devem falhar sem criar
   uma receita.
 

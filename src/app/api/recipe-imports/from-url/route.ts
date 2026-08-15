@@ -8,6 +8,7 @@ import {
   InputValidationError,
   parseJsonObjectBody,
   readOptionalBoolean,
+  readOptionalString,
   readRequiredString,
   validationErrorResponse,
 } from "@/lib/input-validation";
@@ -30,8 +31,8 @@ export async function POST(request: Request) {
     if (!rateLimit.allowed) return rateLimitResponse(rateLimit.retryAfterSeconds);
 
     const payload = await parseJsonObjectBody(request, {
-      maxBytes: 8 * 1024,
-      allowedKeys: ["url", "rightsConfirmed"],
+      maxBytes: 24 * 1024,
+      allowedKeys: ["url", "rightsConfirmed", "sharedTitle", "sharedText"],
     });
     if (!readOptionalBoolean(payload, "rightsConfirmed")) {
       throw new InputValidationError("Confirme que você tem autorização para processar esse conteúdo.");
@@ -47,6 +48,14 @@ export async function POST(request: Request) {
     } catch (error) {
       throw new InputValidationError(error instanceof Error ? error.message : "Link inválido.");
     }
+    const sharedTitle = readOptionalString(payload, "sharedTitle", {
+      fieldName: "Título compartilhado",
+      maxLength: 300,
+    });
+    const sharedText = readOptionalString(payload, "sharedText", {
+      fieldName: "Texto compartilhado",
+      maxLength: 12_000,
+    });
     const jobId = randomUUID();
     const supabase = getSupabaseServiceRoleClient();
     const { error } = await supabase.from("recipe_import_jobs").insert({
@@ -56,6 +65,8 @@ export async function POST(request: Request) {
       source_type: "shared_link",
       source_url: source.url,
       source_platform: source.platform,
+      shared_title: sharedTitle || null,
+      shared_text: sharedText || null,
       storage_path: null,
       original_filename: null,
       mime_type: null,
