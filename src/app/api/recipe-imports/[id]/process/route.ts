@@ -6,6 +6,10 @@ import {
   RECIPE_IMPORT_MAX_BYTES,
 } from "@/features/recipes/recipe-import-validation";
 import { structureRecipeImportWithOpenAi } from "@/features/recipes/social-import";
+import {
+  isSocialVideoTranscriptError,
+  transcribeSocialVideoUrl,
+} from "@/features/recipes/social-video-transcript";
 import { aiUsageErrorResponse, consumeAiUsage, refundAiUsageEvent } from "@/features/security/ai-usage";
 import { requireAuthUserId } from "@/features/security/auth-user";
 import { serverEnv } from "@/lib/env-server";
@@ -51,23 +55,34 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       .eq("id", job.id)
       .eq("user_id", userId);
 
-    const download = await supabase.storage.from("recipe-imports").download(job.storage_path);
-    if (download.error || !download.data) throw new Error("O upload não foi concluído ou já expirou.");
-    if (download.data.size <= 0 || download.data.size > RECIPE_IMPORT_MAX_BYTES) {
-      throw new Error("O arquivo armazenado está vazio ou excede 25 MB.");
+    let transcript: string;
+    if (job.source_type === "shared_link") {
+      if (!job.source_url) throw new Error("O link desta importação está ausente.");
+      transcript = await transcribeSocialVideoUrl(job.source_url);
+    } else {
+      if (!job.storage_path || !job.original_filename || !job.mime_type) {
+        throw new Error("Os dados do arquivo enviado estão incompletos.");
+      }
+      const download = await supabase.storage.from("recipe-imports").download(job.storage_path);
+      if (download.error || !download.data) throw new Error("O upload não foi concluído ou já expirou.");
+      if (download.data.size <= 0 || download.data.size > RECIPE_IMPORT_MAX_BYTES) {
+        throw new Error("O arquivo armazenado está vazio ou excede 25 MB.");
+      }
+      const signature = new Uint8Array(await download.data.slice(0, 16).arrayBuffer());
+      if (!hasExpectedRecipeImportSignature(signature, job.mime_type)) {
+        throw new Error("O conteúdo do arquivo não corresponde ao formato informado.");
+      }
+      const file = new File([download.data], job.original_filename, { type: job.mime_type });
+      transcript = await transcribeAudioWithOpenAi(file, {
+        userId,
+        inputMode: "audio",
+        route: "recipe-imports-process",
+        feature: "social_import",
+      });
     }
-    const signature = new Uint8Array(await download.data.slice(0, 16).arrayBuffer());
-    if (!hasExpectedRecipeImportSignature(signature, job.mime_type)) {
-      throw new Error("O conteúdo do arquivo não corresponde ao formato informado.");
-    }
-    const file = new File([download.data], job.original_filename, { type: job.mime_type });
-    const transcript = await transcribeAudioWithOpenAi(file, {
-      userId,
-      inputMode: "audio",
-      route: "recipe-imports-process",
-      feature: "social_import",
+    const draft = await structureRecipeImportWithOpenAi(transcript, userId, {
+      sourceType: job.source_type,
     });
-    const draft = await structureRecipeImportWithOpenAi(transcript, userId);
 
     const { error: updateError } = await supabase
       .from("recipe_import_jobs")
@@ -82,7 +97,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       .eq("id", job.id)
       .eq("user_id", userId);
     if (updateError) throw new Error("Não foi possível salvar o rascunho.");
-    await supabase.storage.from("recipe-imports").remove([job.storage_path]);
+    if (job.storage_path) await supabase.storage.from("recipe-imports").remove([job.storage_path]);
     return NextResponse.json({ id: job.id, status: "review", draft, remaining: usage.remaining });
   } catch (error) {
     const usageResponse = aiUsageErrorResponse(error);
@@ -102,9 +117,10 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         .eq("id", jobId)
         .eq("user_id", userId);
     }
+    const status = isSocialVideoTranscriptError(error) ? error.status : 502;
     return NextResponse.json(
       { message: error instanceof Error ? error.message : "Falha ao processar a receita." },
-      { status: 502 },
+      { status },
     );
   }
 }

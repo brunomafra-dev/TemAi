@@ -39,7 +39,7 @@ export async function DELETE(request: Request, context: { params: Promise<{ id: 
     const job = await getOwnedRecipeImportJob(auth.userId!, (await context.params).id);
     if (!job) return NextResponse.json({ ok: true });
     const supabase = getSupabaseServiceRoleClient();
-    await supabase.storage.from("recipe-imports").remove([job.storage_path]);
+    if (job.storage_path) await supabase.storage.from("recipe-imports").remove([job.storage_path]);
     const { error } = await supabase
       .from("recipe_import_jobs")
       .update({ status: "deleted", transcript: null, draft: null, error_message: null })

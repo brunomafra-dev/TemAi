@@ -2,11 +2,16 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as tus from "tus-js-client";
 import { buildAuthHeaders } from "@/features/recipes/api-client";
 import { upsertAuthoredRecipe } from "@/features/recipes/local-storage";
 import { validateRecipeImportFile } from "@/features/recipes/recipe-import-validation";
+import {
+  extractFirstHttpUrl,
+  platformLabel,
+  validateSocialVideoUrl,
+} from "@/features/recipes/social-video-url";
 import type { Recipe, RecipeImportDraft } from "@/features/recipes/types";
 import { publicEnv } from "@/lib/env-public";
 
@@ -19,6 +24,13 @@ type UploadPreparation = {
     contentType: string;
     signature: string;
   };
+};
+
+type LinkPreparation = {
+  id: string;
+  status: "uploaded";
+  sourceUrl: string;
+  platform: "youtube" | "instagram" | "tiktok" | "facebook" | "x";
 };
 
 const draftLabels: Record<RecipeImportDraft["estimatedFields"][number], string> = {
@@ -40,6 +52,8 @@ async function readJson<T>(response: Response): Promise<T> {
 export default function ImportarVideoPage() {
   const router = useRouter();
   const uploadRef = useRef<tus.Upload | null>(null);
+  const [link, setLink] = useState("");
+  const [sharedLinkReceived, setSharedLinkReceived] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [rightsConfirmed, setRightsConfirmed] = useState(false);
   const [jobId, setJobId] = useState("");
@@ -49,12 +63,67 @@ export default function ImportarVideoPage() {
   const [message, setMessage] = useState("");
 
   const estimated = useMemo(() => new Set(draft?.estimatedFields || []), [draft]);
+  const linkPlatform = useMemo(() => {
+    if (!link.trim()) return "";
+    try {
+      return platformLabel(validateSocialVideoUrl(link).platform);
+    } catch {
+      return "";
+    }
+  }, [link]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const sharedText = [params.get("url"), params.get("text"), params.get("title")]
+      .filter((value): value is string => Boolean(value))
+      .join(" ");
+    const sharedUrl = extractFirstHttpUrl(sharedText);
+    if (!sharedUrl) return;
+    setLink(sharedUrl);
+    setSharedLinkReceived(true);
+  }, []);
 
   function updateDraft<Key extends keyof RecipeImportDraft>(key: Key, value: RecipeImportDraft[Key]) {
     setDraft((current) => (current ? { ...current, [key]: value } : current));
   }
 
-  async function startImport() {
+  async function processJob(id: string, authHeaders: Record<string, string>) {
+    setPhase("processing");
+    const result = await readJson<{ draft: RecipeImportDraft }>(
+      await fetch(`/api/recipe-imports/${id}/process`, {
+        method: "POST",
+        headers: authHeaders,
+      }),
+    );
+    setDraft(result.draft);
+    setPhase("review");
+  }
+
+  async function startLinkImport() {
+    try {
+      setMessage("");
+      if (!publicEnv.socialImportEnabled) throw new Error("Este recurso ainda não foi ativado no ambiente.");
+      const source = validateSocialVideoUrl(link);
+      if (!rightsConfirmed) throw new Error("Confirme que você pode processar esse conteúdo.");
+      const authHeaders = await buildAuthHeaders();
+      if (!authHeaders.Authorization) throw new Error("Sua sessão expirou. Entre novamente.");
+
+      const preparation = await readJson<LinkPreparation>(
+        await fetch("/api/recipe-imports/from-url", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...authHeaders },
+          body: JSON.stringify({ url: source.url, rightsConfirmed: true }),
+        }),
+      );
+      setJobId(preparation.id);
+      await processJob(preparation.id, authHeaders);
+    } catch (error) {
+      setPhase("idle");
+      setMessage(error instanceof Error ? error.message : "Falha ao importar o link.");
+    }
+  }
+
+  async function startFileImport() {
     try {
       setMessage("");
       if (!publicEnv.socialImportEnabled) throw new Error("Este recurso ainda não foi ativado no ambiente.");
@@ -101,18 +170,22 @@ export default function ImportarVideoPage() {
         upload.start();
       });
 
-      setPhase("processing");
-      const result = await readJson<{ draft: RecipeImportDraft }>(
-        await fetch(`/api/recipe-imports/${preparation.id}/process`, {
-          method: "POST",
-          headers: authHeaders,
-        }),
-      );
-      setDraft(result.draft);
-      setPhase("review");
+      await processJob(preparation.id, authHeaders);
     } catch (error) {
       setPhase("idle");
       setMessage(error instanceof Error ? error.message : "Falha ao importar.");
+    }
+  }
+
+  async function pasteLink() {
+    try {
+      const clipboardText = await navigator.clipboard.readText();
+      const pastedUrl = extractFirstHttpUrl(clipboardText) || clipboardText;
+      setLink(pastedUrl);
+      setSharedLinkReceived(false);
+      setMessage("");
+    } catch {
+      setMessage("Não consegui acessar a área de transferência. Toque no campo e use Colar.");
     }
   }
 
@@ -160,22 +233,50 @@ export default function ImportarVideoPage() {
         </Link>
         <h1 className="font-display text-3xl text-[#2A1E17]">Importar vídeo</h1>
         <p className="text-sm text-[#6E6258]">
-          Envie seu arquivo; o TemAi transforma a fala em um rascunho privado para você revisar.
+          Compartilhe ou cole o link; o TemAi ouve o vídeo e cria um rascunho privado para você revisar.
         </p>
       </header>
 
       {!draft ? (
         <section className="space-y-4 rounded-[1.6rem] border border-[#E7DCCB] bg-white p-5">
+          {sharedLinkReceived ? (
+            <div className="rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">
+              Link recebido pelo compartilhamento. Confirme abaixo para importar.
+            </div>
+          ) : null}
+
           <label className="block space-y-2 text-sm font-semibold text-[#2A1E17]">
-            Arquivo (até 25 MB)
-            <input
-              type="file"
-              accept=".mp3,.mp4,.mpeg,.m4a,.wav,.webm,audio/*,video/mp4,video/webm,video/mpeg"
-              disabled={phase !== "idle"}
-              onChange={(event) => setFile(event.target.files?.[0] || null)}
-              className="block w-full rounded-xl border border-[#DCCFBC] bg-[#FFFCF7] p-3 text-sm"
-            />
+            Link do Reel, Short ou vídeo
+            <div className="flex gap-2">
+              <input
+                type="url"
+                inputMode="url"
+                autoCapitalize="none"
+                autoCorrect="off"
+                placeholder="https://www.instagram.com/reel/..."
+                value={link}
+                disabled={phase !== "idle"}
+                onChange={(event) => {
+                  setLink(event.target.value);
+                  setSharedLinkReceived(false);
+                }}
+                className="min-w-0 flex-1 rounded-xl border border-[#DCCFBC] bg-[#FFFCF7] p-3 text-sm font-normal"
+              />
+              <button
+                type="button"
+                onClick={() => void pasteLink()}
+                disabled={phase !== "idle"}
+                className="rounded-xl border border-[#DCCFBC] px-3 text-sm font-bold text-primary disabled:opacity-50"
+              >
+                Colar
+              </button>
+            </div>
           </label>
+          <p className="text-xs leading-5 text-[#7A7068]">
+            YouTube, Instagram, TikTok, Facebook e X. O vídeo precisa estar público e acessível sem login.
+            {linkPlatform ? ` Link reconhecido como ${linkPlatform}.` : ""}
+          </p>
+
           <label className="flex items-start gap-3 text-sm text-[#554A42]">
             <input
               type="checkbox"
@@ -184,18 +285,19 @@ export default function ImportarVideoPage() {
               onChange={(event) => setRightsConfirmed(event.target.checked)}
               className="mt-1 h-4 w-4 accent-[#C66A3D]"
             />
-            Confirmo que sou responsável pelo arquivo e tenho autorização para processá-lo.
+            Confirmo que posso processar esse conteúdo para criar uma receita privada e respeitarei os
+            direitos do autor.
           </label>
           {phase === "uploading" ? <p className="text-sm">Enviando… {progress}%</p> : null}
           {phase === "processing" ? <p className="text-sm">Ouvindo e estruturando a receita…</p> : null}
           <div className="flex gap-3">
             <button
               type="button"
-              onClick={() => void startImport()}
-              disabled={phase !== "idle" || !file || !rightsConfirmed}
+              onClick={() => void startLinkImport()}
+              disabled={phase !== "idle" || !link.trim() || !rightsConfirmed}
               className="flex-1 rounded-xl bg-primary px-4 py-3 font-semibold text-white disabled:opacity-50"
             >
-              Importar receita
+              Importar pelo link
             </button>
             {phase !== "idle" ? (
               <button
@@ -207,6 +309,53 @@ export default function ImportarVideoPage() {
               </button>
             ) : null}
           </div>
+
+          <details className="rounded-xl border border-[#E7DCCB] bg-[#FFFCF7] p-4">
+            <summary className="cursor-pointer text-sm font-bold text-[#554A42]">
+              Outras opções: enviar arquivo
+            </summary>
+            <div className="mt-4 space-y-3">
+              <label className="block space-y-2 text-sm font-semibold text-[#2A1E17]">
+                Áudio ou vídeo (até 25 MB)
+                <input
+                  type="file"
+                  accept=".mp3,.mp4,.mpeg,.m4a,.wav,.webm,audio/*,video/mp4,video/webm,video/mpeg"
+                  disabled={phase !== "idle"}
+                  onChange={(event) => setFile(event.target.files?.[0] || null)}
+                  className="block w-full rounded-xl border border-[#DCCFBC] bg-white p-3 text-sm font-normal"
+                />
+              </label>
+              <button
+                type="button"
+                onClick={() => void startFileImport()}
+                disabled={phase !== "idle" || !file || !rightsConfirmed}
+                className="w-full rounded-xl border border-primary px-4 py-3 font-semibold text-primary disabled:opacity-50"
+              >
+                Importar arquivo
+              </button>
+            </div>
+          </details>
+
+          <details className="rounded-xl border border-[#E7DCCB] p-4">
+            <summary className="cursor-pointer text-sm font-bold text-[#554A42]">
+              Fazer o TemAi aparecer no compartilhamento do iPhone
+            </summary>
+            <ol className="mt-3 list-decimal space-y-2 pl-5 text-xs leading-5 text-[#6E6258]">
+              <li>No app Atalhos, crie um atalho chamado “Enviar para o TemAi”.</li>
+              <li>Em Detalhes, ative “Mostrar na Folha de Compartilhamento” e aceite URLs e texto.</li>
+              <li>Adicione “Codificar URL” para a Entrada do Atalho.</li>
+              <li>
+                Adicione “Abrir URLs” com: {" "}
+                <code className="break-all">
+                  https://temaiapp.vercel.app/importar-video?source=ios-shortcut&amp;url=[texto codificado]
+                </code>
+                .
+              </li>
+            </ol>
+            <p className="mt-3 text-xs leading-5 text-[#7A7068]">
+              Depois, ao compartilhar um Reel ou Short, escolha “Enviar para o TemAi” na lista de ações.
+            </p>
+          </details>
         </section>
       ) : (
         <section className="space-y-4 rounded-[1.6rem] border border-[#E7DCCB] bg-white p-5">
@@ -290,8 +439,8 @@ export default function ImportarVideoPage() {
 
       {message ? <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{message}</p> : null}
       <p className="text-xs leading-5 text-[#7A7068]">
-        O arquivo e a transcrição são apagados após gerar o rascunho. Falhas podem ficar disponíveis por até
-        24 horas para nova tentativa; rascunhos não salvos expiram em 7 dias.
+        O TemAi não guarda uma cópia do vídeo compartilhado. Arquivos enviados e transcrições são apagados
+        após gerar o rascunho; rascunhos não salvos expiram em 7 dias.
       </p>
     </div>
   );

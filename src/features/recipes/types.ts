@@ -12,6 +12,7 @@ export type RecipeRightsStatus = "cleared" | "review" | "legacy_transition" | "b
 export type RecipeImageKind = "owned" | "licensed" | "ai_generated" | "placeholder";
 export type RecipeImportState =
   "uploading" | "uploaded" | "processing" | "review" | "saved" | "failed" | "deleted";
+export type RecipeImportSourceType = "uploaded_video" | "shared_link";
 
 export interface NutritionEstimate {
   caloriesKcal: number;
@@ -62,7 +63,7 @@ export interface RecipeImportDraft {
     "title" | "description" | "category" | "ingredients" | "steps" | "prepMinutes" | "servings"
   >;
   confidence: number;
-  sourceType: "uploaded_video";
+  sourceType: RecipeImportSourceType;
   state: RecipeImportState;
 }
 

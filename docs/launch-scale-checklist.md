@@ -22,6 +22,9 @@
 - `AI_PROTECTION_MODE=strict` blocks audio/photo with a friendly message.
 - `AI_PROTECTION_MODE=readonly` pauses AI while Biblioteca remains usable.
 - Upload TUS aceita apenas os formatos previstos e bloqueia arquivos acima de 25 MB.
+- Link compartilhado reconhece as plataformas permitidas, rejeita hosts arbitrários e processa somente vídeos
+  públicos com `SUPADATA_API_KEY` configurada.
+- PWA instalado no Android aparece como destino de compartilhamento; no iPhone, validar o Atalho provisório.
 - Usuário só acessa seus jobs, arquivos privados e itens da despensa.
 - Campos estimados da importação exigem revisão explícita antes de salvar.
 

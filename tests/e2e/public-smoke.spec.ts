@@ -13,6 +13,19 @@ test("local recipe placeholder is available offline-safe", async ({ request }) =
   expect(response.headers()["content-type"]).toContain("image/png");
 });
 
+test("installed Android PWA registers TemAi as a share target", async ({ request }) => {
+  const response = await request.get("/manifest.webmanifest");
+  expect(response.ok()).toBeTruthy();
+  const manifest = (await response.json()) as {
+    share_target?: { action?: string; method?: string; params?: Record<string, string> };
+  };
+  expect(manifest.share_target).toEqual({
+    action: "/importar-video",
+    method: "GET",
+    params: { title: "title", text: "text", url: "url" },
+  });
+});
+
 test("catalog filters expose only the reviewed wave", async ({ request }) => {
   const expectedCategories = {
     principais: 28,
@@ -59,6 +72,11 @@ test("video import and pantry APIs are enabled and protected by authentication",
     data: {},
   });
   expect(importResponse.status()).toBe(401);
+
+  const linkImportResponse = await request.post("/api/recipe-imports/from-url", {
+    data: { url: "https://youtu.be/example", rightsConfirmed: true },
+  });
+  expect(linkImportResponse.status()).toBe(401);
 });
 
 test("service worker serves the offline fallback", async ({ context, page }) => {

@@ -29,6 +29,7 @@ const RATE_LIMIT_CONFIG = {
   "library-view": { maxAttempts: 120, windowSeconds: 60 },
   "profile-badges": { maxAttempts: 60, windowSeconds: 60 },
   "recipe-import-upload-url": { maxAttempts: 20, windowSeconds: 15 * 60 },
+  "recipe-import-from-url": { maxAttempts: 20, windowSeconds: 15 * 60 },
   pantry: { maxAttempts: 120, windowSeconds: 60 },
 } as const;
 

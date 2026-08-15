@@ -55,9 +55,10 @@ export default function TermsPage() {
           profissional.
         </p>
         <p>
-          Na importação por vídeo, você envia um arquivo próprio ou autorizado, e não um link para download
-          automático de Reels ou Shorts. Você deve revisar e confirmar o rascunho e todos os campos marcados
-          como estimados antes de salvar. Contas gratuitas podem realizar até três conversões por mês; limites
+          Na importação por vídeo, você pode compartilhar um link público compatível ou enviar um arquivo
+          próprio ou autorizado. O link pode ser encaminhado a um fornecedor de transcrição para que a fala
+          seja convertida em texto. Você deve revisar e confirmar o rascunho e todos os campos marcados como
+          estimados antes de salvar. Contas gratuitas podem realizar até três conversões por mês; limites
           técnicos e de proteção também se aplicam ao Premium.
         </p>
 
@@ -76,9 +77,10 @@ export default function TermsPage() {
           ou encerrar contas em caso de abuso, denúncia, risco ou violação destes Termos.
         </p>
         <p>
-          Ao enviar áudio ou vídeo, você declara possuir os direitos e autorizações necessários para que o
-          arquivo seja processado. O rascunho é privado por padrão. Uma publicação posterior na Biblioteca
-          exige nova confirmação de direitos e passa por moderação.
+          Ao enviar arquivo ou link, você declara possuir os direitos, permissões ou outra base legítima
+          necessária para o processamento pretendido e se compromete a respeitar os termos da plataforma de
+          origem. O rascunho é privado por padrão. Uma publicação posterior na Biblioteca exige nova
+          confirmação de direitos e passa por moderação.
         </p>
 
         <h2 className="font-semibold text-[#2A1E17]">5. Regras de uso</h2>

@@ -8,7 +8,23 @@
 4. Ativar `SOCIAL_IMPORT_ENABLED=true` e `NEXT_PUBLIC_SOCIAL_IMPORT_ENABLED=true` juntos.
 5. Ativar `PANTRY_ENABLED=true` e `NEXT_PUBLIC_PANTRY_ENABLED=true` juntos.
 
+Para links compartilhados, aplique também `20260815100000_social_recipe_import_links.sql` e configure
+`SUPADATA_API_KEY` somente no servidor. `SUPADATA_TIMEOUT_MS` controla por quanto tempo a função aguarda uma
+transcrição assíncrona (padrão: 120 segundos). Nunca exponha a chave com prefixo `NEXT_PUBLIC_`.
+
 As flags de servidor bloqueiam as APIs; as flags públicas controlam apenas a apresentação dos atalhos.
+
+## Importação social por link
+
+- A tela aceita YouTube, Instagram, TikTok, Facebook e X; o conteúdo precisa estar público e acessível sem login.
+- Android/PWA recebe texto e URL pelo `share_target`; o wrapper Android também registra `ACTION_SEND`.
+- No iPhone sem app nativo, use um Atalho da Folha de Compartilhamento que abra
+  `https://temaiapp.vercel.app/importar-video?source=ios-shortcut&url=<URL_CODIFICADA>`.
+- O upload TUS continua disponível em “Outras opções”.
+- A Supadata produz a transcrição; a OpenAI estrutura a receita. A cota de três importações gratuitas é
+  consumida apenas quando o processamento começa.
+- Links privados, com login, restrição de idade/região ou sem fala culinária suficiente devem falhar sem criar
+  uma receita.
 
 ## Ondas do catálogo próprio
 

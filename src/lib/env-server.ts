@@ -42,6 +42,8 @@ export const serverEnv = {
   openaiImportModel: () => process.env.OPENAI_IMPORT_MODEL?.trim() || "gpt-5.4-mini",
   openaiAudioModel: () => process.env.OPENAI_AUDIO_MODEL?.trim() || "gpt-transcribe",
   openaiImageModel: () => process.env.OPENAI_IMAGE_MODEL?.trim() || "gpt-image-2",
+  supadataApiKey: () => process.env.SUPADATA_API_KEY?.trim() || "",
+  supadataTimeoutMs: () => optionalInt("SUPADATA_TIMEOUT_MS", 120_000, { min: 15_000, max: 240_000 }),
   openaiSupportModel: () =>
     process.env.OPENAI_SUPPORT_MODEL?.trim() ||
     process.env.OPENAI_SUGGESTIONS_MODEL?.trim() ||

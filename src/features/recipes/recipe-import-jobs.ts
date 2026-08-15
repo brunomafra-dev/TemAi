@@ -1,15 +1,19 @@
 import "server-only";
-import type { RecipeImportDraft, RecipeImportState } from "@/features/recipes/types";
+import type { RecipeImportDraft, RecipeImportSourceType, RecipeImportState } from "@/features/recipes/types";
+import type { SocialVideoPlatform } from "@/features/recipes/social-video-url";
 import { getSupabaseServiceRoleClient } from "@/lib/supabase-admin";
 
 export type RecipeImportJobRow = {
   id: string;
   user_id: string;
   status: RecipeImportState;
-  storage_path: string;
-  original_filename: string;
-  mime_type: string;
-  file_size: number;
+  source_type: RecipeImportSourceType;
+  source_url: string | null;
+  source_platform: SocialVideoPlatform | null;
+  storage_path: string | null;
+  original_filename: string | null;
+  mime_type: string | null;
+  file_size: number | null;
   rights_confirmed_at: string;
   draft: RecipeImportDraft | null;
   estimated_fields: string[];
@@ -30,7 +34,7 @@ export async function getOwnedRecipeImportJob(
   const { data, error } = await supabase
     .from("recipe_import_jobs")
     .select(
-      "id,user_id,status,storage_path,original_filename,mime_type,file_size,rights_confirmed_at,draft,estimated_fields,confidence,usage_event_id,saved_recipe_id,error_message,retry_until,expires_at,created_at",
+      "id,user_id,status,source_type,source_url,source_platform,storage_path,original_filename,mime_type,file_size,rights_confirmed_at,draft,estimated_fields,confidence,usage_event_id,saved_recipe_id,error_message,retry_until,expires_at,created_at",
     )
     .eq("id", jobId)
     .eq("user_id", userId)
@@ -43,9 +47,12 @@ export function recipeImportJobView(job: RecipeImportJobRow) {
   return {
     id: job.id,
     status: job.status,
+    sourceType: job.source_type,
+    sourceUrl: job.source_url,
+    sourcePlatform: job.source_platform,
     fileName: job.original_filename,
     mimeType: job.mime_type,
-    fileSize: Number(job.file_size),
+    fileSize: job.file_size === null ? null : Number(job.file_size),
     draft: job.draft,
     estimatedFields: job.estimated_fields || [],
     confidence: job.confidence === null ? null : Number(job.confidence),

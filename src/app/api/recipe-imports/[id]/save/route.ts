@@ -40,7 +40,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (!readOptionalBoolean(payload, "reviewConfirmed")) {
       throw new InputValidationError("Revise e confirme todos os campos, inclusive as estimativas.");
     }
-    const draft = normalizeRecipeImportDraft(payload.draft || job.draft);
+    const draft = normalizeRecipeImportDraft(payload.draft || job.draft, job.source_type);
     const recipeId = randomUUID();
     const image = await generateAndStoreRecipeImage({
       recipeKey: recipeId,
@@ -79,7 +79,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       })
       .eq("id", job.id)
       .eq("user_id", userId);
-    await supabase.storage.from("recipe-imports").remove([job.storage_path]);
+    if (job.storage_path) await supabase.storage.from("recipe-imports").remove([job.storage_path]);
 
     const recipe: Recipe = {
       id: recipeId,
@@ -93,7 +93,8 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       imageUrl: image.imageUrl,
       imageKind: image.imageKind,
       imageLabel: image.imageLabel,
-      sourceLabel: "Importação por vídeo",
+      sourceUrl: job.source_url || undefined,
+      sourceLabel: job.source_type === "shared_link" ? "Importação por link" : "Importação por vídeo",
       origin: "manual",
     };
     return NextResponse.json({ ok: true, recipeId, recipe });

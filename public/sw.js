@@ -1,5 +1,5 @@
-const CACHE_NAME = "temai-shell-v3";
-const SHELL = ["/", "/offline.html", "/icon.png", "/manifest.webmanifest"];
+const CACHE_NAME = "temai-shell-v4";
+const SHELL = ["/", "/importar-video", "/offline.html", "/icon.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)));
@@ -35,7 +35,10 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(async () => (await caches.match(request)) || caches.match("/offline.html")),
+        .catch(async () => {
+          if (url.pathname === "/importar-video") return caches.match("/importar-video");
+          return (await caches.match(request)) || caches.match("/offline.html");
+        }),
     );
     return;
   }

@@ -102,11 +102,12 @@ export default function PrivacyPage() {
           informações pessoais que não sejam necessárias para a receita.
         </p>
         <p>
-          Na importação de receita, o arquivo é enviado diretamente para armazenamento privado e processado
-          pela API da OpenAI para transcrição e estruturação. A OpenAI informa que dados enviados à API não
-          são usados para treinamento por padrão; logs de monitoramento de abuso podem ser retidos por até 30
-          dias, salvo configuração ou obrigação diferente. O TemAI não extrai quadros nem marcas-d’água do
-          vídeo para criar a imagem da receita.
+          Na importação por arquivo, a mídia é enviada diretamente para armazenamento privado e processada
+          pela API da OpenAI para transcrição e estruturação. Na importação por link, a URL pública é enviada
+          à Supadata para obtenção ou geração da transcrição; o texto resultante é então estruturado pela
+          OpenAI. A OpenAI informa que dados enviados à API não são usados para treinamento por padrão; logs
+          de monitoramento de abuso podem ser retidos por até 30 dias, salvo configuração ou obrigação
+          diferente. O TemAI não extrai quadros nem marcas-d’água do vídeo para criar a imagem da receita.
         </p>
 
         <h2 className="font-semibold text-[#2A1E17]">6. Compartilhamento e fornecedores</h2>
@@ -118,10 +119,10 @@ export default function PrivacyPage() {
           obrigações legais ou defesa de direitos.
         </p>
         <p>
-          Entre fornecedores técnicos podem estar Supabase, Vercel, OpenAI, RevenueCat, Apple App Store,
-          Google Play, provedores de email/suporte e fornecedores equivalentes usados para operar o serviço.
-          Compras feitas pelas lojas seguem também as políticas de privacidade e pagamento da Apple ou do
-          Google.
+          Entre fornecedores técnicos podem estar Supabase, Vercel, OpenAI, Supadata, RevenueCat, Apple App
+          Store, Google Play, provedores de email/suporte e fornecedores equivalentes usados para operar o
+          serviço. Compras feitas pelas lojas seguem também as políticas de privacidade e pagamento da Apple
+          ou do Google.
         </p>
 
         <h2 className="font-semibold text-[#2A1E17]">7. Transferência internacional</h2>
@@ -146,9 +147,11 @@ export default function PrivacyPage() {
             defesa.
           </li>
           <li>
-            Importação por vídeo: arquivo e transcrição são apagados após a criação do rascunho; em falhas, o
-            arquivo pode permanecer por até 24 horas para nova tentativa. Rascunhos não salvos expiram em 7
-            dias.
+            Importação por vídeo: o TemAI não armazena uma cópia da mídia apontada por link. Arquivos enviados
+            e transcrições mantidas pelo TemAI são apagados após a criação do rascunho; em falhas, o arquivo
+            pode permanecer por até 24 horas para nova tentativa. Rascunhos não salvos expiram em 7 dias. O
+            tratamento temporário realizado pelos fornecedores segue também suas políticas e obrigações
+            contratuais aplicáveis.
           </li>
           <li>
             Assinaturas e suporte: mantidos pelo prazo necessário para cobrança, atendimento, obrigações

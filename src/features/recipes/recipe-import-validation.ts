@@ -1,4 +1,4 @@
-import type { LibraryCategory, RecipeImportDraft } from "@/features/recipes/types";
+import type { LibraryCategory, RecipeImportDraft, RecipeImportSourceType } from "@/features/recipes/types";
 
 export const RECIPE_IMPORT_MAX_BYTES = 25 * 1024 * 1024;
 const RECIPE_IMPORT_EXTENSIONS = ["mp3", "mp4", "mpeg", "m4a", "wav", "webm"] as const;
@@ -91,7 +91,10 @@ function strings(value: unknown, limit: number): string[] {
     .slice(0, limit);
 }
 
-export function normalizeRecipeImportDraft(value: unknown): RecipeImportDraft {
+export function normalizeRecipeImportDraft(
+  value: unknown,
+  sourceType: RecipeImportSourceType = "uploaded_video",
+): RecipeImportDraft {
   const input = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
   const category = categories.has(input.category as LibraryCategory)
     ? (input.category as LibraryCategory)
@@ -118,7 +121,9 @@ export function normalizeRecipeImportDraft(value: unknown): RecipeImportDraft {
     description:
       typeof input.description === "string" && input.description.trim()
         ? input.description.trim().slice(0, 1000)
-        : "Receita estruturada a partir de um arquivo enviado.",
+        : sourceType === "shared_link"
+          ? "Receita estruturada a partir de um vídeo compartilhado."
+          : "Receita estruturada a partir de um arquivo enviado.",
     category,
     ingredients,
     steps,
@@ -126,7 +131,7 @@ export function normalizeRecipeImportDraft(value: unknown): RecipeImportDraft {
     servings,
     estimatedFields,
     confidence,
-    sourceType: "uploaded_video",
+    sourceType,
     state: "review",
   };
 }
