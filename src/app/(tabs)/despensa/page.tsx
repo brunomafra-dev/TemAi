@@ -182,6 +182,10 @@ export default function DespensaPage() {
             className="mt-1 w-full rounded-xl border border-[#DCCFBC] p-3 text-sm"
           />
         </label>
+        <p className="text-xs leading-5 text-[#7A7068]">
+          Itens já abertos podem ter prazo diferente da validade do rótulo original. Siga sempre a
+          recomendação de conservação e de consumo após aberto indicada na embalagem.
+        </p>
         <button type="submit" className="w-full rounded-xl bg-primary px-4 py-3 font-semibold text-white">
           Adicionar
         </button>

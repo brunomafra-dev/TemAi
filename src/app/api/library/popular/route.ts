@@ -6,7 +6,7 @@ import { rateLimitResponse } from "@/features/security/auth-user";
 import { elapsedMs, logApiEvent } from "@/lib/observability";
 
 const POPULAR_CACHE_HEADERS = {
-  "Cache-Control": "no-store, max-age=0, must-revalidate",
+  "Cache-Control": "public, max-age=60, s-maxage=60, stale-while-revalidate=300",
   "X-TemAi-Catalog-Version": "wave-100-20260814",
 };
 

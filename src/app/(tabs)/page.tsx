@@ -38,6 +38,7 @@ const heroImage =
   "https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=1500&q=80";
 const ctaImage =
   "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=1500&q=80";
+const POPULAR_REFRESH_INTERVAL_MS = 60_000;
 
 const categories = [
   {
@@ -213,6 +214,7 @@ export default function HomePage() {
     [],
   );
   const [isPopularLoading, setIsPopularLoading] = useState(true);
+  const lastPopularRequestAt = useRef(0);
   const currentBadgeLabel =
     BADGE_CATALOG.find((badge) => badge.slug === profile.selectedBadge)?.label || "🌱 Estagiário";
   const usernameHandle = profile.username?.trim()
@@ -222,13 +224,17 @@ export default function HomePage() {
   useEffect(() => {
     let isMounted = true;
 
-    async function loadPopular(showLoading = false) {
+    async function loadPopular(showLoading = false, forceRefresh = false) {
+      const now = Date.now();
+      if (!forceRefresh && now - lastPopularRequestAt.current < POPULAR_REFRESH_INTERVAL_MS) return;
+      lastPopularRequestAt.current = now;
       if (showLoading && isMounted) {
         setIsPopularLoading(true);
       }
       try {
-        const response = await fetch("/api/library/popular?limit=7&catalog=wave-100-20260814", {
-          cache: "no-store",
+        const query = forceRefresh ? `&refresh=${now}` : "";
+        const response = await fetch(`/api/library/popular?limit=7&catalog=wave-100-20260814${query}`, {
+          cache: forceRefresh ? "no-store" : "default",
         });
         if (!response.ok) {
           throw new Error("Falha ao carregar populares.");
@@ -249,6 +255,7 @@ export default function HomePage() {
           setPopularApiRecipes(filtered);
         }
       } catch {
+        lastPopularRequestAt.current = 0;
         if (isMounted) {
           setPopularApiRecipes([]);
         }
@@ -261,7 +268,7 @@ export default function HomePage() {
 
     void loadPopular(true);
     const refreshPopular = () => {
-      void loadPopular();
+      void loadPopular(false, true);
     };
     const refreshWhenVisible = () => {
       if (document.visibilityState === "visible") {

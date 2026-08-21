@@ -20,6 +20,17 @@ const libraryFilters = [
 ];
 
 const CATALOG_REVISION = "wave-100-20260814";
+const LIBRARY_CACHE_TTL_MS = 60_000;
+
+type LibraryCacheEntry = {
+  recipes: Recipe[];
+  totalPages: number;
+  totalItems: number;
+  page: number;
+  expiresAt: number;
+};
+
+const libraryCache = new Map<string, LibraryCacheEntry>();
 
 function sanitizePage(value: string | null): number {
   const parsed = Number(value || "1");
@@ -86,39 +97,65 @@ function LibraryPageContent() {
 
   useEffect(() => {
     let isMounted = true;
-    const timer = setTimeout(async () => {
-      setIsLoading(true);
+    const cacheKey = [search.trim(), selectedFilter, page, seed].join("|");
+    const cached = libraryCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) {
+      setRecipes(cached.recipes);
+      setTotalPages(cached.totalPages);
+      setTotalItems(cached.totalItems);
+      if (cached.page !== page) setPage(cached.page);
+      setIsLoading(false);
+      return () => {
+        isMounted = false;
+      };
+    }
 
-      try {
-        const response = await fetch(
-          `/api/library/search?q=${encodeURIComponent(search)}&category=${encodeURIComponent(selectedFilter)}&page=${page}&pageSize=12&seed=${encodeURIComponent(seed)}&catalog=${CATALOG_REVISION}`,
-          { cache: "no-store" },
-        );
-        if (!response.ok) throw new Error("Falha ao carregar receitas.");
+    const timer = setTimeout(
+      async () => {
+        setIsLoading(true);
 
-        const data = (await response.json()) as {
-          recipes: Recipe[];
-          pagination?: { totalPages?: number; total?: number; page?: number };
-        };
+        try {
+          const response = await fetch(
+            `/api/library/search?q=${encodeURIComponent(search)}&category=${encodeURIComponent(selectedFilter)}&page=${page}&pageSize=12&seed=${encodeURIComponent(seed)}&catalog=${CATALOG_REVISION}`,
+            { cache: "no-store" },
+          );
+          if (!response.ok) throw new Error("Falha ao carregar receitas.");
 
-        if (isMounted) {
-          setRecipes(data.recipes);
-          setTotalPages(Math.max(1, data.pagination?.totalPages || 1));
-          setTotalItems(Math.max(0, data.pagination?.total || 0));
-          if (data.pagination?.page && data.pagination.page !== page) {
-            setPage(data.pagination.page);
+          const data = (await response.json()) as {
+            recipes: Recipe[];
+            pagination?: { totalPages?: number; total?: number; page?: number };
+          };
+
+          if (isMounted) {
+            const nextPage = data.pagination?.page || page;
+            const nextTotalPages = Math.max(1, data.pagination?.totalPages || 1);
+            const nextTotalItems = Math.max(0, data.pagination?.total || 0);
+            libraryCache.set(cacheKey, {
+              recipes: data.recipes,
+              totalPages: nextTotalPages,
+              totalItems: nextTotalItems,
+              page: nextPage,
+              expiresAt: Date.now() + LIBRARY_CACHE_TTL_MS,
+            });
+            setRecipes(data.recipes);
+            setTotalPages(nextTotalPages);
+            setTotalItems(nextTotalItems);
+            if (nextPage !== page) {
+              setPage(nextPage);
+            }
           }
+        } catch {
+          if (isMounted) {
+            setRecipes([]);
+            setTotalPages(1);
+            setTotalItems(0);
+          }
+        } finally {
+          if (isMounted) setIsLoading(false);
         }
-      } catch {
-        if (isMounted) {
-          setRecipes([]);
-          setTotalPages(1);
-          setTotalItems(0);
-        }
-      } finally {
-        if (isMounted) setIsLoading(false);
-      }
-    }, 350);
+      },
+      search.trim() ? 250 : 0,
+    );
 
     return () => {
       isMounted = false;

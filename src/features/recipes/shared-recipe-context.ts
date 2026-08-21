@@ -42,7 +42,7 @@ export function extractRecipeContextFromShare(params: {
   const title = normalizeSharedText(params.title || "").slice(0, 300);
   const text = normalizeSharedText(params.text || "").slice(0, 12_000);
   const combined = [title, text].filter(Boolean).join("\n\n");
-  if (combined.length < 80) return null;
+  if (combined.length < 50) return null;
 
   const normalized = combined.toLocaleLowerCase("pt-BR");
   const quantityMatches = normalized.match(
@@ -50,7 +50,11 @@ export function extractRecipeContextFromShare(params: {
   );
   const verbs = distinctMatches(normalized, COOKING_VERBS);
   const hints = distinctMatches(normalized, RECIPE_HINTS);
-  const looksLikeRecipe = (quantityMatches?.length || 0) >= 2 || (verbs >= 2 && hints >= 1);
+  const hasIngredientList =
+    normalized.includes("ingredientes") && (normalized.match(/[,;\n]/g)?.length || 0) >= 2;
+  if (combined.length < 80 && !hasIngredientList) return null;
+  const looksLikeRecipe =
+    (quantityMatches?.length || 0) >= 2 || (verbs >= 2 && hints >= 1) || hasIngredientList;
 
   return looksLikeRecipe ? combined : null;
 }

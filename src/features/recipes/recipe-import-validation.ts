@@ -102,7 +102,7 @@ export function normalizeRecipeImportDraft(
   const ingredients = strings(input.ingredients, 120);
   const steps = strings(input.steps, 120);
   if (!ingredients.length || !steps.length) {
-    throw new Error("A transcrição não produziu ingredientes e etapas suficientes.");
+    throw new Error("O conteúdo do vídeo não produziu ingredientes e etapas suficientes.");
   }
 
   const estimatedFields = strings(input.estimatedFields, 7).filter(

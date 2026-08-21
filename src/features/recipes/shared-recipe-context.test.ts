@@ -26,4 +26,12 @@ describe("extractRecipeContextFromShare", () => {
       }),
     ).toBeNull();
   });
+
+  it("recognizes an ingredient list even when the caption omits quantities", () => {
+    expect(
+      extractRecipeContextFromShare({
+        text: "Ingredientes: banana, aveia, cacau e leite. Modo de preparo no vídeo.",
+      }),
+    ).toContain("banana, aveia");
+  });
 });

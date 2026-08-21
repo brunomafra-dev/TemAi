@@ -9,6 +9,7 @@ vi.mock("server-only", () => ({}));
 vi.mock("@/lib/env-server", () => ({ serverEnv: mocks }));
 
 import {
+  extractRecipeContextFromSocialVideoMetadata,
   SocialVideoTranscriptError,
   transcribeSocialVideoUrl,
 } from "@/features/recipes/social-video-transcript";
@@ -53,6 +54,44 @@ describe("transcribeSocialVideoUrl", () => {
     await expect(transcribeSocialVideoUrl("https://instagram.com/reel/ABC123")).resolves.toBe(
       "Corte a cebola. Refogue bem.",
     );
+  });
+
+  it("uses a complete public post description before asking for a transcript", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          title: "Bolo de cenoura fácil",
+          description:
+            "Ingredientes: 2 cenouras, 3 ovos e 2 xícaras de farinha. Bata tudo, asse por 35 minutos e sirva.",
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      extractRecipeContextFromSocialVideoMetadata("https://www.youtube.com/shorts/abc123"),
+    ).resolves.toContain("2 cenouras");
+    const requestedUrl = new URL(fetchMock.mock.calls[0][0]);
+    expect(requestedUrl.pathname).toBe("/v1/metadata");
+  });
+
+  it("ignores a public description that is not a recipe", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          new Response(
+            JSON.stringify({ title: "Veja até o fim", description: "Curta e siga para mais vídeos." }),
+            { status: 200, headers: { "Content-Type": "application/json" } },
+          ),
+        ),
+    );
+
+    await expect(
+      extractRecipeContextFromSocialVideoMetadata("https://www.instagram.com/reel/ABC123"),
+    ).resolves.toBeNull();
   });
 
   it("maps private or restricted videos to a validation failure", async () => {

@@ -8,6 +8,7 @@ import {
 import { structureRecipeImportWithOpenAi } from "@/features/recipes/social-import";
 import { extractRecipeContextFromShare } from "@/features/recipes/shared-recipe-context";
 import {
+  extractRecipeContextFromSocialVideoMetadata,
   isSocialVideoTranscriptError,
   transcribeSocialVideoUrl,
 } from "@/features/recipes/social-video-transcript";
@@ -68,7 +69,13 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
         sourceContent = sharedRecipeContext;
         contentKind = "shared_description";
       } else {
-        sourceContent = await transcribeSocialVideoUrl(job.source_url);
+        const metadataRecipeContext = await extractRecipeContextFromSocialVideoMetadata(job.source_url);
+        if (metadataRecipeContext) {
+          sourceContent = metadataRecipeContext;
+          contentKind = "shared_description";
+        } else {
+          sourceContent = await transcribeSocialVideoUrl(job.source_url);
+        }
       }
     } else {
       if (!job.storage_path || !job.original_filename || !job.mime_type) {

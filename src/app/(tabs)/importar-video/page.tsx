@@ -52,10 +52,12 @@ async function readJson<T>(response: Response): Promise<T> {
 export default function ImportarVideoPage() {
   const router = useRouter();
   const uploadRef = useRef<tus.Upload | null>(null);
+  const linkInputRef = useRef<HTMLInputElement | null>(null);
   const [link, setLink] = useState("");
   const [sharedTitle, setSharedTitle] = useState("");
   const [sharedText, setSharedText] = useState("");
   const [sharedLinkReceived, setSharedLinkReceived] = useState(false);
+  const [pasteMenuOpen, setPasteMenuOpen] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [rightsConfirmed, setRightsConfirmed] = useState(false);
   const [jobId, setJobId] = useState("");
@@ -196,6 +198,7 @@ export default function ImportarVideoPage() {
       setSharedTitle("");
       setSharedText(clipboardText);
       setSharedLinkReceived(false);
+      setPasteMenuOpen(false);
       setMessage("");
     } catch {
       setMessage("Não consegui acessar a área de transferência. Toque no campo e use Colar.");
@@ -241,7 +244,7 @@ export default function ImportarVideoPage() {
   return (
     <div className="space-y-5 pb-8">
       <header className="space-y-1">
-        <Link href="/criar" className="text-sm font-semibold text-primary">
+        <Link href="/" className="text-sm font-semibold text-primary">
           ← Voltar
         </Link>
         <h1 className="font-display text-3xl text-[#2A1E17]">Importar vídeo</h1>
@@ -262,6 +265,7 @@ export default function ImportarVideoPage() {
             Link do Reel, Short ou vídeo
             <div className="flex gap-2">
               <input
+                ref={linkInputRef}
                 type="url"
                 inputMode="url"
                 autoCapitalize="none"
@@ -277,14 +281,47 @@ export default function ImportarVideoPage() {
                 }}
                 className="min-w-0 flex-1 rounded-xl border border-[#DCCFBC] bg-[#FFFCF7] p-3 text-sm font-normal"
               />
-              <button
-                type="button"
-                onClick={() => void pasteLink()}
-                disabled={phase !== "idle"}
-                className="rounded-xl border border-[#DCCFBC] px-3 text-sm font-bold text-primary disabled:opacity-50"
-              >
-                Colar
-              </button>
+              <div className="relative shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPasteMenuOpen(true);
+                    setMessage("");
+                  }}
+                  disabled={phase !== "idle"}
+                  className="rounded-xl border border-[#DCCFBC] px-3 py-3 text-sm font-bold text-primary disabled:opacity-50"
+                  aria-expanded={pasteMenuOpen}
+                  aria-controls="paste-link-menu"
+                >
+                  Colar
+                </button>
+                {pasteMenuOpen ? (
+                  <div
+                    id="paste-link-menu"
+                    role="dialog"
+                    aria-label="Opções para colar link"
+                    className="absolute right-0 z-10 mt-2 w-52 rounded-xl border border-[#E7DCCB] bg-white p-2 shadow-lg"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => void pasteLink()}
+                      className="w-full rounded-lg px-3 py-2 text-left text-sm font-semibold text-[#2A1E17] hover:bg-[#FFF6EB]"
+                    >
+                      Colar da área de transferência
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPasteMenuOpen(false);
+                        linkInputRef.current?.focus();
+                      }}
+                      className="w-full rounded-lg px-3 py-2 text-left text-sm text-[#6E6258] hover:bg-[#FFF6EB]"
+                    >
+                      Digitar manualmente
+                    </button>
+                  </div>
+                ) : null}
+              </div>
             </div>
           </label>
           <p className="text-xs leading-5 text-[#7A7068]">

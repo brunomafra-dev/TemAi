@@ -1,4 +1,5 @@
 import "server-only";
+import { extractRecipeContextFromShare } from "@/features/recipes/shared-recipe-context";
 import { serverEnv } from "@/lib/env-server";
 
 type TranscriptChunk = { text?: unknown };
@@ -7,6 +8,11 @@ type TranscriptPayload = {
   jobId?: unknown;
   status?: unknown;
   error?: { message?: unknown; details?: unknown } | null;
+};
+
+type SocialVideoMetadataPayload = {
+  title?: unknown;
+  description?: unknown;
 };
 
 export class SocialVideoTranscriptError extends Error {
@@ -84,7 +90,7 @@ function wait(milliseconds: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
-export async function transcribeSocialVideoUrl(sourceUrl: string): Promise<string> {
+function requireSupadataApiKey(): string {
   const apiKey = serverEnv.supadataApiKey();
   if (!apiKey) {
     throw new SocialVideoTranscriptError(
@@ -92,6 +98,31 @@ export async function transcribeSocialVideoUrl(sourceUrl: string): Promise<strin
       503,
     );
   }
+  return apiKey;
+}
+
+export async function extractRecipeContextFromSocialVideoMetadata(sourceUrl: string): Promise<string | null> {
+  const apiKey = requireSupadataApiKey();
+  try {
+    const query = new URLSearchParams({ url: sourceUrl });
+    const response = await providerFetch(`https://api.supadata.ai/v1/metadata?${query}`, apiKey);
+    if (!response.ok) {
+      if (response.status === 401 || response.status === 402) throw providerMessage(response.status);
+      return null;
+    }
+    const payload = (await response.json().catch(() => ({}))) as SocialVideoMetadataPayload;
+    return extractRecipeContextFromShare({
+      title: typeof payload.title === "string" ? payload.title : null,
+      text: typeof payload.description === "string" ? payload.description : null,
+    });
+  } catch (error) {
+    if (error instanceof SocialVideoTranscriptError && error.status === 503) throw error;
+    return null;
+  }
+}
+
+export async function transcribeSocialVideoUrl(sourceUrl: string): Promise<string> {
+  const apiKey = requireSupadataApiKey();
 
   const query = new URLSearchParams({
     url: sourceUrl,

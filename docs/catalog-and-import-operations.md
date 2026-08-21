@@ -23,8 +23,9 @@ As flags de servidor bloqueiam as APIs; as flags públicas controlam apenas a ap
   `https://temaiapp.vercel.app/importar-video?source=ios-shortcut&url=<URL_CODIFICADA>`.
 - O upload TUS continua disponível em “Outras opções”.
 - O TemAi tenta aproveitar primeiro uma descrição culinária completa recebida no compartilhamento, sem chamar
-  a Supadata. Quando isso não basta, a Supadata procura uma transcrição nativa e só gera uma nova transcrição
-  se a plataforma não fornecer uma utilizável. A OpenAI estrutura a receita no final do fluxo.
+  a Supadata. Quando isso não basta, consulta a descrição pública do post; somente sem receita utilizável a
+  Supadata procura uma transcrição nativa e gera uma nova transcrição apenas se a plataforma não fornecer uma.
+  A OpenAI estrutura a receita no final do fluxo.
 - A cota de três importações gratuitas é consumida apenas quando o processamento começa.
 - Links privados, com login, restrição de idade/região ou sem fala culinária suficiente devem falhar sem criar
   uma receita.

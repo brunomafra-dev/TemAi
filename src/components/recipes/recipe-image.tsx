@@ -48,6 +48,7 @@ function shouldBypassNextOptimizer(source: string): boolean {
   try {
     const url = new URL(source);
     if (url.hostname === "www.receiteria.com.br") return true;
+    if (url.hostname.endsWith(".supabase.co")) return false;
     return !nextImageHosts.has(url.hostname);
   } catch {
     return true;
