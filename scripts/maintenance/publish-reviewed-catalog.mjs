@@ -35,6 +35,7 @@ const allowedCategories = new Set([
 const expectedDistribution = {
   25: { principais: 8, sobremesas: 5, lanches: 3, veggie: 3, massas: 2, bebidas: 2, kids: 2 },
   100: { principais: 28, sobremesas: 18, lanches: 14, veggie: 14, massas: 10, bebidas: 8, kids: 8 },
+  125: { principais: 36, sobremesas: 23, lanches: 17, veggie: 17, massas: 12, bebidas: 10, kids: 10 },
 };
 
 function loadCatalog(filePath) {
