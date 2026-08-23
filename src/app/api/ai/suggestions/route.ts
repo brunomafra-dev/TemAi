@@ -393,7 +393,10 @@ export async function POST(request: Request) {
 
     const entitlement = await getAiEntitlement(userId);
     if (!entitlement.isPremium && inputMode !== "text") {
-      return NextResponse.json({ message: "Plano free permite IA apenas por texto." }, { status: 403 });
+      return NextResponse.json(
+        { message: "No plano Gratuito, a criação com IA está disponível por texto." },
+        { status: 403 },
+      );
     }
 
     let ingredientsText = payload.ingredientsText || "";

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const items = [
   {
     href: "/",
-    label: "Home",
+    label: "Início",
     icon: HomeIcon,
   },
   {
@@ -31,11 +31,21 @@ const items = [
 export function BottomNav() {
   const pathname = usePathname();
 
+  function isItemActive(href: string): boolean {
+    if (href === "/") return pathname === "/";
+    if (href === "/criar") {
+      return ["/criar", "/gerar-receita-ia", "/importar-video", "/minhas-receitas"].some(
+        (route) => pathname === route || pathname.startsWith(`${route}/`),
+      );
+    }
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
+
   return (
     <nav className="native-bottom-nav sticky bottom-0 z-40 border-t border-[#E7DCC8] bg-[#FFFCF7]/95 px-2 pt-2 backdrop-blur">
       <ul className="mx-auto flex max-w-md items-center justify-between gap-1">
         {items.map((item) => {
-          const isActive = pathname === item.href;
+          const isActive = isItemActive(item.href);
           const Icon = item.icon;
 
           return (
@@ -43,7 +53,7 @@ export function BottomNav() {
               <Link
                 href={item.href}
                 className={cn(
-                  "flex flex-col items-center justify-center gap-1 rounded-2xl py-2 text-[11px] font-semibold transition",
+                  "flex touch-manipulation flex-col items-center justify-center gap-1 rounded-2xl py-2 text-[11px] font-semibold transition duration-150 active:scale-[0.97]",
                   isActive ? "bg-[#F8E8E1] text-[#C66A3D]" : "text-[#8C867D] hover:bg-[#F5F1E8]",
                 )}
               >

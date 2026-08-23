@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as tus from "tus-js-client";
+import { StatusMessage } from "@/components/ui/status-message";
 import { buildAuthHeaders } from "@/features/recipes/api-client";
 import { upsertAuthoredRecipe } from "@/features/recipes/local-storage";
 import { validateRecipeImportFile } from "@/features/recipes/recipe-import-validation";
@@ -14,6 +15,7 @@ import {
 } from "@/features/recipes/social-video-url";
 import type { Recipe, RecipeImportDraft } from "@/features/recipes/types";
 import { publicEnv } from "@/lib/env-public";
+import { getUserFacingMessage } from "@/lib/user-facing-error";
 
 type UploadPreparation = {
   id: string;
@@ -132,7 +134,12 @@ export default function ImportarVideoPage() {
       await processJob(preparation.id, authHeaders);
     } catch (error) {
       setPhase("idle");
-      setMessage(error instanceof Error ? error.message : "Falha ao importar o link.");
+      setMessage(
+        getUserFacingMessage(
+          error,
+          "Não foi possível importar esse link. Confira se o vídeo está público e tente novamente.",
+        ),
+      );
     }
   }
 
@@ -186,7 +193,9 @@ export default function ImportarVideoPage() {
       await processJob(preparation.id, authHeaders);
     } catch (error) {
       setPhase("idle");
-      setMessage(error instanceof Error ? error.message : "Falha ao importar.");
+      setMessage(
+        getUserFacingMessage(error, "Não foi possível importar esse arquivo agora. Tente novamente."),
+      );
     }
   }
 
@@ -222,7 +231,7 @@ export default function ImportarVideoPage() {
       router.push("/minhas-receitas");
     } catch (error) {
       setPhase("review");
-      setMessage(error instanceof Error ? error.message : "Falha ao salvar.");
+      setMessage(getUserFacingMessage(error, "Não foi possível salvar a receita agora. Tente novamente."));
     }
   }
 
@@ -245,11 +254,12 @@ export default function ImportarVideoPage() {
     <div className="space-y-5 pb-8">
       <header className="space-y-1">
         <Link href="/" className="text-sm font-semibold text-primary">
-          ← Voltar
+          ← Voltar ao início
         </Link>
-        <h1 className="font-display text-3xl text-[#2A1E17]">Importar vídeo</h1>
+        <h1 className="font-display text-3xl text-[#2A1E17]">Importar receita de vídeo</h1>
         <p className="text-sm text-[#6E6258]">
-          Compartilhe ou cole o link; o TemAi ouve o vídeo e cria um rascunho privado para você revisar.
+          Cole o link de um vídeo. O TemAi procura primeiro a receita na descrição e usa o áudio quando
+          necessário.
         </p>
       </header>
 
@@ -262,7 +272,7 @@ export default function ImportarVideoPage() {
           ) : null}
 
           <label className="block space-y-2 text-sm font-semibold text-[#2A1E17]">
-            Link do Reel, Short ou vídeo
+            Link do vídeo
             <div className="flex gap-2">
               <input
                 ref={linkInputRef}
@@ -325,7 +335,7 @@ export default function ImportarVideoPage() {
             </div>
           </label>
           <p className="text-xs leading-5 text-[#7A7068]">
-            YouTube, Instagram, TikTok, Facebook e X. O vídeo precisa estar público e acessível sem login.
+            Aceita links públicos do YouTube, Instagram, TikTok, Facebook e X.
             {linkPlatform ? ` Link reconhecido como ${linkPlatform}.` : ""}
           </p>
 
@@ -340,8 +350,12 @@ export default function ImportarVideoPage() {
             Confirmo que posso processar esse conteúdo para criar uma receita privada e respeitarei os
             direitos do autor.
           </label>
-          {phase === "uploading" ? <p className="text-sm">Enviando… {progress}%</p> : null}
-          {phase === "processing" ? <p className="text-sm">Ouvindo e estruturando a receita…</p> : null}
+          {phase === "uploading" ? <StatusMessage>Enviando o arquivo… {progress}%</StatusMessage> : null}
+          {phase === "processing" ? (
+            <StatusMessage>
+              Estamos lendo a descrição e organizando a receita. Se necessário, também analisaremos o áudio.
+            </StatusMessage>
+          ) : null}
           <div className="flex gap-3">
             <button
               type="button"
@@ -349,7 +363,7 @@ export default function ImportarVideoPage() {
               disabled={phase !== "idle" || !link.trim() || !rightsConfirmed}
               className="flex-1 rounded-xl bg-primary px-4 py-3 font-semibold text-white disabled:opacity-50"
             >
-              Importar pelo link
+              Criar rascunho
             </button>
             {phase !== "idle" ? (
               <button
@@ -364,7 +378,7 @@ export default function ImportarVideoPage() {
 
           <details className="rounded-xl border border-[#E7DCCB] bg-[#FFFCF7] p-4">
             <summary className="cursor-pointer text-sm font-bold text-[#554A42]">
-              Outras opções: enviar arquivo
+              Prefiro enviar um arquivo
             </summary>
             <div className="mt-4 space-y-3">
               <label className="block space-y-2 text-sm font-semibold text-[#2A1E17]">
@@ -390,7 +404,7 @@ export default function ImportarVideoPage() {
 
           <details className="rounded-xl border border-[#E7DCCB] p-4">
             <summary className="cursor-pointer text-sm font-bold text-[#554A42]">
-              Fazer o TemAi aparecer no compartilhamento do iPhone
+              Compartilhar direto pelo iPhone
             </summary>
             <ol className="mt-3 list-decimal space-y-2 pl-5 text-xs leading-5 text-[#6E6258]">
               <li>No app Atalhos, crie um atalho chamado “Enviar para o TemAi”.</li>
@@ -489,7 +503,7 @@ export default function ImportarVideoPage() {
         </section>
       )}
 
-      {message ? <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{message}</p> : null}
+      {message ? <StatusMessage tone="error">{message}</StatusMessage> : null}
       <p className="text-xs leading-5 text-[#7A7068]">
         O TemAi não guarda uma cópia do vídeo compartilhado. Arquivos enviados e transcrições são apagados
         após gerar o rascunho; rascunhos não salvos expiram em 7 dias.

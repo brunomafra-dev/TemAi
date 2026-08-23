@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SuggestionCard } from "@/components/recipes/suggestion-card";
+import { CloseIcon, LibraryIcon, MicrophoneIcon, PhotoIcon, TextIcon } from "@/components/icons/app-icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -34,11 +35,12 @@ import type {
   SuggestionsResponse,
 } from "@/features/recipes/types";
 import { cn } from "@/lib/utils";
+import { getUserFacingMessage } from "@/lib/user-facing-error";
 
-const modes: Array<{ value: InputMode; label: string; emoji: string }> = [
-  { value: "photo", label: "Foto", emoji: "📷" },
-  { value: "audio", label: "Áudio", emoji: "🎤" },
-  { value: "text", label: "Texto", emoji: "📝" },
+const modes: Array<{ value: InputMode; label: string; icon: typeof PhotoIcon }> = [
+  { value: "photo", label: "Foto", icon: PhotoIcon },
+  { value: "audio", label: "Áudio", icon: MicrophoneIcon },
+  { value: "text", label: "Texto", icon: TextIcon },
 ];
 
 const recipeFilters: Array<{ value: RecipeSuggestionFilter; label: string }> = [
@@ -651,7 +653,7 @@ function CreateRecipePageContent() {
 
   async function handleGenerateSuggestions() {
     if (!isPremium && mode !== "text") {
-      setErrorMessage("Plano free permite IA apenas por texto.");
+      setErrorMessage("No plano Gratuito, a criação com IA está disponível por texto.");
       return;
     }
 
@@ -666,7 +668,7 @@ function CreateRecipePageContent() {
     }
 
     if (!isPremium && subscription.aiGenerationsUsedThisMonth >= subscription.aiGenerationsLimitThisMonth) {
-      setErrorMessage("Plano free atingiu o limite de 3 gerações de IA neste mês.");
+      setErrorMessage("Você usou as 3 criações com IA disponíveis neste mês.");
       return;
     }
 
@@ -713,7 +715,9 @@ function CreateRecipePageContent() {
         setSubscription(consumeAiGenerationAttempt());
       }
     } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : "Erro ao buscar sugestões.");
+      setErrorMessage(
+        getUserFacingMessage(error, "Não foi possível criar sugestões agora. Tente novamente."),
+      );
     } finally {
       setIsLoading(false);
     }
@@ -723,7 +727,7 @@ function CreateRecipePageContent() {
     if (!response) return;
 
     if (!isPremium && subscription.aiGenerationsUsedThisMonth >= subscription.aiGenerationsLimitThisMonth) {
-      setErrorMessage("Plano free atingiu o limite de 3 gerações de IA neste mês.");
+      setErrorMessage("Você usou as 3 criações com IA disponíveis neste mês.");
       return;
     }
 
@@ -777,7 +781,9 @@ function CreateRecipePageContent() {
         setSubscription(consumeAiGenerationAttempt());
       }
     } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : "Erro ao buscar mais sugestões.");
+      setErrorMessage(
+        getUserFacingMessage(error, "Não foi possível buscar outras sugestões agora. Tente novamente."),
+      );
     } finally {
       setIsLoadingMore(false);
     }
@@ -834,10 +840,10 @@ function CreateRecipePageContent() {
       <header className="space-y-1">
         <button
           type="button"
-          onClick={() => router.back()}
+          onClick={() => router.push("/criar")}
           className="mb-2 inline-flex text-sm font-semibold text-primary"
         >
-          ← Voltar
+          ← Voltar para Criar
         </button>
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A88A57]">TemAi IA</p>
         <h1 className="font-display text-3xl text-[#2A1E17]">Gerar receita</h1>
@@ -854,45 +860,48 @@ function CreateRecipePageContent() {
           </CardDescription>
           {!isPremium ? (
             <p className="text-xs text-[#7A6D60]">
-              Plano free: {subscription.aiGenerationsUsedThisMonth}/{subscription.aiGenerationsLimitThisMonth}{" "}
-              gerações neste mês.
+              Plano Gratuito: {subscription.aiGenerationsUsedThisMonth}/
+              {subscription.aiGenerationsLimitThisMonth} gerações neste mês.
             </p>
           ) : (
-            <p className="text-xs text-[#7A6D60]">Plano premium: uso livre com IA + áudio e foto.</p>
+            <p className="text-xs text-[#7A6D60]">Premium beta: criação com IA por texto, áudio e foto.</p>
           )}
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-3 gap-2">
-            {modes.map((entry) => (
-              <button
-                key={entry.value}
-                onClick={() => {
-                  if (!isPremium && entry.value !== "text") {
-                    setErrorMessage("Áudio e foto são recursos premium.");
-                    return;
-                  }
-                  if (entry.value !== "audio" && isListening) {
-                    stopVoiceCapture();
-                  }
-                  if (entry.value !== "audio" && isRecordingAudio) {
-                    stopAudioRecording();
-                  }
-                  setMode(entry.value);
-                  if (entry.value === "photo") {
-                    setIsPhotoPickerOpen(true);
-                  }
-                }}
-                className={cn(
-                  "rounded-2xl border px-2 py-3 text-center transition",
-                  mode === entry.value
-                    ? "border-[#C66A3D] bg-[#F8E8E1] text-[#7A4733]"
-                    : "border-[#E8DDC8] bg-[#FAF5EC] text-[#6E6258]",
-                )}
-              >
-                <p className="text-xl">{entry.emoji}</p>
-                <p className="mt-1 text-xs font-semibold">{entry.label}</p>
-              </button>
-            ))}
+            {modes.map((entry) => {
+              const ModeIcon = entry.icon;
+              return (
+                <button
+                  key={entry.value}
+                  onClick={() => {
+                    if (!isPremium && entry.value !== "text") {
+                      setErrorMessage("Áudio e foto são recursos premium.");
+                      return;
+                    }
+                    if (entry.value !== "audio" && isListening) {
+                      stopVoiceCapture();
+                    }
+                    if (entry.value !== "audio" && isRecordingAudio) {
+                      stopAudioRecording();
+                    }
+                    setMode(entry.value);
+                    if (entry.value === "photo") {
+                      setIsPhotoPickerOpen(true);
+                    }
+                  }}
+                  className={cn(
+                    "rounded-2xl border px-2 py-3 text-center transition",
+                    mode === entry.value
+                      ? "border-[#C66A3D] bg-[#F8E8E1] text-[#7A4733]"
+                      : "border-[#E8DDC8] bg-[#FAF5EC] text-[#6E6258]",
+                  )}
+                >
+                  <ModeIcon className="mx-auto h-6 w-6" />
+                  <p className="mt-1 text-xs font-semibold">{entry.label}</p>
+                </button>
+              );
+            })}
           </div>
 
           <div className="space-y-2">
@@ -965,7 +974,7 @@ function CreateRecipePageContent() {
                   )}
                   aria-label={isAudioCaptureActive ? "Parar microfone" : "Falar ingredientes"}
                 >
-                  🎙️
+                  <MicrophoneIcon className="h-6 w-6" />
                 </button>
               </div>
               <Button
@@ -1178,9 +1187,10 @@ function CreateRecipePageContent() {
               <h3 className="text-xl font-semibold text-[#2A1E17]">Selecionar foto</h3>
               <button
                 onClick={() => setIsPhotoPickerOpen(false)}
-                className="text-xs font-semibold text-[#7A6D60]"
+                aria-label="Fechar"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#7A6D60] transition hover:bg-surface-muted active:scale-95"
               >
-                ← Voltar
+                <CloseIcon className="h-5 w-5" />
               </button>
             </div>
             <p className="mt-1 text-sm text-[#7E7366]">Como você quer enviar a imagem?</p>
@@ -1189,14 +1199,14 @@ function CreateRecipePageContent() {
                 onClick={pickFromCamera}
                 className="rounded-2xl border border-[#E7DCC8] bg-[#F8F2E7] px-3 py-4 text-center"
               >
-                <p className="text-2xl">📸</p>
+                <PhotoIcon className="mx-auto h-7 w-7 text-primary" />
                 <p className="mt-1 text-xs font-semibold text-[#5E5348]">Tirar foto</p>
               </button>
               <button
                 onClick={pickFromGallery}
                 className="rounded-2xl border border-[#E7DCC8] bg-[#F8F2E7] px-3 py-4 text-center"
               >
-                <p className="text-2xl">🖼️</p>
+                <LibraryIcon className="mx-auto h-7 w-7 text-primary" />
                 <p className="mt-1 text-xs font-semibold text-[#5E5348]">Selecionar imagem</p>
               </button>
             </div>

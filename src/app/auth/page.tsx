@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
+import { getUserFacingMessage } from "@/lib/user-facing-error";
 import { saveUserProfile, type UserProfile } from "@/features/profile/storage";
 import { LEGAL_PRIVACY_VERSION, LEGAL_TERMS_VERSION } from "@/lib/legal";
 
@@ -100,7 +101,7 @@ export default function AuthPage() {
 
   async function handleLogin() {
     if (!client) {
-      setMessage("Supabase não configurado.");
+      setMessage("O acesso está temporariamente indisponível. Tente novamente em instantes.");
       return;
     }
 
@@ -131,7 +132,7 @@ export default function AuthPage() {
         const retry = data.retryAfterSeconds ? ` Tente em ${data.retryAfterSeconds}s.` : "";
         setMessage((data.message || "Muitas tentativas.") + retry);
       } else {
-        setMessage(data.message || "Falha no login.");
+        setMessage(data.message || "Não foi possível entrar. Confira seus dados e tente novamente.");
       }
       return;
     }
@@ -139,7 +140,7 @@ export default function AuthPage() {
     const accessToken = data.session?.accessToken || "";
     const refreshToken = data.session?.refreshToken || "";
     if (!accessToken || !refreshToken) {
-      setMessage("Falha ao criar sessão.");
+      setMessage("Não foi possível concluir o acesso. Tente novamente.");
       return;
     }
 
@@ -148,7 +149,9 @@ export default function AuthPage() {
       refresh_token: refreshToken,
     });
     if (error) {
-      setMessage(error.message || "Falha no login.");
+      setMessage(
+        getUserFacingMessage(error, "Não foi possível entrar. Confira seus dados e tente novamente."),
+      );
       return;
     }
     router.replace("/");
@@ -156,7 +159,7 @@ export default function AuthPage() {
 
   async function handleRegister() {
     if (!client) {
-      setMessage("Supabase não configurado.");
+      setMessage("O cadastro está temporariamente indisponível. Tente novamente em instantes.");
       return;
     }
 
@@ -188,7 +191,7 @@ export default function AuthPage() {
     };
     if (!response.ok) {
       setIsSubmitting(false);
-      setMessage(data.message || "Falha ao cadastrar.");
+      setMessage(data.message || "Não foi possível criar a conta agora. Tente novamente.");
       return;
     }
 
@@ -230,7 +233,7 @@ export default function AuthPage() {
 
   async function handleForgotPassword() {
     if (!client) {
-      setMessage("Supabase não configurado.");
+      setMessage("A recuperação de senha está temporariamente indisponível.");
       return;
     }
     if (!email.trim()) {
@@ -259,7 +262,7 @@ export default function AuthPage() {
         const retry = data.retryAfterSeconds ? ` Tente em ${data.retryAfterSeconds}s.` : "";
         setMessage((data.message || "Muitas tentativas.") + retry);
       } else {
-        setMessage(data.message || "Falha ao enviar email de recuperação.");
+        setMessage(data.message || "Não foi possível enviar o email agora. Tente novamente.");
       }
       return;
     }
@@ -274,8 +277,7 @@ export default function AuthPage() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage:
-              "url(https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1700&q=80)",
+            backgroundImage: "url(/categories/principais.webp)",
           }}
         />
         <div className="absolute inset-0 bg-[#21160F]/76 backdrop-blur-[1.6px]" />

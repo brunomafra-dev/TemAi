@@ -7,7 +7,7 @@ import { elapsedMs, logApiEvent } from "@/lib/observability";
 
 const SEARCH_CACHE_HEADERS = {
   "Cache-Control": "no-store, max-age=0, must-revalidate",
-  "X-TemAi-Catalog-Version": "wave-100-20260814",
+  "X-TemAi-Catalog-Version": "curated-live-20260823",
 };
 
 function readIntParam(

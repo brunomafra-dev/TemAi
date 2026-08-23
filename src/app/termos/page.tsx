@@ -18,28 +18,28 @@ export default function TermsPage() {
 
       <section className="space-y-4 rounded-2xl border border-[#E5D7BF] bg-[#FFFCF7] p-4 text-sm text-[#4F4338]">
         <p>
-          Estes Termos regulam o acesso e uso do TemAI, aplicativo de receitas, biblioteca pública,
-          organização pessoal e recursos com inteligência artificial. O TemAI é operado por{" "}
+          Estes Termos regulam o acesso e uso do TemAi, aplicativo de receitas, biblioteca pública,
+          organização pessoal e recursos com inteligência artificial. O TemAi é operado por{" "}
           {LEGAL_CONTROLLER_NAME}. {LEGAL_COMPANY_LAUNCH_NOTE}
         </p>
         <p>
-          Ao criar conta, acessar ou usar o TemAI, você confirma que leu e concorda com estes Termos e com a
+          Ao criar conta, acessar ou usar o TemAi, você confirma que leu e concorda com estes Termos e com a
           Política de Privacidade. Se você não concordar, não utilize o app.
         </p>
 
         <h2 className="font-semibold text-[#2A1E17]">1. Conta, idade e responsabilidades</h2>
         <p>
           Você deve fornecer informações verdadeiras, manter seus dados atualizados e proteger suas
-          credenciais. O TemAI não é direcionado a crianças. Menores de 18 anos devem usar o app com
+          credenciais. O TemAi não é direcionado a crianças. Menores de 18 anos devem usar o app com
           autorização e supervisão de responsável legal.
         </p>
 
-        <h2 className="font-semibold text-[#2A1E17]">2. O que o TemAI oferece</h2>
+        <h2 className="font-semibold text-[#2A1E17]">2. O que o TemAi oferece</h2>
         <p>
           O app pode oferecer geração de receitas por texto, áudio ou foto, biblioteca de receitas, receitas
           salvas, lista de compras, receitas autorais, comentários, avaliações, denúncias, notificações,
-          badges, organização com IA e suporte. Recursos podem variar por plano, plataforma, país, versão do
-          app e disponibilidade técnica.
+          insígnias, organização com IA e suporte. Recursos podem variar por plano, plataforma, país, versão
+          do app e disponibilidade técnica.
         </p>
 
         <h2 className="font-semibold text-[#2A1E17]">3. Uso de inteligência artificial</h2>
@@ -50,7 +50,7 @@ export default function TermsPage() {
           segurança alimentar.
         </p>
         <p>
-          O TemAI não substitui nutricionista, médico, chef profissional ou orientação sanitária. Não use o
+          O TemAi não substitui nutricionista, médico, chef profissional ou orientação sanitária. Não use o
           app para diagnóstico, tratamento de saúde, dieta clínica ou situações que exijam orientação
           profissional.
         </p>
@@ -65,15 +65,15 @@ export default function TermsPage() {
         <h2 className="font-semibold text-[#2A1E17]">4. Conteúdo do usuário e Biblioteca</h2>
         <p>
           Você continua responsável pelo conteúdo que cria, envia, publica, comenta, avalia ou denuncia. Ao
-          publicar conteúdo na Biblioteca, você concede ao TemAI uma licença não exclusiva, gratuita, mundial
+          publicar conteúdo na Biblioteca, você concede ao TemAi uma licença não exclusiva, gratuita, mundial
           e enquanto o conteúdo permanecer publicado para hospedar, exibir, organizar, adaptar tecnicamente,
-          ranquear, moderar e divulgar esse conteúdo dentro do app e de canais oficiais relacionados ao TemAI,
+          ranquear, moderar e divulgar esse conteúdo dentro do app e de canais oficiais relacionados ao TemAi,
           sem transferir sua titularidade original.
         </p>
         <p>
           Não publique conteúdo ilegal, ofensivo, discriminatório, enganoso, fraudulento, pornográfico,
           violento, perigoso, que incentive dano, viole direitos de terceiros ou contenha dados pessoais de
-          outras pessoas sem autorização. O TemAI pode ocultar, remover, limitar alcance, suspender recursos
+          outras pessoas sem autorização. O TemAi pode ocultar, remover, limitar alcance, suspender recursos
           ou encerrar contas em caso de abuso, denúncia, risco ou violação destes Termos.
         </p>
         <p>
@@ -95,25 +95,24 @@ export default function TermsPage() {
           </li>
         </ul>
 
-        <h2 className="font-semibold text-[#2A1E17]">6. Plano gratuito, Premium e pagamentos</h2>
+        <h2 className="font-semibold text-[#2A1E17]">6. Plano Gratuito e Premium beta</h2>
         <p>
           O plano gratuito pode ter limites de uso, como limite mensal de gerações por IA. O Premium oferece
-          uso livre com proteções anti-abuso, recursos adicionais de IA por áudio/foto, organização,
-          publicação na Biblioteca e outros benefícios descritos no app ou na loja aplicável. Uso livre não
-          significa uso automatizado, revenda, exploração abusiva ou ausência de limites técnicos de
-          segurança.
+          limites ampliados com proteções anti-abuso, recursos adicionais de IA por áudio/foto, organização,
+          publicação na Biblioteca e outros benefícios descritos no app. Nenhum plano permite uso
+          automatizado, revenda ou exploração abusiva do serviço.
         </p>
         <p>
-          Os planos previstos são mensal e anual. Valores, impostos, promoções, período de cobrança,
-          renovação, cancelamento e reembolso são exibidos na App Store, Google Play ou outro provedor de
-          pagamento aplicável. Compras em lojas também seguem as regras dessas plataformas, sem prejudicar
-          direitos obrigatórios do consumidor.
+          O Premium está em beta fechado e novas compras ainda não estão disponíveis. Quando a contratação
+          comercial for aberta, valores, impostos, período de cobrança, renovação, cancelamento e reembolso
+          serão apresentados antes da confirmação. A eventual oferta por lojas de aplicativos também seguirá
+          as regras dessas plataformas, sem prejudicar direitos obrigatórios do consumidor.
         </p>
 
         <h2 className="font-semibold text-[#2A1E17]">7. Propriedade intelectual</h2>
         <p>
-          A marca TemAI, interfaces, textos, código, design, organização da base, funcionalidades e demais
-          elementos do app pertencem ao operador do TemAI ou a seus licenciantes. É proibido copiar, vender,
+          A marca TemAi, interfaces, textos, código, design, organização da base, funcionalidades e demais
+          elementos do app pertencem ao operador do TemAi ou a seus licenciantes. É proibido copiar, vender,
           sublicenciar, distribuir, explorar comercialmente, remover avisos de propriedade ou criar serviço
           concorrente com base no app sem autorização.
         </p>
@@ -128,7 +127,7 @@ export default function TermsPage() {
 
         <h2 className="font-semibold text-[#2A1E17]">9. Disponibilidade e alterações</h2>
         <p>
-          O TemAI busca manter o serviço disponível, mas pode haver manutenção, instabilidade,
+          O TemAi busca manter o serviço disponível, mas pode haver manutenção, instabilidade,
           indisponibilidade, alterações de funcionalidades, limites técnicos, modo de proteção contra abuso ou
           interrupções causadas por terceiros. Mudanças relevantes serão comunicadas por meio adequado quando
           necessário.
@@ -144,7 +143,7 @@ export default function TermsPage() {
 
         <h2 className="font-semibold text-[#2A1E17]">11. Limitação de responsabilidade</h2>
         <p>
-          Na máxima extensão permitida pela lei brasileira, o TemAI não se responsabiliza por danos
+          Na máxima extensão permitida pela lei brasileira, o TemAi não se responsabiliza por danos
           decorrentes de uso inadequado das receitas, falha em conferir alergias ou segurança alimentar,
           conteúdo de usuários, serviços de terceiros, indisponibilidade temporária, erro de IA ou uso em
           desacordo com estes Termos. Nenhuma cláusula limita direitos irrenunciáveis do consumidor.

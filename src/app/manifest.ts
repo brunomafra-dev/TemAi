@@ -29,9 +29,9 @@ export default function manifest(): MetadataRoute.Manifest {
     },
     shortcuts: [
       {
-        name: "Importar vídeo",
-        short_name: "Importar vídeo",
-        description: "Transforme um link de vídeo em um rascunho de receita.",
+        name: "Importar receita",
+        short_name: "Importar receita",
+        description: "Transforme um link de vídeo em um rascunho privado de receita.",
         url: "/importar-video",
         icons: [{ src: "/icon.png", sizes: "512x512", type: "image/png" }],
       },

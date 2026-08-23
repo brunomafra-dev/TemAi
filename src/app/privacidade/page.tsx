@@ -18,7 +18,7 @@ export default function PrivacyPage() {
 
       <section className="space-y-4 rounded-2xl border border-[#E5D7BF] bg-[#FFFCF7] p-4 text-sm text-[#4F4338]">
         <p>
-          Esta Política explica como o TemAI coleta, usa, compartilha, armazena e protege dados pessoais. Ela
+          Esta Política explica como o TemAi coleta, usa, compartilha, armazena e protege dados pessoais. Ela
           foi estruturada com base na Lei Geral de Proteção de Dados Pessoais (LGPD), no Marco Civil da
           Internet, no Código de Defesa do Consumidor e nas exigências de privacidade das lojas de
           aplicativos.
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
             aceite.
           </li>
           <li>
-            Perfil e preferências: equipamentos de cozinha, badges, notificações, receitas salvas e
+            Perfil e preferências: equipamentos de cozinha, insígnias, notificações, receitas salvas e
             configurações.
           </li>
           <li>
@@ -56,8 +56,8 @@ export default function PrivacyPage() {
             erros.
           </li>
           <li>
-            Assinatura: plano, status, período, identificadores de produto e informações de recibo recebidas
-            das lojas.
+            Plano e assinatura: modalidade, status e, quando compras forem disponibilizadas, período,
+            identificadores de produto e informações de recibo.
           </li>
           <li>
             Suporte: mensagens, anexos enviados por você, protocolos e histórico necessário para atendimento.
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
 
         <h2 className="font-semibold text-[#2A1E17]">3. Dados sensíveis</h2>
         <p>
-          O TemAI não pede dados sensíveis. Ainda assim, você pode informar alergias, restrições alimentares,
+          O TemAi não pede dados sensíveis. Ainda assim, você pode informar alergias, restrições alimentares,
           condições de saúde ou religião ao descrever ingredientes ou preferências. Envie apenas o necessário.
           Quando esse dado for fornecido por você, ele será tratado para operar o recurso solicitado, melhorar
           sua segurança e respeitar a LGPD.
@@ -78,9 +78,10 @@ export default function PrivacyPage() {
           <li>Gerar receitas e sugestões com IA por texto, áudio ou foto.</li>
           <li>Salvar receitas, lista de compras, preferências, histórico e configurações.</li>
           <li>Publicar, organizar, recomendar, ranquear, moderar e exibir receitas na Biblioteca.</li>
-          <li>Processar comentários, avaliações, denúncias, notificações, suporte e badges.</li>
+          <li>Processar comentários, avaliações, denúncias, notificações, suporte e insígnias.</li>
           <li>
-            Gerenciar plano gratuito, limites de uso, assinatura Premium, restore e suporte de cobrança.
+            Gerenciar plano gratuito, limites de uso e, quando disponível, assinatura Premium e suporte de
+            cobrança.
           </li>
           <li>Prevenir fraude, abuso, spam, ataques, scraping, acesso indevido e violação dos Termos.</li>
           <li>
@@ -103,29 +104,29 @@ export default function PrivacyPage() {
         </p>
         <p>
           Na importação por arquivo, a mídia é enviada diretamente para armazenamento privado e processada
-          pela API da OpenAI para transcrição e estruturação. Na importação por link, o TemAI tenta primeiro
+          pela API da OpenAI para transcrição e estruturação. Na importação por link, o TemAi tenta primeiro
           aproveitar a descrição culinária recebida no compartilhamento. Quando ela não for suficiente, a URL
           pública é enviada à Supadata para consultar a descrição pública do post e, somente se ela não formar
           uma receita, obter uma transcrição nativa ou gerar uma nova transcrição. O texto resultante é então
           estruturado pela OpenAI. A OpenAI informa que dados enviados à API não são usados para treinamento
           por padrão; logs de monitoramento de abuso podem ser retidos por até 30 dias, salvo configuração ou
-          obrigação diferente. O TemAI não extrai quadros nem marcas-d’água do vídeo para criar a imagem da
+          obrigação diferente. O TemAi não extrai quadros nem marcas-d’água do vídeo para criar a imagem da
           receita.
         </p>
 
         <h2 className="font-semibold text-[#2A1E17]">6. Compartilhamento e fornecedores</h2>
         <p>
-          O TemAI não vende dados pessoais e, no v1, não usa dados para publicidade comportamental ou tracking
+          O TemAi não vende dados pessoais e, no v1, não usa dados para publicidade comportamental ou tracking
           entre apps. Podemos compartilhar dados apenas quando necessário com fornecedores essenciais de
           hospedagem, banco de dados, autenticação, armazenamento, IA, email, segurança, observabilidade,
           lojas de aplicativos, assinatura, suporte, autoridades competentes e terceiros envolvidos em
           obrigações legais ou defesa de direitos.
         </p>
         <p>
-          Entre fornecedores técnicos podem estar Supabase, Vercel, OpenAI, Supadata, RevenueCat, Apple App
-          Store, Google Play, provedores de email/suporte e fornecedores equivalentes usados para operar o
-          serviço. Compras feitas pelas lojas seguem também as políticas de privacidade e pagamento da Apple
-          ou do Google.
+          Entre os fornecedores técnicos atuais estão Supabase, Vercel, OpenAI e Supadata, além de provedores
+          equivalentes necessários para operar o serviço. Novos processadores serão incorporados somente
+          quando necessários. Se compras forem disponibilizadas pelas lojas, elas também seguirão as políticas
+          de privacidade e pagamento da Apple ou do Google.
         </p>
 
         <h2 className="font-semibold text-[#2A1E17]">7. Transferência internacional</h2>
@@ -150,15 +151,15 @@ export default function PrivacyPage() {
             defesa.
           </li>
           <li>
-            Importação por vídeo: o TemAI não armazena uma cópia da mídia apontada por link. Arquivos enviados
-            e transcrições mantidas pelo TemAI são apagados após a criação do rascunho; em falhas, o arquivo
+            Importação por vídeo: o TemAi não armazena uma cópia da mídia apontada por link. Arquivos enviados
+            e transcrições mantidas pelo TemAi são apagados após a criação do rascunho; em falhas, o arquivo
             pode permanecer por até 24 horas para nova tentativa. Rascunhos não salvos expiram em 7 dias. O
             tratamento temporário realizado pelos fornecedores segue também suas políticas e obrigações
             contratuais aplicáveis.
           </li>
           <li>
-            Assinaturas e suporte: mantidos pelo prazo necessário para cobrança, atendimento, obrigações
-            legais e defesa.
+            Assinaturas e suporte: quando aplicável, mantidos pelo prazo necessário para cobrança,
+            atendimento, obrigações legais e defesa.
           </li>
         </ul>
         <p>
@@ -209,7 +210,7 @@ export default function PrivacyPage() {
 
         <h2 className="font-semibold text-[#2A1E17]">13. Decisões automatizadas</h2>
         <p>
-          O TemAI usa automações e IA para sugerir receitas, organizar conteúdo, calcular limites de uso,
+          O TemAi usa automações e IA para sugerir receitas, organizar conteúdo, calcular limites de uso,
           aplicar proteções contra abuso, ranquear receitas e apoiar moderação. Quando uma decisão
           automatizada produzir efeito relevante sobre você, você pode solicitar informações e revisão pelo
           canal de contato.
@@ -217,7 +218,7 @@ export default function PrivacyPage() {
 
         <h2 className="font-semibold text-[#2A1E17]">14. Crianças e adolescentes</h2>
         <p>
-          O TemAI não é direcionado a crianças. Menores de 18 anos devem usar o app com autorização e
+          O TemAi não é direcionado a crianças. Menores de 18 anos devem usar o app com autorização e
           supervisão de responsável legal. Se você acredita que uma criança forneceu dados pessoais sem
           autorização, entre em contato para avaliarmos remoção ou outras providências cabíveis.
         </p>

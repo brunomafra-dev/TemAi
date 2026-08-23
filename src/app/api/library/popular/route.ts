@@ -7,7 +7,7 @@ import { elapsedMs, logApiEvent } from "@/lib/observability";
 
 const POPULAR_CACHE_HEADERS = {
   "Cache-Control": "public, max-age=60, s-maxage=60, stale-while-revalidate=300",
-  "X-TemAi-Catalog-Version": "wave-100-20260814",
+  "X-TemAi-Catalog-Version": "curated-live-20260823",
 };
 
 function readLimit(value: string | null): number {

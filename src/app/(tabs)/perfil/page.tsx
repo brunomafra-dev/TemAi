@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RecipeImage } from "@/components/recipes/recipe-image";
+import { CloseIcon } from "@/components/icons/app-icons";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -39,6 +40,7 @@ import { syncSavedRecipeRefsFromCloud } from "@/features/recipes/saved-recipes-c
 import type { SavedRecipeRef } from "@/features/recipes/types";
 import { buildAuthHeaders } from "@/features/recipes/api-client";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
+import { getUserFacingMessage } from "@/lib/user-facing-error";
 import {
   clearCheckedShoppingItems,
   getShoppingListItems,
@@ -50,7 +52,7 @@ import {
 
 const sections = [
   { id: "edit", label: "Editar Perfil" },
-  { id: "subscription", label: "Gerenciar assinatura" },
+  { id: "subscription", label: "Plano e recursos" },
   { id: "badges", label: "Insígnias" },
   { id: "shopping", label: "Lista de Compras" },
   { id: "author", label: "Receitas Autorais" },
@@ -65,7 +67,7 @@ const sections = [
 
 const notificationItems = [
   { key: "recipeRating", label: "Sua receita recebeu classificação" },
-  { key: "newBadge", label: "Você ganhou um novo badge" },
+  { key: "newBadge", label: "Você ganhou uma nova insígnia" },
   { key: "publishSuccess", label: "Receita publicada com sucesso" },
   { key: "shoppingUpdates", label: "Atualizações da lista de compras" },
 ] as const;
@@ -347,7 +349,12 @@ export default function ProfilePage() {
       setWorkingProfile((current) => ({ ...current, photoDataUrl: result }));
       setProfileMessage("Foto pronta. Toque em Salvar alterações.");
     } catch (error) {
-      setProfileMessage(error instanceof Error ? error.message : "Não foi possível carregar a imagem.");
+      setProfileMessage(
+        getUserFacingMessage(
+          error,
+          "Não foi possível atualizar a foto. Escolha outra imagem e tente novamente.",
+        ),
+      );
     }
   }
 
@@ -552,7 +559,7 @@ export default function ProfilePage() {
       case "beneficios":
         return "Benefícios Premium";
       case "free-vs-premium":
-        return "Free vs Premium";
+        return "Gratuito vs Premium";
       case "cancelamento":
         return "Cancelar assinatura";
       case "cobranca":
@@ -571,11 +578,11 @@ export default function ProfilePage() {
       case "beneficios":
         return "Quais são os benefícios do Premium?";
       case "free-vs-premium":
-        return "Qual a diferença entre Free e Premium?";
+        return "Qual a diferença entre Gratuito e Premium?";
       case "cancelamento":
-        return "Como faço para cancelar assinatura?";
+        return "Como funcionará a assinatura?";
       case "cobranca":
-        return "Tenho dúvida de cobrança.";
+        return "Tenho dúvida sobre os planos.";
       case "login":
         return "Não estou conseguindo entrar na conta.";
       case "falar-humano":
@@ -595,7 +602,7 @@ export default function ProfilePage() {
     ) {
       return {
         from: "bot",
-        text: "Premium inclui uso livre com IA, voz e imagem na IA, receitas autorais por voz, publicação na Biblioteca e badges exclusivos. Planos: R$ 24,90/mês ou R$ 199,90/ano.",
+        text: "O Premium está em beta fechado. Ele reunirá IA por texto, voz e imagem, organização de receitas autorais e recursos extras de publicação. Valores e abertura de novas assinaturas serão anunciados dentro do app.",
         options: ["free-vs-premium", "cancelamento", "cobranca"],
       };
     }
@@ -607,14 +614,14 @@ export default function ProfilePage() {
     ) {
       return {
         from: "bot",
-        text: "Free: 3 gerações IA por mês, somente texto e badges padrão. Premium: uso livre com proteções anti-abuso, IA com voz/imagem, receita autoral por voz e badges premium.",
+        text: "O plano Gratuito oferece 3 gerações por mês usando texto. O Premium está em beta fechado e ampliará os modos de criação com voz e imagem.",
         options: ["beneficios", "cancelamento", "falar-humano"],
       };
     }
     if (text.includes("cancelar") || text.includes("cancelamento")) {
       return {
         from: "bot",
-        text: "Você pode cancelar quando quiser. O premium continua ativo até o fim do ciclo já pago. Na renovação seguinte, não será cobrado de novo.",
+        text: "Novas assinaturas ainda não estão abertas. Usuários que já participam do beta devem falar com o suporte para consultar ou encerrar o acesso.",
         options: ["cobranca", "falar-humano"],
       };
     }
@@ -627,7 +634,7 @@ export default function ProfilePage() {
     ) {
       return {
         from: "bot",
-        text: "Para cobrança: confira o histórico na loja (Google Play/App Store). Se houver cobrança duplicada ou erro, envie email com print e data para Mafralabs@outlook.com.",
+        text: "O TemAi ainda não oferece novas compras dentro do app. Se você já participa do beta e precisa de ajuda com seu plano, envie uma mensagem ao suporte.",
         options: ["falar-humano", "cancelamento"],
       };
     }
@@ -652,7 +659,7 @@ export default function ProfilePage() {
     }
     return {
       from: "bot",
-      text: "Posso te ajudar com benefícios do premium, diferença free vs premium, cobrança, cancelamento e login.",
+      text: "Posso ajudar com os recursos do plano Gratuito, o beta Premium, acesso à conta e suporte.",
       options: ["beneficios", "free-vs-premium", "cancelamento", "login"],
     };
   }
@@ -766,7 +773,9 @@ export default function ProfilePage() {
             <div className="rounded-2xl border border-[#E5D7BF] bg-white p-3">
               <p className="text-xs font-semibold uppercase tracking-wide text-[#8A7A69]">Plano atual</p>
               <div className="mt-2 flex items-center justify-between">
-                <p className="text-lg font-semibold text-[#4F4338]">{isPremium ? "Premium" : "Free"}</p>
+                <p className="text-lg font-semibold text-[#4F4338]">
+                  {isPremium ? "Premium beta" : "Gratuito"}
+                </p>
                 <span
                   className={
                     isPremium
@@ -774,15 +783,14 @@ export default function ProfilePage() {
                       : "rounded-full border border-[#D6C8B4] bg-[#F7F0E4] px-2 py-0.5 text-xs font-semibold text-[#6E6358]"
                   }
                 >
-                  {isPremium ? "Ativo" : "Básico"}
+                  Ativo
                 </span>
               </div>
               {isPremium ? (
                 <div className="mt-2 space-y-1 text-xs text-[#6E6154]">
                   <p>Premium ativo até: {premiumUntil || "Não informado"}</p>
                   <p>Próxima renovação: {renewsAt || "Não informado"}</p>
-                  <p>Plano mensal: R$ 24,90/mês</p>
-                  <p>Plano anual: R$ 199,90/ano</p>
+                  <p>Acesso concedido durante o beta fechado.</p>
                 </div>
               ) : (
                 <p className="mt-2 text-xs text-[#6E6154]">
@@ -792,30 +800,33 @@ export default function ProfilePage() {
               )}
             </div>
             <div className="rounded-2xl border border-[#E5D7BF] bg-white p-3">
-              <p className="text-sm font-semibold text-[#5D5248]">Assinatura Premium</p>
-              <p className="mt-1 text-xs text-[#6A5E52]">Mensal por R$ 24,90 ou anual por R$ 199,90.</p>
+              <p className="text-sm font-semibold text-[#5D5248]">Premium em beta fechado</p>
+              <p className="mt-1 text-xs leading-5 text-[#6A5E52]">
+                Novas assinaturas ainda não estão abertas. Valores e formas de pagamento serão apresentados
+                somente quando a compra estiver disponível.
+              </p>
             </div>
 
             <div className="rounded-2xl border border-[#E5D7BF] bg-white p-3">
               <p className="text-sm font-semibold text-[#5D5248]">Benefícios Premium</p>
               <ul className="mt-2 space-y-1 text-xs text-[#6A5E52]">
-                <li>• Uso livre de receitas com IA, com proteção anti-abuso</li>
+                <li>• Limites ampliados de receitas com IA, com proteção anti-abuso</li>
                 <li>• Gerar receitas com IA por texto, áudio e foto</li>
                 <li>• Organizar receitas autorais com IA</li>
                 <li>• Adicionar ingredientes e preparo por voz</li>
                 <li>• Publicar receitas na Biblioteca da comunidade</li>
-                <li>• Badges exclusivos para premium</li>
+                <li>• Insígnias exclusivas para participantes</li>
               </ul>
             </div>
 
             <div className="rounded-2xl border border-[#E5D7BF] bg-white p-3">
-              <p className="text-sm font-semibold text-[#5D5248]">Plano Free (restrições)</p>
+              <p className="text-sm font-semibold text-[#5D5248]">Plano Gratuito</p>
               <ul className="mt-2 space-y-1 text-xs text-[#6A5E52]">
                 <li>• Limite de 3 receitas geradas com IA por mês</li>
                 <li>• Receitas geradas com IA só com texto</li>
                 <li>• Receitas autorais só por texto</li>
                 <li>• Receitas autorais ficam apenas em Minhas receitas</li>
-                <li>• Badges padrão</li>
+                <li>• Insígnias padrão</li>
               </ul>
             </div>
           </div>
@@ -1277,8 +1288,7 @@ export default function ProfilePage() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage:
-              "url(https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1700&q=80)",
+            backgroundImage: "url(/categories/sobremesas.webp)",
           }}
         />
         <div className="absolute inset-0 bg-[#21160F]/76 backdrop-blur-[1.8px]" />
@@ -1339,8 +1349,13 @@ export default function ProfilePage() {
           >
             <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between rounded-t-2xl border-b border-[#E5D7BF] bg-[#FFFCF7] px-5 py-4">
               <p className="text-sm font-semibold text-[#5D5248]">{activeModalTitle}</p>
-              <button className="text-xs font-semibold text-[#7A6D60]" onClick={closeModal}>
-                ← Voltar
+              <button
+                type="button"
+                aria-label="Fechar"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#7A6D60] transition hover:bg-surface-muted active:scale-95"
+                onClick={closeModal}
+              >
+                <CloseIcon className="h-5 w-5" />
               </button>
             </div>
             <div className="overflow-y-auto px-5 py-4">{renderModalBody()}</div>

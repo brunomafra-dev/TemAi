@@ -28,22 +28,22 @@ test("installed Android PWA registers TemAi as a share target", async ({ request
 
 test("catalog filters expose only the reviewed wave", async ({ request }) => {
   const expectedCategories = {
-    principais: 28,
-    sobremesas: 18,
-    lanches: 14,
-    veggie: 14,
-    massas: 10,
-    bebidas: 8,
-    kids: 8,
+    principais: 49,
+    sobremesas: 31,
+    lanches: 25,
+    veggie: 25,
+    massas: 18,
+    bebidas: 14,
+    kids: 13,
   } as const;
 
   for (const [category, expectedTotal] of Object.entries(expectedCategories)) {
     const response = await request.get(
-      `/api/library/search?category=${category}&page=1&pageSize=24&seed=e2e-wave-100&catalog=wave-100-20260814`,
+      `/api/library/search?category=${category}&page=1&pageSize=24&seed=e2e-current&catalog=curated-live-20260823`,
     );
     expect(response.ok()).toBeTruthy();
     expect(response.headers()["cache-control"]).toContain("no-store");
-    expect(response.headers()["x-temai-catalog-version"]).toBe("wave-100-20260814");
+    expect(response.headers()["x-temai-catalog-version"]).toBe("curated-live-20260823");
 
     const body = (await response.json()) as {
       recipes: Array<{
@@ -62,6 +62,15 @@ test("catalog filters expose only the reviewed wave", async ({ request }) => {
       expect(recipe.imageUrl).toContain("/storage/v1/object/public/recipe-images/originals/wave-");
     }
   }
+});
+
+test("marketing page presents the product as a transparent beta", async ({ page }) => {
+  await page.goto("/site");
+  await expect(page.getByText(/beta fechado/i).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: /uma base séria para o beta/i })).toBeVisible();
+  await expect(page.getByText("Marina Costa")).toHaveCount(0);
+  await expect(page.getByText("Apple Store", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Instalar pelo Safari", { exact: true })).toBeVisible();
 });
 
 test("video import and pantry APIs are enabled and protected by authentication", async ({ request }) => {

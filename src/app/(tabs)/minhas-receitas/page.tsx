@@ -14,6 +14,7 @@ import {
 } from "@/features/recipes/local-storage";
 import { buildAuthHeaders } from "@/features/recipes/api-client";
 import type { Recipe } from "@/features/recipes/types";
+import { getUserFacingMessage } from "@/lib/user-facing-error";
 
 export default function MyRecipesPage() {
   const router = useRouter();
@@ -92,7 +93,10 @@ export default function MyRecipesPage() {
     } catch (error) {
       setPublishErrorById((current) => ({
         ...current,
-        [recipe.id]: error instanceof Error ? error.message : "Falha ao publicar receita.",
+        [recipe.id]: getUserFacingMessage(
+          error,
+          "Não foi possível enviar esta receita para análise. Tente novamente.",
+        ),
       }));
     } finally {
       setPublishingById((current) => ({ ...current, [recipe.id]: false }));

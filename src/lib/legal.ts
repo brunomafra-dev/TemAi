@@ -6,7 +6,7 @@ export const LEGAL_CONTACT_EMAIL = "Mafralabs@outlook.com";
 export const LEGAL_CONTACT_MAILTO = `mailto:${LEGAL_CONTACT_EMAIL}`;
 
 export const LEGAL_CONTROLLER_NAME =
-  "Mafra Labs/TemAI, marca e projeto em processo de formalização empresarial, atualmente operado por Bruno Mafra";
+  "Mafra Labs/TemAi, marca e projeto em processo de formalização empresarial, atualmente operado por Bruno Mafra";
 
 export const LEGAL_COMPANY_LAUNCH_NOTE =
-  "Antes da publicação comercial nas lojas, esta identificação deve ser atualizada com razão social, CNPJ e dados cadastrais da empresa aberta para operar o TemAI.";
+  "Antes da publicação comercial nas lojas, esta identificação deve ser atualizada com razão social, CNPJ e dados cadastrais da empresa aberta para operar o TemAi.";

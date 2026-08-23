@@ -57,3 +57,67 @@ export function CreateIcon(props: SVGProps<SVGSVGElement>) {
     </IconBase>
   );
 }
+
+export function VideoImportIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <IconBase {...props}>
+      <rect x="3" y="5" width="14" height="14" rx="3" />
+      <path d="m17 10 4-2v8l-4-2" />
+      <path d="M8 9.5v5l4-2.5-4-2.5Z" />
+    </IconBase>
+  );
+}
+
+export function PantryIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <IconBase {...props}>
+      <path d="M6 3h12v18H6z" />
+      <path d="M6 10h12M9 6.5h2M13 14h2M9 17h2" />
+    </IconBase>
+  );
+}
+
+export function PhotoIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <IconBase {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="3" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="m8 5 1-2h6l1 2" />
+    </IconBase>
+  );
+}
+
+export function MicrophoneIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <IconBase {...props}>
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" />
+    </IconBase>
+  );
+}
+
+export function TextIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <IconBase {...props}>
+      <path d="M5 5h14M12 5v14M8.5 19h7" />
+    </IconBase>
+  );
+}
+
+export function SparklesIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <IconBase {...props}>
+      <path d="M12 3c.5 3 2 4.5 5 5-3 .5-4.5 2-5 5-.5-3-2-4.5-5-5 3-.5 4.5-2 5-5Z" />
+      <path d="M18.5 14.5c.25 1.5 1 2.25 2.5 2.5-1.5.25-2.25 1-2.5 2.5-.25-1.5-1-2.25-2.5-2.5 1.5-.25 2.25-1 2.5-2.5Z" />
+      <path d="M5.5 14c.25 1.5 1 2.25 2.5 2.5-1.5.25-2.25 1-2.5 2.5-.25-1.5-1-2.25-2.5-2.5 1.5-.25 2.25-1 2.5-2.5Z" />
+    </IconBase>
+  );
+}
+
+export function CloseIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <IconBase {...props}>
+      <path d="m7 7 10 10M17 7 7 17" />
+    </IconBase>
+  );
+}

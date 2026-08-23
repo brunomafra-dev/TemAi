@@ -144,7 +144,10 @@ export async function callOpenAiJson(params: {
       normalized.includes("billing") ||
       normalized.includes("credit")
     ) {
-      throw new OpenAiGenerationError("IA indisponível: verifique créditos/billing da OpenAI.", 402);
+      throw new OpenAiGenerationError(
+        "A criação com IA está temporariamente indisponível. Tente novamente mais tarde.",
+        503,
+      );
     }
 
     throw new OpenAiGenerationError(message, response.status);
@@ -387,7 +390,10 @@ export async function transcribeAudioWithOpenAi(
       normalized.includes("quota") ||
       normalized.includes("billing")
     ) {
-      throw new OpenAiGenerationError("IA indisponível: verifique créditos/billing da OpenAI.", 402);
+      throw new OpenAiGenerationError(
+        "A criação com IA está temporariamente indisponível. Tente novamente mais tarde.",
+        503,
+      );
     }
     throw new OpenAiGenerationError(message, response.status);
   }

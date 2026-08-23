@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RecipeImage } from "@/components/recipes/recipe-image";
 import { RatingStars } from "@/components/recipes/rating-stars";
+import { CloseIcon, PantryIcon, SparklesIcon, VideoImportIcon } from "@/components/icons/app-icons";
 import { BADGE_CATALOG } from "@/features/profile/badges";
 import { getRecipeImageFallback } from "@/features/recipes/image-fallbacks";
 import {
@@ -33,11 +34,10 @@ import {
 import type { Recipe } from "@/features/recipes/types";
 import { cn, normalizeText } from "@/lib/utils";
 import { publicEnv } from "@/lib/env-public";
+import { getUserFacingMessage } from "@/lib/user-facing-error";
 
-const heroImage =
-  "https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=1500&q=80";
-const ctaImage =
-  "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=1500&q=80";
+const heroImage = "/categories/massas.webp";
+const ctaImage = "/categories/principais.webp";
 const POPULAR_REFRESH_INTERVAL_MS = 60_000;
 
 const categories = [
@@ -202,7 +202,6 @@ export default function HomePage() {
   const [profilePhotoMessage, setProfilePhotoMessage] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("principais");
-  const [isGeneratorMenuOpen, setIsGeneratorMenuOpen] = useState(false);
   const [pendingShoppingCount, setPendingShoppingCount] = useState(0);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState<UserNotificationView[]>([]);
@@ -216,7 +215,7 @@ export default function HomePage() {
   const [isPopularLoading, setIsPopularLoading] = useState(true);
   const lastPopularRequestAt = useRef(0);
   const currentBadgeLabel =
-    BADGE_CATALOG.find((badge) => badge.slug === profile.selectedBadge)?.label || "🌱 Estagiário";
+    BADGE_CATALOG.find((badge) => badge.slug === profile.selectedBadge)?.label || "Estagiário";
   const usernameHandle = profile.username?.trim()
     ? `@${profile.username.trim().replace(/^@+/, "")}`
     : `@${[profile.firstName, profile.lastName].join("_").toLowerCase().replace(/\s+/g, "_")}`;
@@ -233,7 +232,7 @@ export default function HomePage() {
       }
       try {
         const query = forceRefresh ? `&refresh=${now}` : "";
-        const response = await fetch(`/api/library/popular?limit=7&catalog=wave-100-20260814${query}`, {
+        const response = await fetch(`/api/library/popular?limit=7&catalog=curated-live-20260823${query}`, {
           cache: forceRefresh ? "no-store" : "default",
         });
         if (!response.ok) {
@@ -335,22 +334,6 @@ export default function HomePage() {
     });
   }, []);
 
-  const openGeneratorMenu = useCallback(() => {
-    setIsGeneratorMenuOpen(true);
-  }, []);
-
-  const closeGeneratorMenu = useCallback(() => {
-    setIsGeneratorMenuOpen(false);
-  }, []);
-
-  const redirectToCreate = useCallback(
-    (mode: "text" | "audio" | "photo") => {
-      setIsGeneratorMenuOpen(false);
-      router.push(`/gerar-receita-ia?mode=${mode}`);
-    },
-    [router],
-  );
-
   const selectLibraryCategory = useCallback(
     (categoryId: string) => {
       setSelectedCategory(categoryId);
@@ -432,7 +415,12 @@ export default function HomePage() {
         synced ? "Foto atualizada." : "Foto salva neste aparelho. Entre na conta para sincronizar.",
       );
     } catch (error) {
-      setProfilePhotoMessage(error instanceof Error ? error.message : "Não foi possível carregar a imagem.");
+      setProfilePhotoMessage(
+        getUserFacingMessage(
+          error,
+          "Não foi possível atualizar a foto. Escolha outra imagem e tente novamente.",
+        ),
+      );
     }
   }, []);
 
@@ -509,7 +497,7 @@ export default function HomePage() {
                 </span>
               </button>
               <div>
-                <p className="font-display text-2xl leading-none">Olá, {profile.firstName} 👋</p>
+                <p className="font-display text-2xl leading-none">Olá, {profile.firstName}</p>
                 <p className="mt-1 text-xs text-[#E9DCC6]">{usernameHandle}</p>
                 <p className="mt-1 text-xs font-semibold text-[#E9DCC6]">{currentBadgeLabel}</p>
                 {profilePhotoMessage ? (
@@ -574,15 +562,15 @@ export default function HomePage() {
                   submitSearch();
                 }
               }}
-              placeholder="Busque receitas de usuários..."
+              placeholder="Busque por receita ou ingrediente..."
               className="h-12 w-full rounded-full border-0 bg-[#F5F1E8] pl-11 pr-4 text-sm text-[#2A1E17] shadow-[0_10px_25px_-18px_rgba(0,0,0,0.5)] outline-none placeholder:text-[#9F988D]"
             />
           </div>
         </div>
       </header>
 
-      <button
-        onClick={openGeneratorMenu}
+      <Link
+        href="/criar"
         className="group relative block w-full overflow-hidden rounded-[2rem] text-left shadow-[0_18px_40px_-22px_rgba(42,30,23,0.7)]"
       >
         <div
@@ -594,14 +582,15 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[#2A1E17]/60" />
         <div className="relative z-10 flex items-center justify-between px-6 py-7 text-[#FEF8EF]">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-[#E8D8BD]">Experiência IA</p>
-            <h2 className="mt-2 font-display text-3xl leading-none">Gerar receita com IA</h2>
+            <p className="text-xs uppercase tracking-[0.2em] text-[#E8D8BD]">Comece por aqui</p>
+            <h2 className="mt-2 font-display text-3xl leading-none">Criar uma receita</h2>
+            <p className="mt-2 text-sm text-[#E8D8BD]">Digite, fale, envie uma foto ou importe um vídeo.</p>
           </div>
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-2xl">
-            ✨
+          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/20">
+            <SparklesIcon className="h-6 w-6" />
           </div>
         </div>
-      </button>
+      </Link>
 
       {publicEnv.socialImportEnabled || publicEnv.pantryEnabled ? (
         <div className="grid grid-cols-2 gap-3">
@@ -610,9 +599,9 @@ export default function HomePage() {
               href="/importar-video"
               className="rounded-[1.4rem] border border-[#E7DCCB] bg-[#FFFCF7] p-4 shadow-sm"
             >
-              <span className="text-2xl">🎬</span>
-              <p className="mt-2 font-semibold text-[#2A1E17]">Importar vídeo</p>
-              <p className="mt-1 text-xs text-[#6E6258]">Transforme a fala em receita.</p>
+              <VideoImportIcon className="h-7 w-7 text-primary" />
+              <p className="mt-2 font-semibold text-[#2A1E17]">Importar receita</p>
+              <p className="mt-1 text-xs text-[#6E6258]">Cole o link de um vídeo.</p>
             </Link>
           ) : null}
           {publicEnv.pantryEnabled ? (
@@ -620,7 +609,7 @@ export default function HomePage() {
               href="/despensa"
               className="rounded-[1.4rem] border border-[#E7DCCB] bg-[#FFFCF7] p-4 shadow-sm"
             >
-              <span className="text-2xl">🥕</span>
+              <PantryIcon className="h-7 w-7 text-primary" />
               <p className="mt-2 font-semibold text-[#2A1E17]">Minha despensa</p>
               <p className="mt-1 text-xs text-[#6E6258]">Priorize o que vence primeiro.</p>
             </Link>
@@ -666,49 +655,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {isGeneratorMenuOpen ? (
-        <div
-          className="fixed inset-0 z-50 flex items-end bg-black/45 p-4 sm:items-center sm:justify-center"
-          onClick={closeGeneratorMenu}
-        >
-          <div
-            className="max-h-[calc(100dvh-2rem)] w-full overflow-y-auto rounded-[1.8rem] bg-[#FFFCF7] p-5 shadow-2xl sm:max-w-sm"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-3">
-              <h3 className="text-xl font-semibold text-[#2A1E17]">Gerar receita</h3>
-              <button onClick={closeGeneratorMenu} className="text-xs font-semibold text-[#7A6D60]">
-                ← Voltar
-              </button>
-            </div>
-            <p className="mt-1 text-sm text-[#7E7366]">Escolha como deseja iniciar:</p>
-            <div className="mt-4 grid grid-cols-3 gap-3">
-              <button
-                onClick={() => redirectToCreate("photo")}
-                className="rounded-2xl border border-[#E7DCC8] bg-[#F8F2E7] px-3 py-4 text-center"
-              >
-                <p className="text-2xl">📷</p>
-                <p className="mt-1 text-xs font-semibold text-[#5E5348]">Foto</p>
-              </button>
-              <button
-                onClick={() => redirectToCreate("audio")}
-                className="rounded-2xl border border-[#E7DCC8] bg-[#F8F2E7] px-3 py-4 text-center"
-              >
-                <p className="text-2xl">🎤</p>
-                <p className="mt-1 text-xs font-semibold text-[#5E5348]">Áudio</p>
-              </button>
-              <button
-                onClick={() => redirectToCreate("text")}
-                className="rounded-2xl border border-[#E7DCC8] bg-[#F8F2E7] px-3 py-4 text-center"
-              >
-                <p className="text-2xl">📝</p>
-                <p className="mt-1 text-xs font-semibold text-[#5E5348]">Texto</p>
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
-
       {isNotificationsOpen ? (
         <div
           className="fixed inset-0 z-50 flex items-end bg-black/45 p-4 sm:items-center sm:justify-center"
@@ -723,9 +669,10 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setIsNotificationsOpen(false)}
-                className="text-xs font-semibold text-[#7A6D60]"
+                aria-label="Fechar notificações"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#7A6D60] transition hover:bg-surface-muted active:scale-95"
               >
-                ← Voltar
+                <CloseIcon className="h-5 w-5" />
               </button>
             </div>
             {notificationMessage ? (
@@ -779,9 +726,10 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setIsShoppingOpen(false)}
-                className="text-xs font-semibold text-[#7A6D60]"
+                aria-label="Fechar lista de compras"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#7A6D60] transition hover:bg-surface-muted active:scale-95"
               >
-                ← Voltar
+                <CloseIcon className="h-5 w-5" />
               </button>
             </div>
             <div className="mt-4 space-y-2">

@@ -97,8 +97,8 @@ export default function IosInstallGuidePage() {
               Instale o TemAi no iPhone em menos de um minuto
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-[#61534A]">
-              Enquanto a versão da Apple Store não chega, você pode usar o TemAi como app no iPhone. O atalho
-              fica na tela inicial e abre como experiência dedicada.
+              Durante o beta, você pode usar o TemAi como app no iPhone pelo Safari. O atalho fica na tela
+              inicial e abre como experiência dedicada.
             </p>
 
             <div className="mt-8 grid gap-4">

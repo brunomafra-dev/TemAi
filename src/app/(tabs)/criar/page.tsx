@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { CloseIcon, SparklesIcon, TextIcon, VideoImportIcon } from "@/components/icons/app-icons";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RecipeCard } from "@/components/recipes/recipe-card";
 import { Button } from "@/components/ui/button";
@@ -24,8 +25,7 @@ import type { Recipe } from "@/features/recipes/types";
 import { slugify } from "@/lib/utils";
 import { publicEnv } from "@/lib/env-public";
 
-const heroImage =
-  "https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&fit=crop&w=1500&q=80";
+const heroImage = "/categories/lanches.webp";
 
 type SpeechRecognitionLike = {
   lang: string;
@@ -375,44 +375,62 @@ export default function CreatePage() {
         />
         <div className="absolute inset-0 bg-[#2A1E17]/62 backdrop-blur-[2px]" />
         <div className="relative z-10 px-5 pb-6 pt-7 text-[#FDF7EC]">
-          <p className="text-xs uppercase tracking-[0.2em] text-[#EADBC0]">Studio</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-[#EADBC0]">Criar</p>
           <h1 className="mt-2 font-display text-3xl">Criar receita</h1>
           <p className="mt-2 max-w-xs text-sm text-[#E6D7BF]">
-            Monte sua receita e gerencie suas receitas salvas em um só lugar.
+            Escolha o jeito mais fácil de começar. Você sempre poderá revisar antes de salvar.
           </p>
-          <div className="mt-4 flex gap-2">
-            <Link
-              href="/minhas-receitas"
-              className="rounded-full bg-white/20 px-4 py-2 text-xs font-semibold text-[#FFF7E9] backdrop-blur"
-            >
-              Ver minhas receitas
-            </Link>
-            <Link
-              href="/gerar-receita-ia?mode=text"
-              className="rounded-full bg-[#C66A3D] px-4 py-2 text-xs font-semibold text-[#FFF8EA]"
-            >
-              Abrir IA
-            </Link>
-            {publicEnv.socialImportEnabled ? (
-              <Link
-                href="/importar-video"
-                className="rounded-full bg-white/20 px-4 py-2 text-xs font-semibold text-[#FFF7E9] backdrop-blur"
-              >
-                Importar vídeo
-              </Link>
-            ) : null}
-          </div>
-          <p className="mt-3 text-xs text-[#E6D7BF]">
-            Por voz: gravar áudio -&gt; transcrever -&gt; IA estrutura ingredientes e preparo -&gt; você
-            revisa antes de salvar.
-          </p>
+          <Link
+            href="/minhas-receitas"
+            className="mt-4 inline-flex rounded-full bg-white/20 px-4 py-2 text-xs font-semibold text-[#FFF7E9] backdrop-blur"
+          >
+            Ver minhas receitas
+          </Link>
         </div>
       </header>
 
+      <section aria-labelledby="create-method-title" className="space-y-3">
+        <div>
+          <h2 id="create-method-title" className="text-lg font-semibold text-foreground">
+            Como você quer começar?
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Use a IA, importe um vídeo ou escreva do seu jeito.
+          </p>
+        </div>
+        <div className={publicEnv.socialImportEnabled ? "grid grid-cols-2 gap-3" : "grid gap-3"}>
+          <Link
+            href="/gerar-receita-ia?mode=text"
+            className="rounded-[1.4rem] border border-border bg-surface p-4 shadow-sm transition active:scale-[0.98]"
+          >
+            <SparklesIcon className="h-7 w-7 text-primary" />
+            <p className="mt-3 font-semibold text-foreground">Criar com IA</p>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              A partir dos ingredientes que você tem.
+            </p>
+          </Link>
+          {publicEnv.socialImportEnabled ? (
+            <Link
+              href="/importar-video"
+              className="rounded-[1.4rem] border border-border bg-surface p-4 shadow-sm transition active:scale-[0.98]"
+            >
+              <VideoImportIcon className="h-7 w-7 text-primary" />
+              <p className="mt-3 font-semibold text-foreground">Importar receita</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">Cole o link de um vídeo.</p>
+            </Link>
+          ) : null}
+        </div>
+      </section>
+
       <Card className="border-[#E5D7C1] bg-[#FFFCF7] shadow-[0_20px_35px_-25px_rgba(42,30,23,0.7)]">
         <CardHeader>
-          <CardTitle className="font-display text-2xl text-[#2A1E17]">Nova receita</CardTitle>
-          <CardDescription>Preencha título, ingredientes e modo de preparo no mesmo fluxo.</CardDescription>
+          <div className="flex items-center gap-2">
+            <TextIcon className="h-5 w-5 text-primary" />
+            <CardTitle className="font-display text-2xl text-[#2A1E17]">Escrever manualmente</CardTitle>
+          </div>
+          <CardDescription>
+            Registre uma receita própria com título, ingredientes e modo de preparo.
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="rounded-2xl border border-[#EADFCC] bg-[#FFF9EF] p-4">
@@ -620,11 +638,12 @@ export default function CreatePage() {
               <h3 className="text-xl font-semibold text-[#2A1E17]">Publicar receita?</h3>
               <button
                 type="button"
-                className="text-xs font-semibold text-[#7A6D60]"
+                aria-label="Fechar"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#7A6D60] transition hover:bg-surface-muted active:scale-95"
                 onClick={() => setIsSaveChoiceOpen(false)}
                 disabled={isPublishing}
               >
-                ← Voltar
+                <CloseIcon className="h-5 w-5" />
               </button>
             </div>
             <p className="mt-1 text-sm text-[#7E7366]">
@@ -632,8 +651,8 @@ export default function CreatePage() {
             </p>
             {!isPremiumUser() ? (
               <p className="mt-2 rounded-xl border border-[#E5D7C1] bg-[#FAF5EC] px-3 py-2 text-xs text-[#6A5E52]">
-                No plano Free, a receita fica salva apenas em Minhas receitas. Publicar na Biblioteca é
-                Premium.
+                No plano Gratuito, a receita fica salva em Minhas receitas. A publicação na Biblioteca está
+                disponível no Premium beta.
               </p>
             ) : null}
             <div className="mt-4 grid gap-2">

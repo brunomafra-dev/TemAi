@@ -17,7 +17,7 @@ export default function ResetPasswordPage() {
 
   async function handleReset() {
     if (!client) {
-      setMessage("Supabase não configurado.");
+      setMessage("A recuperação de senha está temporariamente indisponível.");
       return;
     }
     if (password.length < 6) {
@@ -35,7 +35,7 @@ export default function ResetPasswordPage() {
     setIsSubmitting(false);
 
     if (error) {
-      setMessage(error.message || "Falha ao redefinir senha.");
+      setMessage("Não foi possível redefinir a senha agora. Solicite um novo link e tente novamente.");
       return;
     }
 

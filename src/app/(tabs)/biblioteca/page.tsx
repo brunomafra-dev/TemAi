@@ -4,8 +4,9 @@ import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { RecipeCard } from "@/components/recipes/recipe-card";
-import { Card, CardContent } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { Recipe } from "@/features/recipes/types";
 
 const libraryFilters = [
@@ -19,7 +20,7 @@ const libraryFilters = [
   { id: "lanches", label: "Lanches" },
 ];
 
-const CATALOG_REVISION = "wave-100-20260814";
+const CATALOG_REVISION = "curated-live-20260823";
 const LIBRARY_CACHE_TTL_MS = 60_000;
 
 type LibraryCacheEntry = {
@@ -44,7 +45,19 @@ function createSeed(): string {
 
 export default function LibraryPage() {
   return (
-    <Suspense fallback={<div className="pt-5">Carregando...</div>}>
+    <Suspense
+      fallback={
+        <div className="space-y-4 pt-5" aria-label="Carregando biblioteca">
+          <Skeleton className="h-10 w-48 rounded-xl" />
+          <Skeleton className="h-12 w-full rounded-2xl" />
+          <div className="grid grid-cols-2 gap-3">
+            {Array.from({ length: 4 }, (_, index) => (
+              <Skeleton key={index} className="h-60 rounded-[1.4rem]" />
+            ))}
+          </div>
+        </div>
+      }
+    >
       <LibraryPageContent />
     </Suspense>
   );
@@ -193,8 +206,7 @@ function LibraryPageContent() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage:
-              "url(https://images.unsplash.com/photo-1556911073-a517e752729c?auto=format&fit=crop&w=1500&q=80)",
+            backgroundImage: "url(/categories/veggie.webp)",
           }}
         />
         <div className="absolute inset-0 bg-[#2A1E17]/65 backdrop-blur-[2px]" />
@@ -202,7 +214,7 @@ function LibraryPageContent() {
           <p className="text-xs uppercase tracking-[0.2em] text-[#EADBC0]">Curadoria</p>
           <h1 className="mt-2 font-display text-3xl">Biblioteca de receitas</h1>
           <p className="mt-2 max-w-sm text-sm text-[#E6D7BF]">
-            Explore receitas compartilhadas pela comunidade TemAI e pela curadoria da plataforma.
+            Encontre receitas completas, revisadas e organizadas pela curadoria do TemAi.
           </p>
           <div className="mt-4 rounded-full bg-[#F5F1E8] p-1 shadow-[0_10px_25px_-18px_rgba(0,0,0,0.5)]">
             <Input
@@ -240,28 +252,24 @@ function LibraryPageContent() {
       </div>
 
       {isLoading ? (
-        <Card className="border-[#E5D7C1] bg-[#FFFCF7] shadow-[0_20px_35px_-25px_rgba(42,30,23,0.7)]">
-          <CardContent className="pt-5">
-            <p className="text-sm text-[#7A6D60]">Carregando receitas...</p>
-          </CardContent>
-        </Card>
+        <div aria-label="Carregando receitas" className="space-y-3">
+          <Skeleton className="h-32" />
+          <Skeleton className="h-32" />
+          <Skeleton className="h-32" />
+        </div>
       ) : recipes.length === 0 ? (
-        <Card className="border-[#E5D7C1] bg-[#FFFCF7] shadow-[0_20px_35px_-25px_rgba(42,30,23,0.7)]">
-          <CardContent className="space-y-3 pt-5 text-center">
-            <p className="text-sm font-semibold text-[#5E5348]">
-              Oops! Ainda não temos essa receita na biblioteca.
-            </p>
-            <p className="text-xs text-[#7A6D60]">
-              Que tal gerar uma sugestão com IA e transformar essa ideia na primeira?
-            </p>
+        <EmptyState
+          title="Nenhuma receita encontrada"
+          description="Tente buscar outro nome ou ingrediente. Você também pode criar uma receita com o que tem em casa."
+          action={
             <Link
               href="/gerar-receita-ia"
               className="inline-flex h-10 items-center justify-center rounded-full bg-[#C66A3D] px-5 text-sm font-semibold text-[#FFF9EE]"
             >
-              Gerar receita com IA
+              Criar com IA
             </Link>
-          </CardContent>
-        </Card>
+          }
+        />
       ) : (
         <div className="space-y-3">
           {recipes.map((recipe) => (

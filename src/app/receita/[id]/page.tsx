@@ -50,6 +50,7 @@ import type {
 import { normalizeCookingEquipment } from "@/features/recipes/cooking-equipment";
 import { parseIngredientsText } from "@/features/recipes/helpers";
 import { slugify } from "@/lib/utils";
+import { getUserFacingMessage } from "@/lib/user-facing-error";
 
 type RecipeOriginQuery = "ai" | "library" | "saved" | "manual";
 type PortionMultiplier = 0.5 | 1 | 2 | 3;
@@ -445,7 +446,7 @@ export default function RecipeDetailsPage() {
           if (isMounted) {
             setRecipe(null);
             setErrorMessage(
-              error instanceof Error ? error.message : "Não foi possível carregar receita da biblioteca.",
+              getUserFacingMessage(error, "Não foi possível carregar esta receita. Tente novamente."),
             );
             setIsSaved(false);
           }
@@ -507,7 +508,7 @@ export default function RecipeDetailsPage() {
         } catch (error) {
           if (isMounted) {
             setErrorMessage(
-              error instanceof Error ? error.message : "Não foi possível carregar receita salva.",
+              getUserFacingMessage(error, "Não foi possível carregar esta receita salva. Tente novamente."),
             );
           }
         } finally {
@@ -548,7 +549,9 @@ export default function RecipeDetailsPage() {
         }
       } catch (error) {
         if (isMounted) {
-          setErrorMessage(error instanceof Error ? error.message : "Não foi possível gerar a receita.");
+          setErrorMessage(
+            getUserFacingMessage(error, "Não foi possível gerar a receita agora. Tente novamente."),
+          );
         }
       } finally {
         if (isMounted) {
@@ -708,7 +711,9 @@ export default function RecipeDetailsPage() {
       setFeedbackMessage("Avaliação salva.");
       setIsRatingOpen(false);
     } catch (error) {
-      setFeedbackMessage(error instanceof Error ? error.message : "Não foi possível salvar avaliação.");
+      setFeedbackMessage(
+        getUserFacingMessage(error, "Não foi possível salvar sua avaliação. Tente novamente."),
+      );
     } finally {
       setIsRatingSaving(false);
     }
@@ -738,7 +743,9 @@ export default function RecipeDetailsPage() {
       setFeedbackMessage("Avaliação desfeita.");
       setIsRatingOpen(false);
     } catch (error) {
-      setFeedbackMessage(error instanceof Error ? error.message : "Não foi possível desfazer avaliação.");
+      setFeedbackMessage(
+        getUserFacingMessage(error, "Não foi possível remover sua avaliação. Tente novamente."),
+      );
     } finally {
       setIsRatingSaving(false);
     }
@@ -761,7 +768,9 @@ export default function RecipeDetailsPage() {
       setVisibleCommentCount(INITIAL_VISIBLE_COMMENTS);
       setFeedbackMessage("Comentário publicado.");
     } catch (error) {
-      setFeedbackMessage(error instanceof Error ? error.message : "Não foi possível publicar comentário.");
+      setFeedbackMessage(
+        getUserFacingMessage(error, "Não foi possível publicar seu comentário. Tente novamente."),
+      );
     } finally {
       setIsCommenting(false);
     }
@@ -781,7 +790,7 @@ export default function RecipeDetailsPage() {
       setReportDetail("");
       setIsReportOpen(false);
     } catch (error) {
-      setFeedbackMessage(error instanceof Error ? error.message : "Não foi possível enviar denúncia.");
+      setFeedbackMessage(getUserFacingMessage(error, "Não foi possível enviar a denúncia. Tente novamente."));
     } finally {
       setIsReporting(false);
     }
@@ -819,7 +828,9 @@ export default function RecipeDetailsPage() {
         }
       }
     } catch (error) {
-      setFeedbackMessage(error instanceof Error ? error.message : "Não foi possível denunciar comentário.");
+      setFeedbackMessage(
+        getUserFacingMessage(error, "Não foi possível denunciar o comentário. Tente novamente."),
+      );
     } finally {
       setIsReportingComment(false);
     }
@@ -853,7 +864,9 @@ export default function RecipeDetailsPage() {
       setEditingCommentText("");
       setFeedbackMessage("Comentário atualizado.");
     } catch (error) {
-      setFeedbackMessage(error instanceof Error ? error.message : "Não foi possível editar comentário.");
+      setFeedbackMessage(
+        getUserFacingMessage(error, "Não foi possível editar seu comentário. Tente novamente."),
+      );
     } finally {
       setIsMutatingComment(false);
     }
@@ -876,7 +889,9 @@ export default function RecipeDetailsPage() {
       setEditingCommentText("");
       setFeedbackMessage("Comentário excluído.");
     } catch (error) {
-      setFeedbackMessage(error instanceof Error ? error.message : "Não foi possível excluir comentário.");
+      setFeedbackMessage(
+        getUserFacingMessage(error, "Não foi possível excluir seu comentário. Tente novamente."),
+      );
     } finally {
       setIsMutatingComment(false);
     }
